@@ -1,0 +1,25 @@
+project:
+  type: book
+
+book:
+  title: "Uncertainty Quantification Tutorial"
+  author: "Gustaf Wellhagen, Xiaomei Chen, Niels Hendrickx, Andrew Hooker"
+  date: "6/16/2026"
+  chapters:
+    - index.qmd
+    - intro.qmd
+    - summary.qmd
+    - references.qmd
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+  pdf:
+    documentclass: scrreprt
+
+editor: visual
+
