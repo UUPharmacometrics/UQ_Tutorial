@@ -2,41 +2,121 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Uncertainty Quantification Tutorial",
+    "title": "Uncertainty Quantification for Complex Models",
     "section": "",
-    "text": "Preface\nThis is a Quarto book.\nTo learn more about Quarto books visit https://quarto.org/docs/books.\n\n1 + 1\n\n[1] 2",
+    "text": "1 Uncertainty Quantification Book",
     "crumbs": [
-      "Preface"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Uncertainty Quantification Book</span>"
     ]
   },
   {
-    "objectID": "intro.html",
-    "href": "intro.html",
-    "title": "1  Introduction",
+    "objectID": "chapters/12-psa.html",
+    "href": "chapters/12-psa.html",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
     "section": "",
-    "text": "This is a book created from markdown and executable code.\nSee Knuth (1984) for additional discussion of literate programming.\n\n1 + 1\n\n[1] 2\n\n\n\n\n\n\nKnuth, Donald E. 1984. “Literate Programming.” Comput. J. (USA) 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97.",
+    "text": "4.1 Overview\nPSA quantifies uncertainty arising from input parameters by sampling from their distributions and propagating them through the model.",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
     ]
   },
   {
-    "objectID": "summary.html",
-    "href": "summary.html",
-    "title": "2  Summary",
-    "section": "",
-    "text": "In summary, this book has no content whatsoever.\n\n1 + 1\n\n[1] 2",
+    "objectID": "chapters/12-psa.html#theory",
+    "href": "chapters/12-psa.html#theory",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "4.2 Theory",
+    "text": "4.2 Theory\nLet \\(\\theta\\) be uncertain parameters.\nWe define: [ p() ]\nModel output: [ Y = f() ]\nPSA approximates the distribution of \\(Y\\) by sampling:\n\nDraw \\(\\theta^{(k)}\\) from \\(p(\\theta)\\)\n\nCompute \\(Y^{(k)} = f(\\theta^{(k)})\\)\n\nRepeat",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Summary</span>"
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
     ]
   },
   {
-    "objectID": "references.html",
-    "href": "references.html",
-    "title": "References",
-    "section": "",
-    "text": "Knuth, Donald E. 1984. “Literate Programming.” Comput.\nJ. (USA) 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97.",
+    "objectID": "chapters/12-psa.html#psa",
+    "href": "chapters/12-psa.html#psa",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "4.3 PSA",
+    "text": "4.3 PSA\n\n\nCode\nsource(\"../code/psa/psa_sampling.R\")\nsource(\"../code/psa/psa_model.R\")\n\nparams &lt;- sample_psa_parameters(1000,10.9,0.36)\ngmr &lt;- predict_ddi_gmr(params$kcat)\nhist(gmr)",
     "crumbs": [
-      "References"
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/12-psa.html#interpretation-of-results",
+    "href": "chapters/12-psa.html#interpretation-of-results",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "4.4 Interpretation of results",
+    "text": "4.4 Interpretation of results\nThe BHMA model provides two key outputs: the bias parameter (β_GMR) and the between-study variability (σ_stu). These quantities directly inform how reliable model predictions are across different scenarios.\n\n4.4.1 Bias (β_GMR)\n\nIf β_GMR ≈ 0: → predictions are unbiased on average\n\nIf β_GMR &gt; 0: → model tends to overpredict DDI magnitude\n\nIf β_GMR &lt; 0: → model tends to underpredict\n\nA large bias indicates systematic model misspecification and may require model refinement.\n\n\n\n4.4.2 Between-study variability (σ_stu)\nThis parameter reflects heterogeneity across studies:\n\nSmall σ_stu: → consistent model performance\n\nLarge σ_stu: → predictions vary substantially across contexts\n\nThis is particularly important for regulatory applications, where robustness across studies is essential.\n\n\n\n4.4.3 Practical implication\nEven if bias is small, a large σ_stu can result in wide predictive intervals. This implies that the model may not be reliable for decision-making without further refinement or additional evidence.\n\n\n\n4.4.4 Regulatory relevance\nRegulators are typically concerned with: - whether uncertainty intervals cross critical thresholds - whether predictions are robust across populations\nBHMA directly addresses these questions by quantifying platform-level uncertainty.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/13-plots.html",
+    "href": "chapters/13-plots.html",
+    "title": "5  Visualization of Uncertainty",
+    "section": "",
+    "text": "5.1 Interval comparison\nCode\nlibrary(ggplot2)\ndf &lt;- data.frame(method=c(\"BHMA\",\"PSA\"),lower=c(1.1,1.2),upper=c(2,1.8))\nggplot(df,aes(y=method))+\n geom_errorbarh(aes(xmin=lower,xmax=upper))+\n geom_point(aes(x=(lower+upper)/2))",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Visualization of Uncertainty</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/13-plots.html#interpretation",
+    "href": "chapters/13-plots.html#interpretation",
+    "title": "5  Visualization of Uncertainty",
+    "section": "5.2 Interpretation",
+    "text": "5.2 Interpretation\nBHMA often wider → reflects platform uncertainty\nPSA narrower → reflects parameter uncertainty\nCombined captures full uncertainty",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Visualization of Uncertainty</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/13-plots.html#visualization-is-critical-for",
+    "href": "chapters/13-plots.html#visualization-is-critical-for",
+    "title": "5  Visualization of Uncertainty",
+    "section": "5.3 Visualization is critical for:",
+    "text": "5.3 Visualization is critical for:\nCommunication to regulators\nComparing methods\nIdentifying dominant uncertainty sources",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Visualization of Uncertainty</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/30-tutorial-ddi.html",
+    "href": "chapters/30-tutorial-ddi.html",
+    "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
+    "section": "",
+    "text": "6.1 Overview\nThis tutorial presents a complete workflow for uncertainty quantification (UQ) in a drug–drug interaction (DDI) setting.\nWe demonstrate how to:",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/30-tutorial-ddi.html#overview",
+    "href": "chapters/30-tutorial-ddi.html#overview",
+    "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
+    "section": "",
+    "text": "Generate validation datasets\n\nFit a Bayesian hierarchical model (BHMA)\n\nCheck model diagnostics\n\nEvaluate predictive behaviour\n\nPerform probabilistic sensitivity analysis (PSA)\n\nCombine uncertainty sources\n\nCompare uncertainty intervals\n\nInterpret results in a regulatory context",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/30-tutorial-ddi.html#problem-setup",
+    "href": "chapters/30-tutorial-ddi.html#problem-setup",
+    "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
+    "section": "6.2 Problem setup",
+    "text": "6.2 Problem setup\nWe consider a typical regulatory scenario:\n\nEndpoint: AUC ratio (GMR)\nThreshold: GMR = 2",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/30-tutorial-ddi.html#summary",
+    "href": "chapters/30-tutorial-ddi.html#summary",
+    "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
+    "section": "14.1 Summary",
+    "text": "14.1 Summary\nThis pipeline demonstrates full uncertainty quantification using BHMA + PSA.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
     ]
   }
 ]

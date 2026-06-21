@@ -1,0 +1,125 @@
+# Tutorial: Drug–Drug Interaction (DDI) Case Study
+
+## Overview
+
+This tutorial presents a complete workflow for uncertainty quantification (UQ)
+in a drug–drug interaction (DDI) setting.
+
+We demonstrate how to:
+
+1. Generate validation datasets  
+2. Fit a Bayesian hierarchical model (BHMA)  
+3. Check model diagnostics  
+4. Evaluate predictive behaviour  
+5. Perform probabilistic sensitivity analysis (PSA)  
+6. Combine uncertainty sources  
+7. Compare uncertainty intervals  
+8. Interpret results in a regulatory context  
+
+---
+
+## Problem setup
+
+We consider a typical regulatory scenario:
+
+- Endpoint: AUC ratio (GMR)
+- Threshold: GMR = 2
+
+---
+
+# Step 1: Generate data
+
+```{r}
+source("../code/simulation/generate_validation_sets.R")
+set.seed(123)
+data <- simulate_validation_data(50, 15)
+head(data)
+```
+
+---
+
+# Step 2: Fit BHMA
+
+```{r}
+library(cmdstanr)
+library(posterior)
+library(bayesplot)
+source("../code/bhma/fit_bhma.R")
+set_cmdstan_path("../cmdstan-2.39.0/")
+fit <- fit_bhma(data)
+draws <- fit$draws()
+```
+
+---
+
+# Step 3: Diagnostics
+
+```{r}
+mcmc_trace(as_draws_array(draws), pars=c("beta_gmr","sigma_stu"))
+posterior::rhat(draws)
+ess_bulk(draws)
+```
+
+Interpretation: Rhat near 1 indicates convergence.
+
+---
+
+# Step 4: Posterior predictive
+
+```{r}
+pp <- rnorm(2000, mean(draws[,,"beta_gmr"]), mean(draws[,,"sigma_stu"]))
+hist(pp)
+```
+
+Interpretation: Wider spread means higher variability across studies.
+
+---
+
+# Step 5: PSA
+
+```{r}
+source("../code/psa/psa_sampling.R")
+source("../code/psa/psa_model.R")
+params <- sample_psa_parameters(5000,10.9,0.36)
+psa <- predict_ddi_gmr(params$kcat)
+hist(psa)
+```
+
+Interpretation: Reflects parameter uncertainty.
+
+---
+
+# Step 6: Combine uncertainties
+
+```{r}
+source("../code/combining/combine_uncertainty.R")
+combined <- combine_bhma_psa(psa, fit)
+hist(combined)
+```
+
+---
+
+# Step 7: Compare intervals
+
+```{r}
+psa_ci <- quantile(psa, c(0.05,0.95))
+combined_ci <- quantile(combined, c(0.05,0.95))
+psa_ci
+combined_ci
+```
+
+---
+
+# Step 8: Interpretation
+
+- Below 2 → no DDI
+- Above 2 → DDI
+- Crossing 2 → uncertain
+
+Combined uncertainty is typically wider and more realistic.
+
+---
+
+## Summary
+
+This pipeline demonstrates full uncertainty quantification using BHMA + PSA.

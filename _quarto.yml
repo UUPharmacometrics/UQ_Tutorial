@@ -2,24 +2,24 @@ project:
   type: book
 
 book:
-  title: "Uncertainty Quantification Tutorial"
-  author: "Gustaf Wellhagen, Xiaomei Chen, Niels Hendrickx, Andrew Hooker"
-  date: "6/16/2026"
+  title: "Uncertainty Quantification for Complex Models"
+  author: "CONFIRMS Consortium"
   chapters:
     - index.qmd
-    - intro.qmd
-    - summary.qmd
-    - references.qmd
-
-bibliography: references.bib
+    - chapters/01-introduction.qmd
+    - chapters/11-bhma.qmd
+    - chapters/12-psa.qmd
+    - chapters/13-plots.qmd
+    - chapters/30-tutorial-ddi.qmd
 
 format:
   html:
-    theme:
-      - cosmo
-      - brand
-  pdf:
-    documentclass: scrreprt
+    toc: true
+    number-sections: true
+    code-fold: true
 
-editor: visual
+execute:
+  echo: true
+  warning: false
 
+bibliography: references.bib

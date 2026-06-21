@@ -1,0 +1,10 @@
+#define __TBB_VERSION_STRINGS(N) \
+#N": BUILD_HOST		UU-F4LTY0JFQY (arm64)" ENDL \
+#N": BUILD_OS		macOS version 26.5.1" ENDL \
+#N": BUILD_KERNEL	Darwin Kernel Version 25.5.0: Mon Apr 27 20:40:51 PDT 2026; root:xnu-12377.121.6~2/RELEASE_ARM64_T8112" ENDL \
+#N": BUILD_CLANG	Apple clang version 21.0.0 (clang-2100.1.1.101)" ENDL \
+#N": BUILD_XCODE	xcode-select: error: tool 'xcodebuild' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance" ENDL \
+#N": BUILD_TARGET	arm64 on cc21.0.0_os26.5.1" ENDL \
+#N": BUILD_COMMAND	clang++ -O2 -DUSE_PTHREAD -stdlib=libc++ -arch arm64 -mmacosx-version-min=10.11 -fPIC -D__TBB_BUILD=1 -Wall -Wno-non-virtual-dtor -Wno-dangling-else -Wno-unknown-warning-option -Wno-deprecated-copy -DTBB_SUPPRESS_DEPRECATED_MESSAGES=1 -std=c++17 -I../tbb_2020.3/src -I../tbb_2020.3/src/rml/include -I../tbb_2020.3/include -I." ENDL \
+
+#define __TBB_DATETIME "tors 18 juni 2026 11:14:44 UTC"

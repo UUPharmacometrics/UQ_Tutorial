@@ -1,0 +1,27 @@
+# Visualization of Uncertainty
+
+## Interval comparison
+
+```{r}
+library(ggplot2)
+df <- data.frame(method=c("BHMA","PSA"),lower=c(1.1,1.2),upper=c(2,1.8))
+ggplot(df,aes(y=method))+
+ geom_errorbarh(aes(xmin=lower,xmax=upper))+
+ geom_point(aes(x=(lower+upper)/2))
+```
+
+## Interpretation
+
+BHMA often wider → reflects platform uncertainty
+
+PSA narrower → reflects parameter uncertainty
+
+Combined captures full uncertainty
+
+## Visualization is critical for:
+
+Communication to regulators
+
+Comparing methods
+
+Identifying dominant uncertainty sources

@@ -1,9 +1,0 @@
-# Introduction
-
-In this tutorial, you will learn about how to quantify uncertainty in complex models.
-
-See @knuth84 for additional discussion of literate programming.
-
-```{r}
-1 + 1
-```

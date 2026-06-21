@@ -1,0 +1,46 @@
+# Introduction
+
+Model-informed drug development (MIDD) plays an increasingly important role
+in modern regulatory decision-making. Mechanistic models, including
+physiologically based pharmacokinetic (PBPK) and quantitative systems
+pharmacology (QSP) models, are routinely used to predict drug exposure,
+drug–drug interactions (DDIs), and dosing strategies in special populations.
+
+However, these models are complex and rely on numerous assumptions and inputs.
+Uncertainty arises from multiple sources:
+- parameter uncertainty (e.g. enzyme kinetics)
+- model structure assumptions
+- variability across studies and populations
+
+A key challenge is that such uncertainty is often not fully quantified or
+communicated, limiting confidence in model-based decisions.
+
+## Uncertainty quantification
+
+Uncertainty quantification (UQ) provides a structured framework to:
+- characterise uncertainty in model inputs and outputs
+- propagate uncertainty through models
+- evaluate predictive reliability
+
+Two complementary approaches are central:
+
+### 1. Predictive performance uncertainty (BHMA)
+Bayesian hierarchical meta-analysis (BHMA) quantifies how well model predictions
+match observed data across studies, capturing:
+- systematic bias
+- between-study variability
+
+### 2. Parameter uncertainty (PSA)
+Probabilistic sensitivity analysis (PSA) propagates uncertainty in model inputs
+(e.g. kcat, Km) to assess their impact on predictions.
+
+## Aim of this book
+
+This book provides:
+- a practical introduction to UQ methods
+- reproducible workflows in R and Stan
+- a complete tutorial for DDI applications
+- guidance for regulatory interpretation
+
+It is developed within the CONFIRMS project, which evaluates best practices
+for uncertainty quantification in complex models.
