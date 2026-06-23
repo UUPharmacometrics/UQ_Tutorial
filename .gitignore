@@ -3,6 +3,7 @@
 .RData
 .Ruserdata
 
+cmdstan-2.39.0/
 /.quarto/
 **/*.quarto_ipynb
 *cmdstan-2.39.0/stan/src/stan/model/*
