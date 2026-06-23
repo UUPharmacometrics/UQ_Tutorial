@@ -3,6 +3,7 @@
 .RData
 .Ruserdata
 
+cmdstan*
 cmdstan-2.39.0*
 **/cmdstan-2.39.0*
 /.quarto/
