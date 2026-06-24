@@ -90,7 +90,7 @@ essential.
 
 ### Practical implication
 
-Even if bias is small, a large σ_stu can result in wide predictive intervals. This implies that the
+Even if bias is small, a large $\sigma_{stu}$ can result in wide predictive intervals. This implies that the
 model may not be reliable for decision-making without further refinement or additional evidence.
 
 ----------------------------------------------------------------------------------------------------
