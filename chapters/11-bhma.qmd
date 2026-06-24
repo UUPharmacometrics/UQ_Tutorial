@@ -39,8 +39,8 @@ draws <- fit$draws()
 ```{r}
 summary(draws)
 mcmc_trace(as_draws_array(draws), pars=c("beta_gmr","sigma_stu"))
-posterior::rhat(draws)
-ess_bulk(draws)
+apply(draws,3,posterior::rhat)
+apply(draws,3,ess_bulk)
 ```
 
 ## Posterior predictive

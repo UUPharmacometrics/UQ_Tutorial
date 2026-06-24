@@ -118,5 +118,75 @@
     "crumbs": [
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
     ]
+  },
+  {
+    "objectID": "chapters/11-bhma.html",
+    "href": "chapters/11-bhma.html",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "",
+    "text": "3.1 Overview\nBHMA is used to quantify uncertainty in model predictions across multiple studies. It captures two key components:",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-bhma.html#overview",
+    "href": "chapters/11-bhma.html#overview",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "",
+    "text": "Bias (systematic deviation between predictions and observations)\nBetween-study variability",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-bhma.html#model-formulation",
+    "href": "chapters/11-bhma.html#model-formulation",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.2 Model formulation",
+    "text": "3.2 Model formulation\nWe model the log-transformed GMR:\n\\(\\log(GMR_{obs,i}) \\sim \\mathcal{N}\\left( \\log(GMR_{pred,i}) + \\beta_{GMR},\\sqrt{\\frac{\\sigma_{obs,i}^2}{N_{sub,i}} + \\sigma_{stu}^2}\\right)\\)\nWhere: - \\(\\beta_{GMR}\\) = bias - \\(\\sigma_{stu}\\) = between-study variability",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-bhma.html#example-fit",
+    "href": "chapters/11-bhma.html#example-fit",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.3 Example fit",
+    "text": "3.3 Example fit\n\n\nCode\nlibrary(cmdstanr)\nlibrary(posterior)\nlibrary(bayesplot)\nsource(\"../code/bhma/fit_bhma.R\")\nsource(\"../code/simulation/generate_validation_sets.R\")\nset_cmdstan_path(\"../cmdstan-2.39.0/\")\n\nset.seed(123)\ndata &lt;- simulate_validation_data(50,15)\nfit &lt;- fit_bhma(data)\n\n\nRunning MCMC with 2 sequential chains...\n\nChain 1 Iteration:    1 / 1500 [  0%]  (Warmup) \nChain 1 Iteration:  100 / 1500 [  6%]  (Warmup) \nChain 1 Iteration:  200 / 1500 [ 13%]  (Warmup) \nChain 1 Iteration:  300 / 1500 [ 20%]  (Warmup) \nChain 1 Iteration:  400 / 1500 [ 26%]  (Warmup) \nChain 1 Iteration:  500 / 1500 [ 33%]  (Warmup) \nChain 1 Iteration:  600 / 1500 [ 40%]  (Warmup) \nChain 1 Iteration:  700 / 1500 [ 46%]  (Warmup) \nChain 1 Iteration:  800 / 1500 [ 53%]  (Warmup) \nChain 1 Iteration:  900 / 1500 [ 60%]  (Warmup) \nChain 1 Iteration: 1000 / 1500 [ 66%]  (Warmup) \nChain 1 Iteration: 1001 / 1500 [ 66%]  (Sampling) \nChain 1 Iteration: 1100 / 1500 [ 73%]  (Sampling) \nChain 1 Iteration: 1200 / 1500 [ 80%]  (Sampling) \nChain 1 Iteration: 1300 / 1500 [ 86%]  (Sampling) \nChain 1 Iteration: 1400 / 1500 [ 93%]  (Sampling) \nChain 1 Iteration: 1500 / 1500 [100%]  (Sampling) \nChain 1 finished in 0.0 seconds.\nChain 2 Iteration:    1 / 1500 [  0%]  (Warmup) \nChain 2 Iteration:  100 / 1500 [  6%]  (Warmup) \nChain 2 Iteration:  200 / 1500 [ 13%]  (Warmup) \nChain 2 Iteration:  300 / 1500 [ 20%]  (Warmup) \nChain 2 Iteration:  400 / 1500 [ 26%]  (Warmup) \nChain 2 Iteration:  500 / 1500 [ 33%]  (Warmup) \nChain 2 Iteration:  600 / 1500 [ 40%]  (Warmup) \nChain 2 Iteration:  700 / 1500 [ 46%]  (Warmup) \nChain 2 Iteration:  800 / 1500 [ 53%]  (Warmup) \nChain 2 Iteration:  900 / 1500 [ 60%]  (Warmup) \nChain 2 Iteration: 1000 / 1500 [ 66%]  (Warmup) \nChain 2 Iteration: 1001 / 1500 [ 66%]  (Sampling) \nChain 2 Iteration: 1100 / 1500 [ 73%]  (Sampling) \nChain 2 Iteration: 1200 / 1500 [ 80%]  (Sampling) \nChain 2 Iteration: 1300 / 1500 [ 86%]  (Sampling) \nChain 2 Iteration: 1400 / 1500 [ 93%]  (Sampling) \nChain 2 Iteration: 1500 / 1500 [100%]  (Sampling) \nChain 2 finished in 0.0 seconds.\n\nBoth chains finished successfully.\nMean chain execution time: 0.0 seconds.\nTotal execution time: 0.3 seconds.\n\n\nCode\ndraws &lt;- fit$draws()",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-bhma.html#diagnostics",
+    "href": "chapters/11-bhma.html#diagnostics",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.4 Diagnostics",
+    "text": "3.4 Diagnostics\n\n\nCode\nsummary(draws)\n\n\n# A tibble: 3 × 10\n  variable     mean  median    sd   mad      q5     q95  rhat ess_bulk ess_tail\n  &lt;chr&gt;       &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;\n1 lp__      -40.1   -39.7   1.03  0.758 -42.1   -39.1    1.00     433.     640.\n2 beta_gmr    0.101   0.103 0.182 0.175  -0.203   0.396  1.01     738.     595.\n3 sigma_stu   1.33    1.32  0.140 0.134   1.11    1.58   1.00     825.     749.\n\n\nCode\nmcmc_trace(as_draws_array(draws), pars=c(\"beta_gmr\",\"sigma_stu\"))\n\n\n\n\n\n\n\n\n\nCode\napply(draws,3,posterior::rhat)\n\n\n     lp__  beta_gmr sigma_stu \n 1.001206  1.006271  1.001430 \n\n\nCode\napply(draws,3,ess_bulk)\n\n\n     lp__  beta_gmr sigma_stu \n 433.1327  737.7444  825.1061",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-bhma.html#posterior-predictive",
+    "href": "chapters/11-bhma.html#posterior-predictive",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.5 Posterior predictive",
+    "text": "3.5 Posterior predictive\n\n\nCode\npp &lt;- rnorm(1000, mean(draws[,,\"beta_gmr\"]), mean(draws[,,\"sigma_stu\"]))\nhist(pp)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-bhma.html#interpretation-of-results",
+    "href": "chapters/11-bhma.html#interpretation-of-results",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.6 Interpretation of results",
+    "text": "3.6 Interpretation of results\nThe BHMA model provides two key outputs: the bias parameter (\\(\\beta_{GMR}\\)) and the between-study variability (\\(\\sigma_{stu}\\)). These quantities directly inform how reliable model predictions are across different scenarios.\n\n3.6.1 Bias (\\(\\beta_{GMR}\\))\n\nIf \\(\\beta_{GMR}\\) ≈ 0: → predictions are unbiased on average\n\nIf \\(\\beta_{GMR}\\) &gt; 0: → model tends to overpredict DDI magnitude\n\nIf \\(\\beta_{GMR}\\) &lt; 0: → model tends to underpredict\n\nA large bias indicates systematic model misspecification and may require model refinement.\n\n\n\n3.6.2 Between-study variability (\\(\\sigma_{stu}\\))\nThis parameter reflects heterogeneity across studies:\n\nSmall \\(\\sigma_{stu}\\): → consistent model performance\n\nLarge \\(\\sigma_{stu}\\): → predictions vary substantially across contexts\n\nThis is particularly important for regulatory applications, where robustness across studies is essential.\n\n\n\n3.6.3 Practical implication\nEven if bias is small, a large σ_stu can result in wide predictive intervals. This implies that the model may not be reliable for decision-making without further refinement or additional evidence.\n\n\n\n3.6.4 Regulatory relevance\nRegulators are typically concerned with: - whether uncertainty intervals cross critical thresholds - whether predictions are robust across populations\nBHMA directly addresses these questions by quantifying platform-level uncertainty.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
   }
 ]
