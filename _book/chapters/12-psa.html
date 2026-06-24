@@ -225,8 +225,8 @@ window.Quarto = {
   <li><a href="#psa" id="toc-psa" class="nav-link" data-scroll-target="#psa"><span class="header-section-number">4.3</span> PSA</a></li>
   <li><a href="#interpretation-of-results" id="toc-interpretation-of-results" class="nav-link" data-scroll-target="#interpretation-of-results"><span class="header-section-number">4.4</span> Interpretation of results</a>
   <ul class="collapse">
-  <li><a href="#bias-β_gmr" id="toc-bias-β_gmr" class="nav-link" data-scroll-target="#bias-β_gmr"><span class="header-section-number">4.4.1</span> Bias (β_GMR)</a></li>
-  <li><a href="#between-study-variability-σ_stu" id="toc-between-study-variability-σ_stu" class="nav-link" data-scroll-target="#between-study-variability-σ_stu"><span class="header-section-number">4.4.2</span> Between-study variability (σ_stu)</a></li>
+  <li><a href="#bias-beta_gmr" id="toc-bias-beta_gmr" class="nav-link" data-scroll-target="#bias-beta_gmr"><span class="header-section-number">4.4.1</span> Bias (<span class="math inline">\(\beta_{GMR}\)</span>)</a></li>
+  <li><a href="#between-study-variability-sigma_stu" id="toc-between-study-variability-sigma_stu" class="nav-link" data-scroll-target="#between-study-variability-sigma_stu"><span class="header-section-number">4.4.2</span> Between-study variability (<span class="math inline">\(\sigma_{stu}\)</span>)</a></li>
   <li><a href="#practical-implication" id="toc-practical-implication" class="nav-link" data-scroll-target="#practical-implication"><span class="header-section-number">4.4.3</span> Practical implication</a></li>
   <li><a href="#regulatory-relevance" id="toc-regulatory-relevance" class="nav-link" data-scroll-target="#regulatory-relevance"><span class="header-section-number">4.4.4</span> Regulatory relevance</a></li>
   </ul></li>
@@ -262,8 +262,8 @@ window.Quarto = {
 <section id="theory" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="theory"><span class="header-section-number">4.2</span> Theory</h2>
 <p>Let <span class="math inline">\(\theta\)</span> be uncertain parameters.</p>
-<p>We define: [ p() ]</p>
-<p>Model output: [ Y = f() ]</p>
+<p>We define: <span class="math inline">\(\theta \sim p(\theta)\)</span></p>
+<p>Model output: <span class="math inline">\(Y = f(\theta)\)</span></p>
 <p>PSA approximates the distribution of <span class="math inline">\(Y\)</span> by sampling:</p>
 <ol type="1">
 <li>Draw <span class="math inline">\(\theta^{(k)}\)</span> from <span class="math inline">\(p(\theta)\)</span><br>
@@ -297,33 +297,33 @@ window.Quarto = {
 </section>
 <section id="interpretation-of-results" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="interpretation-of-results"><span class="header-section-number">4.4</span> Interpretation of results</h2>
-<p>The BHMA model provides two key outputs: the bias parameter (β_GMR) and the between-study variability (σ_stu). These quantities directly inform how reliable model predictions are across different scenarios.</p>
-<section id="bias-β_gmr" class="level3" data-number="4.4.1">
-<h3 data-number="4.4.1" class="anchored" data-anchor-id="bias-β_gmr"><span class="header-section-number">4.4.1</span> Bias (β_GMR)</h3>
+<p>The BHMA model provides two key outputs: the bias parameter (<span class="math inline">\(\beta_{GMR}\)</span>) and the between-study variability (<span class="math inline">\(\sigma_{stu}\)</span>). These quantities directly inform how reliable model predictions are across different scenarios.</p>
+<section id="bias-beta_gmr" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="bias-beta_gmr"><span class="header-section-number">4.4.1</span> Bias (<span class="math inline">\(\beta_{GMR}\)</span>)</h3>
 <ul>
-<li>If β_GMR ≈ 0: → predictions are unbiased on average<br>
+<li>If <span class="math inline">\(\beta_{GMR}\)</span> ≈ 0: → predictions are unbiased on average<br>
 </li>
-<li>If β_GMR &gt; 0: → model tends to overpredict DDI magnitude<br>
+<li>If <span class="math inline">\(\beta_{GMR}\)</span> &gt; 0: → model tends to overpredict DDI magnitude<br>
 </li>
-<li>If β_GMR &lt; 0: → model tends to underpredict</li>
+<li>If <span class="math inline">\(\beta_{GMR}\)</span> &lt; 0: → model tends to underpredict</li>
 </ul>
 <p>A large bias indicates systematic model misspecification and may require model refinement.</p>
 <hr>
 </section>
-<section id="between-study-variability-σ_stu" class="level3" data-number="4.4.2">
-<h3 data-number="4.4.2" class="anchored" data-anchor-id="between-study-variability-σ_stu"><span class="header-section-number">4.4.2</span> Between-study variability (σ_stu)</h3>
+<section id="between-study-variability-sigma_stu" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="between-study-variability-sigma_stu"><span class="header-section-number">4.4.2</span> Between-study variability (<span class="math inline">\(\sigma_{stu}\)</span>)</h3>
 <p>This parameter reflects heterogeneity across studies:</p>
 <ul>
-<li>Small σ_stu: → consistent model performance<br>
+<li>Small <span class="math inline">\(\sigma_{stu}\)</span>: → consistent model performance<br>
 </li>
-<li>Large σ_stu: → predictions vary substantially across contexts</li>
+<li>Large <span class="math inline">\(\sigma_{stu}\)</span>: → predictions vary substantially across contexts</li>
 </ul>
 <p>This is particularly important for regulatory applications, where robustness across studies is essential.</p>
 <hr>
 </section>
 <section id="practical-implication" class="level3" data-number="4.4.3">
 <h3 data-number="4.4.3" class="anchored" data-anchor-id="practical-implication"><span class="header-section-number">4.4.3</span> Practical implication</h3>
-<p>Even if bias is small, a large σ_stu can result in wide predictive intervals. This implies that the model may not be reliable for decision-making without further refinement or additional evidence.</p>
+<p>Even if bias is small, a large <span class="math inline">\(\sigma_{stu}\)</span> can result in wide predictive intervals. This implies that the model may not be reliable for decision-making without further refinement or additional evidence.</p>
 <hr>
 </section>
 <section id="regulatory-relevance" class="level3" data-number="4.4.4">

@@ -352,12 +352,12 @@ Total execution time: 0.3 seconds.</code></pre>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 10
-  variable       mean median    sd   mad     q5   q95  rhat ess_bulk ess_tail
-  &lt;chr&gt;         &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
-1 beta_gmr      0.103  0.102 0.179 0.181 -0.192 0.389 1.000     966.     742.
-2 sigma_stu     1.33   1.32  0.134 0.123  1.13  1.57  1.00      857.     719.
-3 ratio_mean_gt 0.495  0     0.500 0      0     1     1.000     904.      NA 
-4 ratio_sd_gt   0.647  1     0.478 0      0     1     1.000     867.      NA </code></pre>
+  variable       mean median     sd    mad     q5   q95  rhat ess_bulk ess_tail
+  &lt;chr&gt;         &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+1 beta_gmr      0.123  0.123 0.0409 0.0393 0.0557 0.193 1.00      901.     593.
+2 sigma_stu     0.271  0.269 0.0287 0.0281 0.229  0.321 1.000     951.     556.
+3 ratio_mean_gt 0.544  1     0.498  0      0      1     1.00     1034.      NA 
+4 ratio_sd_gt   0.697  1     0.460  0      0      1     0.999     888.      NA </code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
@@ -376,7 +376,7 @@ Total execution time: 0.3 seconds.</code></pre>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>     beta_gmr     sigma_stu ratio_mean_gt   ratio_sd_gt 
-    0.9998339     1.0009016     0.9997551     0.9996876 </code></pre>
+    1.0019501     0.9997857     1.0002776     0.9994714 </code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
@@ -384,7 +384,7 @@ Total execution time: 0.3 seconds.</code></pre>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>     beta_gmr     sigma_stu ratio_mean_gt   ratio_sd_gt 
-     965.8654      857.2461      904.3268      867.2391 </code></pre>
+     900.9963      950.8881     1034.0881      887.8630 </code></pre>
 </div>
 </div>
 </section>
@@ -403,17 +403,6 @@ Total execution time: 0.3 seconds.</code></pre>
 <div>
 <figure class="figure">
 <p><img src="11-bhma_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(<span class="fu">apply</span>(pp,<span class="dv">2</span>,mean))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="11-bhma_files/figure-html/unnamed-chunk-3-2.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -447,7 +436,7 @@ Total execution time: 0.3 seconds.</code></pre>
 </section>
 <section id="practical-implication" class="level3" data-number="3.6.3">
 <h3 data-number="3.6.3" class="anchored" data-anchor-id="practical-implication"><span class="header-section-number">3.6.3</span> Practical implication</h3>
-<p>Even if bias is small, a large σ_stu can result in wide predictive intervals. This implies that the model may not be reliable for decision-making without further refinement or additional evidence.</p>
+<p>Even if bias is small, a large <span class="math inline">\(\sigma_{stu}\)</span> can result in wide predictive intervals. This implies that the model may not be reliable for decision-making without further refinement or additional evidence.</p>
 <hr>
 </section>
 <section id="regulatory-relevance" class="level3" data-number="3.6.4">

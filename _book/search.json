@@ -4,9 +4,109 @@
     "href": "index.html",
     "title": "Uncertainty Quantification for Complex Models",
     "section": "",
-    "text": "1 Uncertainty Quantification Book\n\nTask 1\nTask 2\nTask 3\nTask 4\nTask 5\nTask 6\nTask 7\nTask 8\nTask 9\nTask 10",
+    "text": "1 Uncertainty Quantification Book\n\nTask 1\nTask 2\nTask 3\nTask 4\nTask 5\nTask 6\nTask 7\nTask 8\nTask 9\nTask 10\nTask 11",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Uncertainty Quantification Book</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduction.html",
+    "href": "chapters/01-introduction.html",
+    "title": "2  Introduction",
+    "section": "",
+    "text": "2.1 Uncertainty quantification\nModel-informed drug development (MIDD) plays an increasingly important role in modern regulatory decision-making. Mechanistic models, including physiologically based pharmacokinetic (PBPK) and quantitative systems pharmacology (QSP) models, are routinely used to predict drug exposure, drug–drug interactions (DDIs), and dosing strategies in special populations.\nHowever, these models are complex and rely on numerous assumptions and inputs. Uncertainty arises from multiple sources: - parameter uncertainty (e.g. enzyme kinetics) - model structure assumptions - variability across studies and populations\nA key challenge is that such uncertainty is often not fully quantified or communicated, limiting confidence in model-based decisions.\nUncertainty quantification (UQ) provides a structured framework to: - characterise uncertainty in model inputs and outputs - propagate uncertainty through models - evaluate predictive reliability\nTwo complementary approaches are central:",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduction.html#uncertainty-quantification",
+    "href": "chapters/01-introduction.html#uncertainty-quantification",
+    "title": "2  Introduction",
+    "section": "",
+    "text": "2.1.1 1. Predictive performance uncertainty (BHMA)\nBayesian hierarchical meta-analysis (BHMA) quantifies how well model predictions match observed data across studies, capturing: - systematic bias - between-study variability\n\n\n2.1.2 2. Parameter uncertainty (PSA)\nProbabilistic sensitivity analysis (PSA) propagates uncertainty in model inputs (e.g. kcat, Km) to assess their impact on predictions.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduction.html#aim-of-this-book",
+    "href": "chapters/01-introduction.html#aim-of-this-book",
+    "title": "2  Introduction",
+    "section": "2.2 Aim of this book",
+    "text": "2.2 Aim of this book\nThis book provides: - a practical introduction to UQ methods - reproducible workflows in R and Stan - a complete tutorial for DDI applications - guidance for regulatory interpretation\nIt is developed within the CONFIRMS project, which evaluates best practices for uncertainty quantification in complex models.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-bhma.html",
+    "href": "chapters/11-bhma.html",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "",
+    "text": "3.1 Overview\nBHMA is used to quantify uncertainty in model predictions across multiple studies. It captures two key components:",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-bhma.html#overview",
+    "href": "chapters/11-bhma.html#overview",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "",
+    "text": "Bias (systematic deviation between predictions and observations)\nBetween-study variability",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-bhma.html#model-formulation",
+    "href": "chapters/11-bhma.html#model-formulation",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.2 Model formulation",
+    "text": "3.2 Model formulation\nWe model the log-transformed GMR:\n\\(\\log(GMR_{obs,i}) \\sim \\mathcal{N}\\left( \\log(GMR_{pred,i}) + \\beta_{GMR},\\sqrt{\\frac{\\sigma_{obs,i}^2}{N_{sub,i}} + \\sigma_{stu}^2}\\right)\\)\nWhere: - \\(\\beta_{GMR}\\) = bias - \\(\\sigma_{stu}\\) = between-study variability",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-bhma.html#example-fit",
+    "href": "chapters/11-bhma.html#example-fit",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.3 Example fit",
+    "text": "3.3 Example fit\n\n\nCode\nlibrary(cmdstanr)\nlibrary(posterior)\nlibrary(bayesplot)\nlibrary(tidyverse)\nsource(\"../code/bhma/fit_bhma.R\")\nsource(\"../code/simulation/generate_validation_sets.R\")\nset_cmdstan_path(\"../cmdstan-2.39.0/\")\n\nset.seed(123)\ndata &lt;- simulate_validation_data(50,15)\nfit &lt;- fit_bhma(data)\n\n\nRunning MCMC with 2 sequential chains...\n\nChain 1 Iteration:    1 / 1500 [  0%]  (Warmup) \nChain 1 Iteration:  100 / 1500 [  6%]  (Warmup) \nChain 1 Iteration:  200 / 1500 [ 13%]  (Warmup) \nChain 1 Iteration:  300 / 1500 [ 20%]  (Warmup) \nChain 1 Iteration:  400 / 1500 [ 26%]  (Warmup) \nChain 1 Iteration:  500 / 1500 [ 33%]  (Warmup) \nChain 1 Iteration:  600 / 1500 [ 40%]  (Warmup) \nChain 1 Iteration:  700 / 1500 [ 46%]  (Warmup) \nChain 1 Iteration:  800 / 1500 [ 53%]  (Warmup) \nChain 1 Iteration:  900 / 1500 [ 60%]  (Warmup) \nChain 1 Iteration: 1000 / 1500 [ 66%]  (Warmup) \nChain 1 Iteration: 1001 / 1500 [ 66%]  (Sampling) \nChain 1 Iteration: 1100 / 1500 [ 73%]  (Sampling) \nChain 1 Iteration: 1200 / 1500 [ 80%]  (Sampling) \nChain 1 Iteration: 1300 / 1500 [ 86%]  (Sampling) \nChain 1 Iteration: 1400 / 1500 [ 93%]  (Sampling) \nChain 1 Iteration: 1500 / 1500 [100%]  (Sampling) \nChain 1 finished in 0.0 seconds.\nChain 2 Iteration:    1 / 1500 [  0%]  (Warmup) \nChain 2 Iteration:  100 / 1500 [  6%]  (Warmup) \nChain 2 Iteration:  200 / 1500 [ 13%]  (Warmup) \nChain 2 Iteration:  300 / 1500 [ 20%]  (Warmup) \nChain 2 Iteration:  400 / 1500 [ 26%]  (Warmup) \nChain 2 Iteration:  500 / 1500 [ 33%]  (Warmup) \nChain 2 Iteration:  600 / 1500 [ 40%]  (Warmup) \nChain 2 Iteration:  700 / 1500 [ 46%]  (Warmup) \nChain 2 Iteration:  800 / 1500 [ 53%]  (Warmup) \nChain 2 Iteration:  900 / 1500 [ 60%]  (Warmup) \nChain 2 Iteration: 1000 / 1500 [ 66%]  (Warmup) \nChain 2 Iteration: 1001 / 1500 [ 66%]  (Sampling) \nChain 2 Iteration: 1100 / 1500 [ 73%]  (Sampling) \nChain 2 Iteration: 1200 / 1500 [ 80%]  (Sampling) \nChain 2 Iteration: 1300 / 1500 [ 86%]  (Sampling) \nChain 2 Iteration: 1400 / 1500 [ 93%]  (Sampling) \nChain 2 Iteration: 1500 / 1500 [100%]  (Sampling) \nChain 2 finished in 0.0 seconds.\n\nBoth chains finished successfully.\nMean chain execution time: 0.0 seconds.\nTotal execution time: 0.3 seconds.\n\n\nCode\ndraws &lt;- fit$draws(variables = c(\"beta_gmr\", \"sigma_stu\",\n                                          \"ratio_mean_gt\", \n                                          \"ratio_sd_gt\"))",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-bhma.html#diagnostics",
+    "href": "chapters/11-bhma.html#diagnostics",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.4 Diagnostics",
+    "text": "3.4 Diagnostics\n\n\nCode\nfit$summary(variables = c(\"beta_gmr\", \"sigma_stu\",\n                                          \"ratio_mean_gt\", \n                                          \"ratio_sd_gt\"))\n\n\n# A tibble: 4 × 10\n  variable       mean median     sd    mad     q5   q95  rhat ess_bulk ess_tail\n  &lt;chr&gt;         &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;\n1 beta_gmr      0.123  0.123 0.0409 0.0393 0.0557 0.193 1.00      901.     593.\n2 sigma_stu     0.271  0.269 0.0287 0.0281 0.229  0.321 1.000     951.     556.\n3 ratio_mean_gt 0.544  1     0.498  0      0      1     1.00     1034.      NA \n4 ratio_sd_gt   0.697  1     0.460  0      0      1     0.999     888.      NA \n\n\nCode\nmcmc_trace(as_draws_array(draws), pars=c(\"beta_gmr\",\"sigma_stu\"))\n\n\n\n\n\n\n\n\n\nCode\napply(draws,3,posterior::rhat)\n\n\n     beta_gmr     sigma_stu ratio_mean_gt   ratio_sd_gt \n    1.0019501     0.9997857     1.0002776     0.9994714 \n\n\nCode\napply(draws,3,ess_bulk)\n\n\n     beta_gmr     sigma_stu ratio_mean_gt   ratio_sd_gt \n     900.9963      950.8881     1034.0881      887.8630",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-bhma.html#posterior-predictive-check",
+    "href": "chapters/11-bhma.html#posterior-predictive-check",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.5 Posterior predictive check",
+    "text": "3.5 Posterior predictive check\n\n\nCode\npp &lt;- fit$draws(variables = c(\"predR\"),format = \"draws_matrix\")%&gt;%as.data.frame\ncolnames(pp) &lt;- 1:50\nppc &lt;- pp%&gt;%gather(ID,value)\n\nggplot(ppc%&gt;%mutate(ID=as.numeric(ID))%&gt;%filter(ID&lt;10))+geom_histogram(aes(x=value),fill=\"white\",color=\"black\")+facet_wrap(~ID,scales=\"free\")+geom_vline(data=data%&gt;%mutate(ID=study_id)%&gt;%filter(ID&lt;10),aes(xintercept=gmr_obs),color=\"red\")+theme_classic()",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-bhma.html#interpretation-of-results",
+    "href": "chapters/11-bhma.html#interpretation-of-results",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.6 Interpretation of results",
+    "text": "3.6 Interpretation of results\nThe BHMA model provides two key outputs: the bias parameter (\\(\\beta_{GMR}\\)) and the between-study variability (\\(\\sigma_{stu}\\)). These quantities directly inform how reliable model predictions are across different scenarios.\n\n3.6.1 Bias (\\(\\beta_{GMR}\\))\n\nIf \\(\\beta_{GMR}\\) ≈ 0: → predictions are unbiased on average\n\nIf \\(\\beta_{GMR}\\) &gt; 0: → model tends to overpredict DDI magnitude\n\nIf \\(\\beta_{GMR}\\) &lt; 0: → model tends to underpredict\n\nA large bias indicates systematic model misspecification and may require model refinement.\n\n\n\n3.6.2 Between-study variability (\\(\\sigma_{stu}\\))\nThis parameter reflects heterogeneity across studies:\n\nSmall \\(\\sigma_{stu}\\): → consistent model performance\n\nLarge \\(\\sigma_{stu}\\): → predictions vary substantially across contexts\n\nThis is particularly important for regulatory applications, where robustness across studies is essential.\n\n\n\n3.6.3 Practical implication\nEven if bias is small, a large \\(\\sigma_{stu}\\) can result in wide predictive intervals. This implies that the model may not be reliable for decision-making without further refinement or additional evidence.\n\n\n\n3.6.4 Regulatory relevance\nRegulators are typically concerned with: - whether uncertainty intervals cross critical thresholds - whether predictions are robust across populations\nBHMA directly addresses these questions by quantifying platform-level uncertainty.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
     ]
   },
   {
@@ -24,7 +124,7 @@
     "href": "chapters/12-psa.html#theory",
     "title": "4  Probabilistic Sensitivity Analysis (PSA)",
     "section": "4.2 Theory",
-    "text": "4.2 Theory\nLet \\(\\theta\\) be uncertain parameters.\nWe define: [ p() ]\nModel output: [ Y = f() ]\nPSA approximates the distribution of \\(Y\\) by sampling:\n\nDraw \\(\\theta^{(k)}\\) from \\(p(\\theta)\\)\n\nCompute \\(Y^{(k)} = f(\\theta^{(k)})\\)\n\nRepeat",
+    "text": "4.2 Theory\nLet \\(\\theta\\) be uncertain parameters.\nWe define: \\(\\theta \\sim p(\\theta)\\)\nModel output: \\(Y = f(\\theta)\\)\nPSA approximates the distribution of \\(Y\\) by sampling:\n\nDraw \\(\\theta^{(k)}\\) from \\(p(\\theta)\\)\n\nCompute \\(Y^{(k)} = f(\\theta^{(k)})\\)\n\nRepeat",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
     ]
@@ -44,7 +144,7 @@
     "href": "chapters/12-psa.html#interpretation-of-results",
     "title": "4  Probabilistic Sensitivity Analysis (PSA)",
     "section": "4.4 Interpretation of results",
-    "text": "4.4 Interpretation of results\nThe BHMA model provides two key outputs: the bias parameter (β_GMR) and the between-study variability (σ_stu). These quantities directly inform how reliable model predictions are across different scenarios.\n\n4.4.1 Bias (β_GMR)\n\nIf β_GMR ≈ 0: → predictions are unbiased on average\n\nIf β_GMR &gt; 0: → model tends to overpredict DDI magnitude\n\nIf β_GMR &lt; 0: → model tends to underpredict\n\nA large bias indicates systematic model misspecification and may require model refinement.\n\n\n\n4.4.2 Between-study variability (σ_stu)\nThis parameter reflects heterogeneity across studies:\n\nSmall σ_stu: → consistent model performance\n\nLarge σ_stu: → predictions vary substantially across contexts\n\nThis is particularly important for regulatory applications, where robustness across studies is essential.\n\n\n\n4.4.3 Practical implication\nEven if bias is small, a large σ_stu can result in wide predictive intervals. This implies that the model may not be reliable for decision-making without further refinement or additional evidence.\n\n\n\n4.4.4 Regulatory relevance\nRegulators are typically concerned with: - whether uncertainty intervals cross critical thresholds - whether predictions are robust across populations\nBHMA directly addresses these questions by quantifying platform-level uncertainty.",
+    "text": "4.4 Interpretation of results\nThe BHMA model provides two key outputs: the bias parameter (\\(\\beta_{GMR}\\)) and the between-study variability (\\(\\sigma_{stu}\\)). These quantities directly inform how reliable model predictions are across different scenarios.\n\n4.4.1 Bias (\\(\\beta_{GMR}\\))\n\nIf \\(\\beta_{GMR}\\) ≈ 0: → predictions are unbiased on average\n\nIf \\(\\beta_{GMR}\\) &gt; 0: → model tends to overpredict DDI magnitude\n\nIf \\(\\beta_{GMR}\\) &lt; 0: → model tends to underpredict\n\nA large bias indicates systematic model misspecification and may require model refinement.\n\n\n\n4.4.2 Between-study variability (\\(\\sigma_{stu}\\))\nThis parameter reflects heterogeneity across studies:\n\nSmall \\(\\sigma_{stu}\\): → consistent model performance\n\nLarge \\(\\sigma_{stu}\\): → predictions vary substantially across contexts\n\nThis is particularly important for regulatory applications, where robustness across studies is essential.\n\n\n\n4.4.3 Practical implication\nEven if bias is small, a large \\(\\sigma_{stu}\\) can result in wide predictive intervals. This implies that the model may not be reliable for decision-making without further refinement or additional evidence.\n\n\n\n4.4.4 Regulatory relevance\nRegulators are typically concerned with: - whether uncertainty intervals cross critical thresholds - whether predictions are robust across populations\nBHMA directly addresses these questions by quantifying platform-level uncertainty.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
     ]
@@ -117,116 +217,6 @@
     "text": "14.1 Summary\nThis pipeline demonstrates full uncertainty quantification using BHMA + PSA.",
     "crumbs": [
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/11-bhma.html",
-    "href": "chapters/11-bhma.html",
-    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
-    "section": "",
-    "text": "3.1 Overview\nBHMA is used to quantify uncertainty in model predictions across multiple studies. It captures two key components:",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/11-bhma.html#overview",
-    "href": "chapters/11-bhma.html#overview",
-    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
-    "section": "",
-    "text": "Bias (systematic deviation between predictions and observations)\nBetween-study variability",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/11-bhma.html#model-formulation",
-    "href": "chapters/11-bhma.html#model-formulation",
-    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
-    "section": "3.2 Model formulation",
-    "text": "3.2 Model formulation\nWe model the log-transformed GMR:\n\\(\\log(GMR_{obs,i}) \\sim \\mathcal{N}\\left( \\log(GMR_{pred,i}) + \\beta_{GMR},\\sqrt{\\frac{\\sigma_{obs,i}^2}{N_{sub,i}} + \\sigma_{stu}^2}\\right)\\)\nWhere: - \\(\\beta_{GMR}\\) = bias - \\(\\sigma_{stu}\\) = between-study variability",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/11-bhma.html#example-fit",
-    "href": "chapters/11-bhma.html#example-fit",
-    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
-    "section": "3.3 Example fit",
-    "text": "3.3 Example fit\n\n\nCode\nlibrary(cmdstanr)\nlibrary(posterior)\nlibrary(bayesplot)\nlibrary(tidyverse)\nsource(\"../code/bhma/fit_bhma.R\")\nsource(\"../code/simulation/generate_validation_sets.R\")\nset_cmdstan_path(\"../cmdstan-2.39.0/\")\n\nset.seed(123)\ndata &lt;- simulate_validation_data(50,15)\nfit &lt;- fit_bhma(data)\n\n\nRunning MCMC with 2 sequential chains...\n\nChain 1 Iteration:    1 / 1500 [  0%]  (Warmup) \nChain 1 Iteration:  100 / 1500 [  6%]  (Warmup) \nChain 1 Iteration:  200 / 1500 [ 13%]  (Warmup) \nChain 1 Iteration:  300 / 1500 [ 20%]  (Warmup) \nChain 1 Iteration:  400 / 1500 [ 26%]  (Warmup) \nChain 1 Iteration:  500 / 1500 [ 33%]  (Warmup) \nChain 1 Iteration:  600 / 1500 [ 40%]  (Warmup) \nChain 1 Iteration:  700 / 1500 [ 46%]  (Warmup) \nChain 1 Iteration:  800 / 1500 [ 53%]  (Warmup) \nChain 1 Iteration:  900 / 1500 [ 60%]  (Warmup) \nChain 1 Iteration: 1000 / 1500 [ 66%]  (Warmup) \nChain 1 Iteration: 1001 / 1500 [ 66%]  (Sampling) \nChain 1 Iteration: 1100 / 1500 [ 73%]  (Sampling) \nChain 1 Iteration: 1200 / 1500 [ 80%]  (Sampling) \nChain 1 Iteration: 1300 / 1500 [ 86%]  (Sampling) \nChain 1 Iteration: 1400 / 1500 [ 93%]  (Sampling) \nChain 1 Iteration: 1500 / 1500 [100%]  (Sampling) \nChain 1 finished in 0.0 seconds.\nChain 2 Iteration:    1 / 1500 [  0%]  (Warmup) \nChain 2 Iteration:  100 / 1500 [  6%]  (Warmup) \nChain 2 Iteration:  200 / 1500 [ 13%]  (Warmup) \nChain 2 Iteration:  300 / 1500 [ 20%]  (Warmup) \nChain 2 Iteration:  400 / 1500 [ 26%]  (Warmup) \nChain 2 Iteration:  500 / 1500 [ 33%]  (Warmup) \nChain 2 Iteration:  600 / 1500 [ 40%]  (Warmup) \nChain 2 Iteration:  700 / 1500 [ 46%]  (Warmup) \nChain 2 Iteration:  800 / 1500 [ 53%]  (Warmup) \nChain 2 Iteration:  900 / 1500 [ 60%]  (Warmup) \nChain 2 Iteration: 1000 / 1500 [ 66%]  (Warmup) \nChain 2 Iteration: 1001 / 1500 [ 66%]  (Sampling) \nChain 2 Iteration: 1100 / 1500 [ 73%]  (Sampling) \nChain 2 Iteration: 1200 / 1500 [ 80%]  (Sampling) \nChain 2 Iteration: 1300 / 1500 [ 86%]  (Sampling) \nChain 2 Iteration: 1400 / 1500 [ 93%]  (Sampling) \nChain 2 Iteration: 1500 / 1500 [100%]  (Sampling) \nChain 2 finished in 0.0 seconds.\n\nBoth chains finished successfully.\nMean chain execution time: 0.0 seconds.\nTotal execution time: 0.3 seconds.\n\n\nCode\ndraws &lt;- fit$draws(variables = c(\"beta_gmr\", \"sigma_stu\",\n                                          \"ratio_mean_gt\", \n                                          \"ratio_sd_gt\"))",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/11-bhma.html#diagnostics",
-    "href": "chapters/11-bhma.html#diagnostics",
-    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
-    "section": "3.4 Diagnostics",
-    "text": "3.4 Diagnostics\n\n\nCode\nfit$summary(variables = c(\"beta_gmr\", \"sigma_stu\",\n                                          \"ratio_mean_gt\", \n                                          \"ratio_sd_gt\"))\n\n\n# A tibble: 4 × 10\n  variable       mean median    sd   mad     q5   q95  rhat ess_bulk ess_tail\n  &lt;chr&gt;         &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;\n1 beta_gmr      0.103  0.102 0.179 0.181 -0.192 0.389 1.000     966.     742.\n2 sigma_stu     1.33   1.32  0.134 0.123  1.13  1.57  1.00      857.     719.\n3 ratio_mean_gt 0.495  0     0.500 0      0     1     1.000     904.      NA \n4 ratio_sd_gt   0.647  1     0.478 0      0     1     1.000     867.      NA \n\n\nCode\nmcmc_trace(as_draws_array(draws), pars=c(\"beta_gmr\",\"sigma_stu\"))\n\n\n\n\n\n\n\n\n\nCode\napply(draws,3,posterior::rhat)\n\n\n     beta_gmr     sigma_stu ratio_mean_gt   ratio_sd_gt \n    0.9998339     1.0009016     0.9997551     0.9996876 \n\n\nCode\napply(draws,3,ess_bulk)\n\n\n     beta_gmr     sigma_stu ratio_mean_gt   ratio_sd_gt \n     965.8654      857.2461      904.3268      867.2391",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/11-bhma.html#posterior-predictive",
-    "href": "chapters/11-bhma.html#posterior-predictive",
-    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
-    "section": "3.5 Posterior predictive",
-    "text": "3.5 Posterior predictive\n\n\nCode\npp &lt;- rnorm(1000, mean(draws[,,\"beta_gmr\"]), mean(draws[,,\"sigma_stu\"]))\npp &lt;- apply(draws[,,6:55],1,mean)\n\nhist(pp)",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/11-bhma.html#interpretation-of-results",
-    "href": "chapters/11-bhma.html#interpretation-of-results",
-    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
-    "section": "3.6 Interpretation of results",
-    "text": "3.6 Interpretation of results\nThe BHMA model provides two key outputs: the bias parameter (\\(\\beta_{GMR}\\)) and the between-study variability (\\(\\sigma_{stu}\\)). These quantities directly inform how reliable model predictions are across different scenarios.\n\n3.6.1 Bias (\\(\\beta_{GMR}\\))\n\nIf \\(\\beta_{GMR}\\) ≈ 0: → predictions are unbiased on average\n\nIf \\(\\beta_{GMR}\\) &gt; 0: → model tends to overpredict DDI magnitude\n\nIf \\(\\beta_{GMR}\\) &lt; 0: → model tends to underpredict\n\nA large bias indicates systematic model misspecification and may require model refinement.\n\n\n\n3.6.2 Between-study variability (\\(\\sigma_{stu}\\))\nThis parameter reflects heterogeneity across studies:\n\nSmall \\(\\sigma_{stu}\\): → consistent model performance\n\nLarge \\(\\sigma_{stu}\\): → predictions vary substantially across contexts\n\nThis is particularly important for regulatory applications, where robustness across studies is essential.\n\n\n\n3.6.3 Practical implication\nEven if bias is small, a large σ_stu can result in wide predictive intervals. This implies that the model may not be reliable for decision-making without further refinement or additional evidence.\n\n\n\n3.6.4 Regulatory relevance\nRegulators are typically concerned with: - whether uncertainty intervals cross critical thresholds - whether predictions are robust across populations\nBHMA directly addresses these questions by quantifying platform-level uncertainty.",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/11-bhma.html#posterior-predictive-check",
-    "href": "chapters/11-bhma.html#posterior-predictive-check",
-    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
-    "section": "3.5 Posterior predictive check",
-    "text": "3.5 Posterior predictive check\n\n\nCode\npp &lt;- fit$draws(variables = c(\"predR\"),format = \"draws_matrix\")%&gt;%as.data.frame\ncolnames(pp) &lt;- 1:50\nppc &lt;- pp%&gt;%gather(ID,value)\n\nggplot(ppc%&gt;%mutate(ID=as.numeric(ID))%&gt;%filter(ID&lt;10))+geom_histogram(aes(x=value),fill=\"white\",color=\"black\")+facet_wrap(~ID,scales=\"free\")+geom_vline(data=data%&gt;%mutate(ID=study_id)%&gt;%filter(ID&lt;10),aes(xintercept=gmr_obs),color=\"red\")+theme_classic()\n\n\n\n\n\n\n\n\n\nCode\nhist(apply(pp,2,mean))",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/01-introduction.html",
-    "href": "chapters/01-introduction.html",
-    "title": "2  Introduction",
-    "section": "",
-    "text": "2.1 Uncertainty quantification\nModel-informed drug development (MIDD) plays an increasingly important role in modern regulatory decision-making. Mechanistic models, including physiologically based pharmacokinetic (PBPK) and quantitative systems pharmacology (QSP) models, are routinely used to predict drug exposure, drug–drug interactions (DDIs), and dosing strategies in special populations.\nHowever, these models are complex and rely on numerous assumptions and inputs. Uncertainty arises from multiple sources: - parameter uncertainty (e.g. enzyme kinetics) - model structure assumptions - variability across studies and populations\nA key challenge is that such uncertainty is often not fully quantified or communicated, limiting confidence in model-based decisions.\nUncertainty quantification (UQ) provides a structured framework to: - characterise uncertainty in model inputs and outputs - propagate uncertainty through models - evaluate predictive reliability\nTwo complementary approaches are central:",
-    "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introduction</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/01-introduction.html#uncertainty-quantification",
-    "href": "chapters/01-introduction.html#uncertainty-quantification",
-    "title": "2  Introduction",
-    "section": "",
-    "text": "2.1.1 1. Predictive performance uncertainty (BHMA)\nBayesian hierarchical meta-analysis (BHMA) quantifies how well model predictions match observed data across studies, capturing: - systematic bias - between-study variability\n\n\n2.1.2 2. Parameter uncertainty (PSA)\nProbabilistic sensitivity analysis (PSA) propagates uncertainty in model inputs (e.g. kcat, Km) to assess their impact on predictions.",
-    "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introduction</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/01-introduction.html#aim-of-this-book",
-    "href": "chapters/01-introduction.html#aim-of-this-book",
-    "title": "2  Introduction",
-    "section": "2.2 Aim of this book",
-    "text": "2.2 Aim of this book\nThis book provides: - a practical introduction to UQ methods - reproducible workflows in R and Stan - a complete tutorial for DDI applications - guidance for regulatory interpretation\nIt is developed within the CONFIRMS project, which evaluates best practices for uncertainty quantification in complex models.",
-    "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introduction</span>"
     ]
   }
 ]

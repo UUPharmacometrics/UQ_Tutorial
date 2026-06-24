@@ -30,6 +30,7 @@ We consider a typical regulatory scenario:
 # Step 1: Generate data
 
 ```{r}
+library(tidyverse)
 source("../code/simulation/generate_validation_sets.R")
 set.seed(123)
 data <- simulate_validation_data(50, 15)
