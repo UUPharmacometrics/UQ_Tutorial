@@ -37,7 +37,10 @@ draws <- fit$draws()
 ## Diagnostics
 
 ```{r}
-summary(draws)
+
+fit$summary(variables = c("beta_gmr", "sigma_stu",
+                                          "ratio_mean_gt", 
+                                          "ratio_sd_gt"))
 mcmc_trace(as_draws_array(draws), pars=c("beta_gmr","sigma_stu"))
 apply(draws,3,posterior::rhat)
 apply(draws,3,ess_bulk)
@@ -47,6 +50,8 @@ apply(draws,3,ess_bulk)
 
 ```{r}
 pp <- rnorm(1000, mean(draws[,,"beta_gmr"]), mean(draws[,,"sigma_stu"]))
+pp <- apply(draws[,,6:55],1,mean)
+
 hist(pp)
 ```
 
