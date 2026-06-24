@@ -1,4 +1,4 @@
-[![UQ Tutorial](uu-logo-red.svg){fig-align="left"
+[![](uu-logo-red.svg){fig-align="left"
 width="50"}](https://github.com/UUPharmacometrics/UQ_Tutorial)
 
 # Uncertainty Quantification Book
