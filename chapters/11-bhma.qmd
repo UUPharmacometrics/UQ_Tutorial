@@ -24,6 +24,7 @@ Where: - $\beta_{GMR}$ = bias - $\sigma_{stu}$ = between-study variability
 library(cmdstanr)
 library(posterior)
 library(bayesplot)
+library(tidyverse)
 source("../code/bhma/fit_bhma.R")
 source("../code/simulation/generate_validation_sets.R")
 set_cmdstan_path("../cmdstan-2.39.0/")
