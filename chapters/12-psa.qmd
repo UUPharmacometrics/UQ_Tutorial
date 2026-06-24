@@ -35,8 +35,8 @@ hist(gmr)
 ## Interpretation of results
 
 The BHMA model provides two key outputs: the bias parameter ($\beta_{GMR}$) and the between-study
-variability ($\sigma_{stu}$). These quantities directly inform how reliable model predictions are across
-different scenarios.
+variability ($\sigma_{stu}$). These quantities directly inform how reliable model predictions are
+across different scenarios.
 
 ### Bias ($\beta_{GMR}$)
 
@@ -62,8 +62,9 @@ essential.
 
 ### Practical implication
 
-Even if bias is small, a large $\sigma_{stu}$ can result in wide predictive intervals. This implies that the
-model may not be reliable for decision-making without further refinement or additional evidence.
+Even if bias is small, a large $\sigma_{stu}$ can result in wide predictive intervals. This implies
+that the model may not be reliable for decision-making without further refinement or additional
+evidence.
 
 ----------------------------------------------------------------------------------------------------
 
