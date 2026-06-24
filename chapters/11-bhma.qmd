@@ -58,7 +58,6 @@ ppc <- pp%>%gather(ID,value)
 
 ggplot(ppc%>%mutate(ID=as.numeric(ID))%>%filter(ID<10))+geom_histogram(aes(x=value),fill="white",color="black")+facet_wrap(~ID,scales="free")+geom_vline(data=data%>%mutate(ID=study_id)%>%filter(ID<10),aes(xintercept=gmr_obs),color="red")+theme_classic()
 
-hist(apply(pp,2,mean))
 ```
 
 ## Interpretation of results
