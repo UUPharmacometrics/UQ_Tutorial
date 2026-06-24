@@ -343,15 +343,18 @@ Total execution time: 0.3 seconds.</code></pre>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(draws)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span><span class="fu">summary</span>(<span class="at">variables =</span> <span class="fu">c</span>(<span class="st">"beta_gmr"</span>, <span class="st">"sigma_stu"</span>,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                                          <span class="st">"ratio_mean_gt"</span>, </span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                                          <span class="st">"ratio_sd_gt"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3 × 10
-  variable     mean  median    sd   mad      q5     q95  rhat ess_bulk ess_tail
-  &lt;chr&gt;       &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
-1 lp__      -40.1   -39.7   1.03  0.758 -42.1   -39.1    1.00     433.     640.
-2 beta_gmr    0.101   0.103 0.182 0.175  -0.203   0.396  1.01     738.     595.
-3 sigma_stu   1.33    1.32  0.140 0.134   1.11    1.58   1.00     825.     749.</code></pre>
+<pre><code># A tibble: 4 × 10
+  variable       mean median    sd   mad     q5   q95  rhat ess_bulk ess_tail
+  &lt;chr&gt;         &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+1 beta_gmr      0.103  0.102 0.179 0.181 -0.192 0.389 1.000     966.     742.
+2 sigma_stu     1.33   1.32  0.134 0.123  1.13  1.57  1.00      857.     719.
+3 ratio_mean_gt 0.495  0     0.500 0      0     1     1.000     904.      NA 
+4 ratio_sd_gt   0.647  1     0.478 0      0     1     1.000     867.      NA </code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
@@ -369,16 +372,220 @@ Total execution time: 0.3 seconds.</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">apply</span>(draws,<span class="dv">3</span>,posterior<span class="sc">::</span>rhat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>     lp__  beta_gmr sigma_stu 
- 1.001206  1.006271  1.001430 </code></pre>
+<pre><code>                   lp__                beta_gmr               sigma_stu 
+              0.9998082               0.9998339               1.0009016 
+ log_corrected_ratio[1]  log_corrected_ratio[2]  log_corrected_ratio[3] 
+              0.9998612               0.9998493               0.9998612 
+ log_corrected_ratio[4]  log_corrected_ratio[5]  log_corrected_ratio[6] 
+              0.9998493               0.9998493               0.9998612 
+ log_corrected_ratio[7]  log_corrected_ratio[8]  log_corrected_ratio[9] 
+              0.9998493               0.9998612               0.9998493 
+log_corrected_ratio[10] log_corrected_ratio[11] log_corrected_ratio[12] 
+              0.9998493               0.9998339               0.9998612 
+log_corrected_ratio[13] log_corrected_ratio[14] log_corrected_ratio[15] 
+              0.9998493               0.9998493               0.9998493 
+log_corrected_ratio[16] log_corrected_ratio[17] log_corrected_ratio[18] 
+              0.9998612               0.9998493               0.9998493 
+log_corrected_ratio[19] log_corrected_ratio[20] log_corrected_ratio[21] 
+              0.9998339               0.9998493               0.9998493 
+log_corrected_ratio[22] log_corrected_ratio[23] log_corrected_ratio[24] 
+              0.9998612               0.9998493               0.9998493 
+log_corrected_ratio[25] log_corrected_ratio[26] log_corrected_ratio[27] 
+              0.9998493               0.9998612               0.9998339 
+log_corrected_ratio[28] log_corrected_ratio[29] log_corrected_ratio[30] 
+              0.9998493               0.9998339               0.9998612 
+log_corrected_ratio[31] log_corrected_ratio[32] log_corrected_ratio[33] 
+              0.9998493               0.9998493               0.9998493 
+log_corrected_ratio[34] log_corrected_ratio[35] log_corrected_ratio[36] 
+              0.9998493               0.9998493               0.9998493 
+log_corrected_ratio[37] log_corrected_ratio[38] log_corrected_ratio[39] 
+              0.9998339               0.9998339               0.9998493 
+log_corrected_ratio[40] log_corrected_ratio[41] log_corrected_ratio[42] 
+              0.9998493               0.9998493               0.9998612 
+log_corrected_ratio[43] log_corrected_ratio[44] log_corrected_ratio[45] 
+              0.9998339               0.9998493               0.9998612 
+log_corrected_ratio[46] log_corrected_ratio[47] log_corrected_ratio[48] 
+              0.9998339               0.9998493               0.9998493 
+log_corrected_ratio[49] log_corrected_ratio[50]    total_SD_of_ratio[1] 
+              0.9998493               0.9998612               1.0009016 
+   total_SD_of_ratio[2]    total_SD_of_ratio[3]    total_SD_of_ratio[4] 
+              1.0009016               1.0009016               1.0009021 
+   total_SD_of_ratio[5]    total_SD_of_ratio[6]    total_SD_of_ratio[7] 
+              1.0009024               1.0008904               1.0008904 
+   total_SD_of_ratio[8]    total_SD_of_ratio[9]   total_SD_of_ratio[10] 
+              1.0009016               1.0009016               1.0009016 
+  total_SD_of_ratio[11]   total_SD_of_ratio[12]   total_SD_of_ratio[13] 
+              1.0009021               1.0009016               1.0009016 
+  total_SD_of_ratio[14]   total_SD_of_ratio[15]   total_SD_of_ratio[16] 
+              1.0009029               1.0009016               1.0009016 
+  total_SD_of_ratio[17]   total_SD_of_ratio[18]   total_SD_of_ratio[19] 
+              1.0009016               1.0008904               1.0009021 
+  total_SD_of_ratio[20]   total_SD_of_ratio[21]   total_SD_of_ratio[22] 
+              1.0008904               1.0008904               1.0009016 
+  total_SD_of_ratio[23]   total_SD_of_ratio[24]   total_SD_of_ratio[25] 
+              1.0009016               1.0009016               1.0009029 
+  total_SD_of_ratio[26]   total_SD_of_ratio[27]   total_SD_of_ratio[28] 
+              1.0009021               1.0009021               1.0009016 
+  total_SD_of_ratio[29]   total_SD_of_ratio[30]   total_SD_of_ratio[31] 
+              1.0009021               1.0008904               1.0009016 
+  total_SD_of_ratio[32]   total_SD_of_ratio[33]   total_SD_of_ratio[34] 
+              1.0009021               1.0009021               1.0009016 
+  total_SD_of_ratio[35]   total_SD_of_ratio[36]   total_SD_of_ratio[37] 
+              1.0009016               1.0009029               1.0009021 
+  total_SD_of_ratio[38]   total_SD_of_ratio[39]   total_SD_of_ratio[40] 
+              1.0009016               1.0009016               1.0009016 
+  total_SD_of_ratio[41]   total_SD_of_ratio[42]   total_SD_of_ratio[43] 
+              1.0009016               1.0009021               1.0009016 
+  total_SD_of_ratio[44]   total_SD_of_ratio[45]   total_SD_of_ratio[46] 
+              1.0009016               1.0009016               1.0009016 
+  total_SD_of_ratio[47]   total_SD_of_ratio[48]   total_SD_of_ratio[49] 
+              1.0009016               1.0008904               1.0009029 
+  total_SD_of_ratio[50]           ratio_mean_gt             ratio_sd_gt 
+              1.0009016               0.9997551               0.9996876 
+               predR[1]                predR[2]                predR[3] 
+              0.9995848               1.0022507               1.0021792 
+               predR[4]                predR[5]                predR[6] 
+              1.0000745               1.0003043               1.0020745 
+               predR[7]                predR[8]                predR[9] 
+              1.0011455               1.0010604               0.9987624 
+              predR[10]               predR[11]               predR[12] 
+              1.0116681               1.0005365               0.9995587 
+              predR[13]               predR[14]               predR[15] 
+              0.9995761               0.9996747               0.9990509 
+              predR[16]               predR[17]               predR[18] 
+              1.0007989               1.0010978               1.0040796 
+              predR[19]               predR[20]               predR[21] 
+              1.0001340               1.0010319               1.0014104 
+              predR[22]               predR[23]               predR[24] 
+              0.9997908               1.0005142               0.9987789 
+              predR[25]               predR[26]               predR[27] 
+              1.0012383               0.9986376               0.9993203 
+              predR[28]               predR[29]               predR[30] 
+              1.0025539               1.0002724               1.0010566 
+              predR[31]               predR[32]               predR[33] 
+              1.0014059               1.0009163               0.9998876 
+              predR[34]               predR[35]               predR[36] 
+              1.0013789               1.0000407               1.0019027 
+              predR[37]               predR[38]               predR[39] 
+              0.9989601               1.0019098               1.0052239 
+              predR[40]               predR[41]               predR[42] 
+              0.9993296               0.9992917               0.9986513 
+              predR[43]               predR[44]               predR[45] 
+              1.0007318               0.9993606               1.0003712 
+              predR[46]               predR[47]               predR[48] 
+              1.0003859               0.9992882               0.9998799 
+              predR[49]               predR[50] 
+              0.9990541               1.0022160 </code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">apply</span>(draws,<span class="dv">3</span>,ess_bulk)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>     lp__  beta_gmr sigma_stu 
- 433.1327  737.7444  825.1061 </code></pre>
+<pre><code>                   lp__                beta_gmr               sigma_stu 
+               521.4158                965.8654                857.2461 
+ log_corrected_ratio[1]  log_corrected_ratio[2]  log_corrected_ratio[3] 
+               965.8654                965.8654                965.8654 
+ log_corrected_ratio[4]  log_corrected_ratio[5]  log_corrected_ratio[6] 
+               965.8654                965.8654                965.8654 
+ log_corrected_ratio[7]  log_corrected_ratio[8]  log_corrected_ratio[9] 
+               965.8654                965.8654                965.8654 
+log_corrected_ratio[10] log_corrected_ratio[11] log_corrected_ratio[12] 
+               965.8654                965.8654                965.8654 
+log_corrected_ratio[13] log_corrected_ratio[14] log_corrected_ratio[15] 
+               965.8654                965.8654                965.8654 
+log_corrected_ratio[16] log_corrected_ratio[17] log_corrected_ratio[18] 
+               965.8654                965.8654                965.8654 
+log_corrected_ratio[19] log_corrected_ratio[20] log_corrected_ratio[21] 
+               965.8654                965.8654                965.8654 
+log_corrected_ratio[22] log_corrected_ratio[23] log_corrected_ratio[24] 
+               965.8654                965.8654                965.8654 
+log_corrected_ratio[25] log_corrected_ratio[26] log_corrected_ratio[27] 
+               965.8654                965.8654                965.8654 
+log_corrected_ratio[28] log_corrected_ratio[29] log_corrected_ratio[30] 
+               965.8654                965.8654                965.8654 
+log_corrected_ratio[31] log_corrected_ratio[32] log_corrected_ratio[33] 
+               965.8654                965.8654                965.8654 
+log_corrected_ratio[34] log_corrected_ratio[35] log_corrected_ratio[36] 
+               965.8654                965.8654                965.8654 
+log_corrected_ratio[37] log_corrected_ratio[38] log_corrected_ratio[39] 
+               965.8654                965.8654                965.8654 
+log_corrected_ratio[40] log_corrected_ratio[41] log_corrected_ratio[42] 
+               965.8654                965.8654                965.8654 
+log_corrected_ratio[43] log_corrected_ratio[44] log_corrected_ratio[45] 
+               965.8654                965.8654                965.8654 
+log_corrected_ratio[46] log_corrected_ratio[47] log_corrected_ratio[48] 
+               965.8654                965.8654                965.8654 
+log_corrected_ratio[49] log_corrected_ratio[50]    total_SD_of_ratio[1] 
+               965.8654                965.8654                857.2461 
+   total_SD_of_ratio[2]    total_SD_of_ratio[3]    total_SD_of_ratio[4] 
+               857.2461                857.2461                857.2461 
+   total_SD_of_ratio[5]    total_SD_of_ratio[6]    total_SD_of_ratio[7] 
+               857.2461                857.2461                857.2461 
+   total_SD_of_ratio[8]    total_SD_of_ratio[9]   total_SD_of_ratio[10] 
+               857.2461                857.2461                857.2461 
+  total_SD_of_ratio[11]   total_SD_of_ratio[12]   total_SD_of_ratio[13] 
+               857.2461                857.2461                857.2461 
+  total_SD_of_ratio[14]   total_SD_of_ratio[15]   total_SD_of_ratio[16] 
+               857.2461                857.2461                857.2461 
+  total_SD_of_ratio[17]   total_SD_of_ratio[18]   total_SD_of_ratio[19] 
+               857.2461                857.2461                857.2461 
+  total_SD_of_ratio[20]   total_SD_of_ratio[21]   total_SD_of_ratio[22] 
+               857.2461                857.2461                857.2461 
+  total_SD_of_ratio[23]   total_SD_of_ratio[24]   total_SD_of_ratio[25] 
+               857.2461                857.2461                857.2461 
+  total_SD_of_ratio[26]   total_SD_of_ratio[27]   total_SD_of_ratio[28] 
+               857.2461                857.2461                857.2461 
+  total_SD_of_ratio[29]   total_SD_of_ratio[30]   total_SD_of_ratio[31] 
+               857.2461                857.2461                857.2461 
+  total_SD_of_ratio[32]   total_SD_of_ratio[33]   total_SD_of_ratio[34] 
+               857.2461                857.2461                857.2461 
+  total_SD_of_ratio[35]   total_SD_of_ratio[36]   total_SD_of_ratio[37] 
+               857.2461                857.2461                857.2461 
+  total_SD_of_ratio[38]   total_SD_of_ratio[39]   total_SD_of_ratio[40] 
+               857.2461                857.2461                857.2461 
+  total_SD_of_ratio[41]   total_SD_of_ratio[42]   total_SD_of_ratio[43] 
+               857.2461                857.2461                857.2461 
+  total_SD_of_ratio[44]   total_SD_of_ratio[45]   total_SD_of_ratio[46] 
+               857.2461                857.2461                857.2461 
+  total_SD_of_ratio[47]   total_SD_of_ratio[48]   total_SD_of_ratio[49] 
+               857.2461                857.2461                857.2461 
+  total_SD_of_ratio[50]           ratio_mean_gt             ratio_sd_gt 
+               857.2461                904.3268                867.2391 
+               predR[1]                predR[2]                predR[3] 
+               832.0880                994.8610                961.2809 
+               predR[4]                predR[5]                predR[6] 
+              1028.0036               1057.5943                935.2909 
+               predR[7]                predR[8]                predR[9] 
+               928.9954               1023.6089                946.3936 
+              predR[10]               predR[11]               predR[12] 
+               777.9400               1035.0685                977.4203 
+              predR[13]               predR[14]               predR[15] 
+              1040.5619               1023.9345               1024.3668 
+              predR[16]               predR[17]               predR[18] 
+               989.4977                936.8108                919.2245 
+              predR[19]               predR[20]               predR[21] 
+               979.5689                905.7417                993.0764 
+              predR[22]               predR[23]               predR[24] 
+               989.2554                964.0318               1001.6962 
+              predR[25]               predR[26]               predR[27] 
+              1064.7247                861.2372                960.4618 
+              predR[28]               predR[29]               predR[30] 
+               880.3674                920.2600               1062.7505 
+              predR[31]               predR[32]               predR[33] 
+               809.8986                917.5068               1043.3534 
+              predR[34]               predR[35]               predR[36] 
+               992.6225                967.2001               1242.4521 
+              predR[37]               predR[38]               predR[39] 
+              1087.8964                939.4680                961.6453 
+              predR[40]               predR[41]               predR[42] 
+              1115.6924                988.1968                977.8545 
+              predR[43]               predR[44]               predR[45] 
+               970.3907                993.8972                974.0079 
+              predR[46]               predR[47]               predR[48] 
+               914.6579                961.7730                940.6515 
+              predR[49]               predR[50] 
+              1075.9128               1023.5441 </code></pre>
 </div>
 </div>
 </section>
@@ -388,7 +595,9 @@ Total execution time: 0.3 seconds.</code></pre>
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>pp <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>, <span class="fu">mean</span>(draws[,,<span class="st">"beta_gmr"</span>]), <span class="fu">mean</span>(draws[,,<span class="st">"sigma_stu"</span>]))</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(pp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>pp <span class="ot">&lt;-</span> <span class="fu">apply</span>(draws[,,<span class="dv">6</span><span class="sc">:</span><span class="dv">55</span>],<span class="dv">1</span>,mean)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(pp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>

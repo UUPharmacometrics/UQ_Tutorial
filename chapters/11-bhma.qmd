@@ -31,7 +31,9 @@ set_cmdstan_path("../cmdstan-2.39.0/")
 set.seed(123)
 data <- simulate_validation_data(50,15)
 fit <- fit_bhma(data)
-draws <- fit$draws()
+draws <- fit$draws(variables = c("beta_gmr", "sigma_stu",
+                                          "ratio_mean_gt", 
+                                          "ratio_sd_gt"))
 ```
 
 ## Diagnostics
