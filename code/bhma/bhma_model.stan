@@ -3,6 +3,7 @@ data {
   vector[N] log_gmr_obs;
   vector[N] log_gmr_pred;
   vector[N] sigma_obs;
+  array[N] int NSub;
 }
 parameters {
   real beta_gmr;
@@ -13,5 +14,5 @@ model {
   sigma_stu ~ cauchy(0,1);
   for (i in 1:N)
     log_gmr_obs[i] ~ normal(log_gmr_pred[i] + beta_gmr,
-      sqrt(square(sigma_obs[i])+square(sigma_stu)));
+      sqrt(square(sigma_obs[i])/NSub[i]+square(sigma_stu)));
 }

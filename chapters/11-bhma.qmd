@@ -2,7 +2,8 @@
 
 ## Overview
 
-BHMA is used to quantify uncertainty in model predictions across multiple studies. It captures two key components:
+BHMA is used to quantify uncertainty in model predictions across multiple studies. It captures two
+key components:
 
 -   Bias (systematic deviation between predictions and observations)
 -   Between-study variability
@@ -11,11 +12,11 @@ BHMA is used to quantify uncertainty in model predictions across multiple studie
 
 We model the log-transformed GMR:
 
-\[ \log(GMR\_{obs,i}) \sim \mathcal{N}( \log(GMR\_{pred,i}) + \beta\_{GMR}, \sqrt{\sigma_{obs,i}^2 + \sigma_{stu}^2} ) \]
+$\log(GMR_{obs,i}) \sim \mathcal{N}\left( \log(GMR_{pred,i}) + \beta_{GMR},\sqrt{\frac{\sigma_{obs,i}^2}{N_{sub,i}} + \sigma_{stu}^2}\right)$
 
 Where: - $\beta_{GMR}$ = bias - $\sigma_{stu}$ = between-study variability
 
-------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------
 
 ## Example fit
 
@@ -51,37 +52,42 @@ hist(pp)
 
 ## Interpretation of results
 
-The BHMA model provides two key outputs: the bias parameter (β_GMR) and the between-study variability (σ_stu). These quantities directly inform how reliable model predictions are across different scenarios.
+The BHMA model provides two key outputs: the bias parameter ($\beta_{GMR}$) and the between-study
+variability ($\sigma_{stu}$). These quantities directly inform how reliable model predictions are
+across different scenarios.
 
-### Bias (β_GMR)
+### Bias ($\beta_{GMR}$)
 
--   If β_GMR ≈ 0: → predictions are unbiased on average\
--   If β_GMR \> 0: → model tends to overpredict DDI magnitude\
--   If β_GMR \< 0: → model tends to underpredict
+-   If $\beta_{GMR}$ ≈ 0: → predictions are unbiased on average\
+-   If $\beta_{GMR}$ \> 0: → model tends to overpredict DDI magnitude\
+-   If $\beta_{GMR}$ \< 0: → model tends to underpredict
 
 A large bias indicates systematic model misspecification and may require model refinement.
 
-------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------
 
-### Between-study variability (σ_stu)
+### Between-study variability ($\sigma_{stu}$)
 
 This parameter reflects heterogeneity across studies:
 
--   Small σ_stu: → consistent model performance\
--   Large σ_stu: → predictions vary substantially across contexts
+-   Small $\sigma_{stu}$: → consistent model performance\
+-   Large $\sigma_{stu}$: → predictions vary substantially across contexts
 
-This is particularly important for regulatory applications, where robustness across studies is essential.
+This is particularly important for regulatory applications, where robustness across studies is
+essential.
 
-------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------
 
 ### Practical implication
 
-Even if bias is small, a large σ_stu can result in wide predictive intervals. This implies that the model may not be reliable for decision-making without further refinement or additional evidence.
+Even if bias is small, a large σ_stu can result in wide predictive intervals. This implies that the
+model may not be reliable for decision-making without further refinement or additional evidence.
 
-------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------
 
 ### Regulatory relevance
 
-Regulators are typically concerned with: - whether uncertainty intervals cross critical thresholds - whether predictions are robust across populations
+Regulators are typically concerned with: - whether uncertainty intervals cross critical thresholds -
+whether predictions are robust across populations
 
 BHMA directly addresses these questions by quantifying platform-level uncertainty.
