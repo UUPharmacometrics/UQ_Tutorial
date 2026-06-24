@@ -46,13 +46,16 @@ apply(draws,3,posterior::rhat)
 apply(draws,3,ess_bulk)
 ```
 
-## Posterior predictive
+## Posterior predictive check
 
 ```{r}
-pp <- rnorm(1000, mean(draws[,,"beta_gmr"]), mean(draws[,,"sigma_stu"]))
-pp <- apply(draws[,,6:55],1,mean)
+pp <- fit$draws(variables = c("predR"),format = "draws_matrix")%>%as.data.frame
+colnames(pp) <- 1:50
+ppc <- pp%>%gather(ID,value)
 
-hist(pp)
+ggplot(ppc%>%mutate(ID=as.numeric(ID))%>%filter(ID<10))+geom_histogram(aes(x=value),fill="white",color="black")+facet_wrap(~ID,scales="free")+geom_vline(data=data%>%mutate(ID=study_id)%>%filter(ID<10),aes(xintercept=gmr_obs),color="red")+theme_classic()
+
+hist(apply(pp,2,mean))
 ```
 
 ## Interpretation of results
