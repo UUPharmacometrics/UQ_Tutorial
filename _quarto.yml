@@ -3,7 +3,7 @@ project:
 
 book:
   title: "Uncertainty Quantification for Complex Models"
-  author: "CONFIRMS Consortium"
+  author: "Gustaf Wellhagen, Niels Hendrickx, Robin Svensson, Xiaomei Chen & Andrew Hooker for the CONFIRMS Consortium"
   chapters:
     - index.qmd
     - chapters/01-introduction.qmd
