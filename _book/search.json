@@ -154,7 +154,7 @@
     "href": "chapters/11-bhma.html#model-formulation",
     "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
     "section": "3.3 Model formulation",
-    "text": "3.3 Model formulation\nLet:\n\n(GMR_{obs,i}) denote the observed geometric mean ratio (GMR) in study (i)\n(GMR_{pred,i}) denote the predicted GMR\n\nWe model the log-transformed GMR:\n[ (GMR_{obs,i}) Normal ( (GMR_{pred,i}) + _{GMR}, ) ]\nwhere:\n\n(_{GMR}) = systematic bias\n(_{obs}) = within-study uncertainty\n(_{stu}) = between-study variability\n\nThe parameter () captures systematic over- or underprediction, while (*) quantifies variability in predictive performance across studies.",
+    "text": "3.3 Model formulation\nLet:\n\n\\(GMR_{obs,i}\\) denote the observed geometric mean ratio (GMR) in study (i)\n\\(GMR_{pred,i}\\) denote the predicted GMR\n\nWe model the log-transformed GMR:\n\\(log(GMR_{obs,i}) \\sim Normal \\Big(log(GMR_{pred,i}) + \\beta_{GMR},\n\\sqrt{\\sigma_{obs,i}^{2}+\\sigma_{stu}^{2}} \\Big)\\)\nwhere:\n\n\\(\\beta_{GMR}\\) = systematic bias\n\\(\\sigma_{obs}\\) = within-study uncertainty\n\\(\\sigma_{stu}\\) = between-study variability\n\nThe parameter \\(\\beta_{GMR}\\) captures systematic over- or underprediction, while \\(\\sigma_{stu}\\) quantifies variability in predictive performance across studies.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
     ]
@@ -164,7 +164,7 @@
     "href": "chapters/11-bhma.html#prior-specification",
     "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
     "section": "3.4 Prior specification",
-    "text": "3.4 Prior specification\nAs with any Bayesian analysis, prior distributions must be specified.\nPriors represent information available before analysing the qualification dataset.\nIn this tutorial, weakly informative priors are used:\n[ _{GMR} Normal(0,1) ]\n[ _{stu} HalfCauchy(0,1) ]\nThe prior for (_{GMR}) reflects an expectation that model predictions are approximately unbiased while allowing substantial deviations if supported by the data.\nThe prior for (_{stu}) favours smaller values of variability while allowing larger uncertainty when supported by the validation dataset.\n\n\n3.4.1 Sources of prior information\nPrior distributions may be informed by:\n\nHistorical qualification datasets\nPrevious PBPK qualification studies\nPublished model evaluations\nExpert knowledge\nRegulatory experience\n\nWhen prior information is limited, weakly informative priors are generally preferred.\nWhen substantial historical evidence exists, more informative priors may be used, particularly when only a small number of validation studies are available.",
+    "text": "3.4 Prior specification\nAs with any Bayesian analysis, prior distributions must be specified.\nPriors represent information available before analysing the qualification dataset.\nIn this tutorial, weakly informative priors are used:\n\\(\\beta_{GMR} \\sim Normal(0,1)\\)\n\\(\\sigma_{stu} \\sim HalfCauchy(0,1)\\)\nThe prior for \\(\\beta_{GMR}\\) reflects an expectation that model predictions are approximately unbiased while allowing substantial deviations if supported by the data.\nThe prior for \\(\\sigma_{stu}\\) favours smaller values of variability while allowing larger uncertainty when supported by the validation dataset.\n\n\n3.4.1 Sources of prior information\nPrior distributions may be informed by:\n\nHistorical qualification datasets\nPrevious PBPK qualification studies\nPublished model evaluations\nExpert knowledge\nRegulatory experience\n\nWhen prior information is limited, weakly informative priors are generally preferred.\nWhen substantial historical evidence exists, more informative priors may be used, particularly when only a small number of validation studies are available.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
     ]
@@ -174,7 +174,7 @@
     "href": "chapters/11-bhma.html#influence-of-priors-and-validation-dataset-size",
     "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
     "section": "3.5 Influence of priors and validation dataset size",
-    "text": "3.5 Influence of priors and validation dataset size\nBayesian inference combines prior information and observed data:\n[ Posterior Likelihood Prior ]\nThe relative influence of priors depends strongly on the amount of available validation data.\n\n3.5.1 Small qualification datasets\nWhen only a limited number of validation studies are available:\n\nPosterior estimates may depend more strongly on prior assumptions\nEstimates of between-study variability may be unstable\nPredictive intervals may differ across reasonable prior specifications\n\nConsequently, prior selection becomes particularly important when fewer than approximately 10–20 studies are available.\n\n\n3.5.2 Large qualification datasets\nAs the number of validation studies increases:\n\nPosterior estimates become increasingly data-driven\nThe influence of priors decreases\nDifferent reasonable priors tend to produce similar results\n\nIn this setting, uncertainty estimates are typically more robust.",
+    "text": "3.5 Influence of priors and validation dataset size\nBayesian inference combines prior information and observed data:\n\\(Posterior \\propto Likelihood \\times Prior\\)\nThe relative influence of priors depends strongly on the amount of available validation data.\n\n3.5.1 Small qualification datasets\nWhen only a limited number of validation studies are available:\n\nPosterior estimates may depend more strongly on prior assumptions\nEstimates of between-study variability may be unstable\nPredictive intervals may differ across reasonable prior specifications\n\nConsequently, prior selection becomes particularly important when fewer than approximately 10–20 studies are available.\n\n\n3.5.2 Large qualification datasets\nAs the number of validation studies increases:\n\nPosterior estimates become increasingly data-driven\nThe influence of priors decreases\nDifferent reasonable priors tend to produce similar results\n\nIn this setting, uncertainty estimates are typically more robust.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
     ]
@@ -184,7 +184,7 @@
     "href": "chapters/11-bhma.html#prior-sensitivity-analysis",
     "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
     "section": "3.6 Prior sensitivity analysis",
-    "text": "3.6 Prior sensitivity analysis\nA standard Bayesian practice is to assess the sensitivity of conclusions to prior assumptions.\nThis can be achieved by repeating the analysis using several plausible prior specifications.\nExamples include:\n\n\n\nScenario\nPrior for β_GMR\nPrior for σ_stu\n\n\n\n\nBaseline\nNormal(0,1)\nHalfCauchy(0,1)\n\n\nMore informative\nNormal(0,0.5)\nHalfNormal(0,0.5)\n\n\nLess informative\nNormal(0,2)\nHalfCauchy(0,2)\n\n\n\nIf posterior estimates remain stable across prior specifications, conclusions can be considered robust.\nConversely, substantial differences suggest that uncertainty estimates depend strongly on prior assumptions and should be interpreted cautiously.",
+    "text": "3.6 Prior sensitivity analysis\nA standard Bayesian practice is to assess the sensitivity of conclusions to prior assumptions.\nThis can be achieved by repeating the analysis using several plausible prior specifications.\nExamples include:\n\n\n\n\n\n\n\n\nScenario\nPrior for \\(\\beta_{GMR}\\)\nPrior for \\(\\sigma_{stu}\\)\n\n\n\n\nBaseline\nNormal(0,1)\nHalfCauchy(0,1)\n\n\nMore informative\nNormal(0,0.5)\nHalfNormal(0,0.5)\n\n\nLess informative\nNormal(0,2)\nHalfCauchy(0,2)\n\n\n\nIf posterior estimates remain stable across prior specifications, conclusions can be considered robust.\nConversely, substantial differences suggest that uncertainty estimates depend strongly on prior assumptions and should be interpreted cautiously.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
     ]
@@ -234,7 +234,7 @@
     "href": "chapters/11-bhma.html#interpretation-of-results",
     "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
     "section": "3.11 Interpretation of results",
-    "text": "3.11 Interpretation of results\nThe BHMA model provides two key outputs:\n\nBias parameter ((_{GMR}))\nBetween-study variability ((_{stu}))\n\nTogether, these quantities describe predictive reliability.\n\n3.11.1 Bias\n\nβ_GMR ≈ 0 → predictions are approximately unbiased\nβ_GMR &gt; 0 → systematic overprediction\nβ_GMR &lt; 0 → systematic underprediction\n\nA large bias may indicate model misspecification or systematic errors in model development.\n\n\n3.11.2 Between-study variability\n(_{stu}) quantifies heterogeneity across studies.\n\nSmall values suggest consistent performance.\nLarge values suggest substantial variability across contexts.\n\nThis parameter is often one of the most important contributors to overall predictive uncertainty.\n\n\n3.11.3 Influence of priors on interpretation\nWhen validation datasets are large, estimated bias and variability are typically dominated by information contained in the data.\nWhen only a small number of studies are available, prior assumptions may have a more noticeable impact on uncertainty estimates.\nConsequently, prior sensitivity should always be examined before drawing strong conclusions from a BHMA analysis.",
+    "text": "3.11 Interpretation of results\nThe BHMA model provides two key outputs:\n\nBias parameter (\\(\\beta_{GMR}\\))\nBetween-study variability (\\(\\sigma_{stu}\\))\n\nTogether, these quantities describe predictive reliability.\n\n3.11.1 Bias\n\n\\(\\beta_{GMR}\\) ≈ 0 → predictions are approximately unbiased\n\\(\\beta_{GMR}\\) &gt; 0 → systematic overprediction\n\\(\\beta_{GMR}\\) &lt; 0 → systematic underprediction\n\nA large bias may indicate model misspecification or systematic errors in model development.\n\n\n3.11.2 Between-study variability\n(\\(\\sigma\\_{stu}\\)) quantifies heterogeneity across studies.\n\nSmall values suggest consistent performance.\nLarge values suggest substantial variability across contexts.\n\nThis parameter is often one of the most important contributors to overall predictive uncertainty.\n\n\n3.11.3 Influence of priors on interpretation\nWhen validation datasets are large, estimated bias and variability are typically dominated by information contained in the data.\nWhen only a small number of studies are available, prior assumptions may have a more noticeable impact on uncertainty estimates.\nConsequently, prior sensitivity should always be examined before drawing strong conclusions from a BHMA analysis.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
     ]
@@ -334,7 +334,7 @@
     "href": "chapters/30-tutorial-ddi.html",
     "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
     "section": "",
-    "text": "6.1 Overview\nThis tutorial presents a complete workflow for uncertainty quantification (UQ) in a drug–drug interaction (DDI) setting.\nWe demonstrate how to:",
+    "text": "6.1 Overview\nThis tutorial demonstrates a complete uncertainty quantification (UQ) workflow for drug–drug interaction (DDI) prediction using the final Bayesian hierarchical meta-analysis (BHMA) model developed in the CONFIRMS project.\nThe workflow consists of:",
     "crumbs": [
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
     ]
@@ -344,27 +344,137 @@
     "href": "chapters/30-tutorial-ddi.html#overview",
     "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
     "section": "",
-    "text": "Generate validation datasets\n\nFit a Bayesian hierarchical model (BHMA)\n\nCheck model diagnostics\n\nEvaluate predictive behaviour\n\nPerform probabilistic sensitivity analysis (PSA)\n\nCombine uncertainty sources\n\nCompare uncertainty intervals\n\nInterpret results in a regulatory context",
+    "text": "Define the qualification dataset\nPerform a simulation study\nGenerate validation datasets\nFrequentist BHMA using NONMEM\nFinal Bayesian BHMA Model F\nDiagnostics\nResults from the final BHMA model\nPosterior predictive checks\nProbabilistic sensitivity analysis (PSA)\nCombine uncertainty sources\nCompare uncertainty intervals\nRegulatory interpretation",
     "crumbs": [
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
     ]
   },
   {
-    "objectID": "chapters/30-tutorial-ddi.html#problem-setup",
-    "href": "chapters/30-tutorial-ddi.html#problem-setup",
+    "objectID": "chapters/30-tutorial-ddi.html#qualification-dataset-overview",
+    "href": "chapters/30-tutorial-ddi.html#qualification-dataset-overview",
     "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
-    "section": "6.2 Problem setup",
-    "text": "6.2 Problem setup\nWe consider a typical regulatory scenario:\n\nEndpoint: AUC ratio (GMR)\nThreshold: GMR = 2",
+    "section": "9.1 Qualification dataset overview",
+    "text": "9.1 Qualification dataset overview\n\n\nCode\nggplot(\n  data,\n  aes(\n    simcyp_ratio,\n    Obs_ratio,\n    color = factor(TIN)\n  )\n) +\n  geom_point(size = 3) +\n  geom_abline(\n    slope = 1,\n    intercept = 0,\n    linetype = 2\n  ) +\n  scale_color_brewer(\n    palette = \"Dark2\",\n    name = \"TIN\"\n  ) +\n  theme_classic() +\n  labs(\n    x = \"SimCYP ratio\",\n    y = \"Observed ratio\"\n  )",
     "crumbs": [
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
     ]
   },
   {
-    "objectID": "chapters/30-tutorial-ddi.html#summary",
-    "href": "chapters/30-tutorial-ddi.html#summary",
+    "objectID": "chapters/30-tutorial-ddi.html#motivation",
+    "href": "chapters/30-tutorial-ddi.html#motivation",
     "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
-    "section": "14.1 Summary",
-    "text": "14.1 Summary\nThis pipeline demonstrates full uncertainty quantification using BHMA + PSA.",
+    "section": "10.1 Motivation",
+    "text": "10.1 Motivation\nBefore development of the Bayesian implementation, a frequentist likelihood- based model was implemented in NONMEM.\nThe model estimated:\n\nβ_GMR\nβ_BSV\nσ_stu\nω_BSV\n\n\n10.1.1 NONMEM model\n$PROBLEM BHMA Frequentist Model\n\n$INPUT\nID ITYPE PGM PGSD NSUJ BSVBIA NSIM DVID DV REP\n\n$DATA data.dat IGNORE=@\n\n...\n(The full code listing shown earlier can be inserted here.)\n\n\n10.1.2 Final parameter estimates\n\n\n\nParameter\nEstimate\n\n\n\n\nβ_GMR\n-0.0568\n\n\nβ_BSV\n0.0321\n\n\nσ_stu\n1.405\n\n\nω_BSV\n1.6615\n\n\n\n\n\n10.1.3 Interpretation\nThe NONMEM model demonstrated:\n\nMinimal overall prediction bias\nGood agreement in variability predictions\nSignificant between-study variability\n\nThese observations motivated development of a Bayesian implementation.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/30-tutorial-ddi.html#overview-1",
+    "href": "chapters/30-tutorial-ddi.html#overview-1",
+    "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
+    "section": "11.1 Overview",
+    "text": "11.1 Overview\nThe final model (Model F) jointly models:\n\nDDI magnitude prediction bias\nVariability prediction bias\nAdditional unexplained uncertainty\nInhibitor-specific effects\n\n\n11.1.1 Conceptual workflow\nSimCYP Prediction\n        ↓\nRatio Bias Correction\n        ↓\nCorrected GMR\n\nSimCYP BSV\n        ↓\nBSV Bias Correction\n        ↓\nCorrected BSV\n\nBoth streams\n        ↓\nAdditional Variability\n        ↓\nFinal Predictive Distribution",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/30-tutorial-ddi.html#final-model-structure",
+    "href": "chapters/30-tutorial-ddi.html#final-model-structure",
+    "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
+    "section": "11.2 Final model structure",
+    "text": "11.2 Final model structure\nFor each study:\n[ (CorrectedRatio_n) = (SimRatio_n) + Bias_{TIN} ]\nwhere TIN represents:\n\nStrong inhibitor\nModerate inhibitor\nWeak inhibitor\n\nSimulated variability is corrected using:\n[ TrueBSV_n = BSV_{SimCYP,n} (BSVBias_n) ]\nAn inhibitor-specific variance component:\n[ ExtraVar_{TIN} ]\nis added to account for unexplained uncertainty.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/30-tutorial-ddi.html#fit-model-f",
+    "href": "chapters/30-tutorial-ddi.html#fit-model-f",
+    "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
+    "section": "11.3 Fit Model F",
+    "text": "11.3 Fit Model F\n\n\nCode\nlibrary(cmdstanr)\nlibrary(posterior)\nlibrary(bayesplot)\n\nsource(\"../code/bhma/fit_bhma_final.R\")\n\nset_cmdstan_path(\"../cmdstan-2.39.0/\")\n\nfit &lt;- fit_bhma_final(data)\n\n\nRunning MCMC with 4 parallel chains...\n\nChain 1 Iteration:    1 / 2000 [  0%]  (Warmup) \nChain 1 Iteration:  100 / 2000 [  5%]  (Warmup) \nChain 1 Iteration:  200 / 2000 [ 10%]  (Warmup) \n\n\nChain 2 Iteration:    1 / 2000 [  0%]  (Warmup) \nChain 2 Iteration:  100 / 2000 [  5%]  (Warmup) \nChain 2 Iteration:  200 / 2000 [ 10%]  (Warmup) \n\n\nChain 3 Iteration:    1 / 2000 [  0%]  (Warmup) \nChain 3 Iteration:  100 / 2000 [  5%]  (Warmup) \nChain 3 Iteration:  200 / 2000 [ 10%]  (Warmup) \nChain 3 Iteration:  300 / 2000 [ 15%]  (Warmup) \nChain 3 Iteration:  400 / 2000 [ 20%]  (Warmup) \nChain 3 Iteration:  500 / 2000 [ 25%]  (Warmup) \n\n\nChain 4 Iteration:    1 / 2000 [  0%]  (Warmup) \nChain 4 Iteration:  100 / 2000 [  5%]  (Warmup) \nChain 4 Iteration:  200 / 2000 [ 10%]  (Warmup) \n\n\nChain 1 Iteration:  300 / 2000 [ 15%]  (Warmup) \nChain 1 Iteration:  400 / 2000 [ 20%]  (Warmup) \nChain 1 Iteration:  500 / 2000 [ 25%]  (Warmup) \nChain 1 Iteration:  600 / 2000 [ 30%]  (Warmup) \nChain 1 Iteration:  700 / 2000 [ 35%]  (Warmup) \nChain 1 Iteration:  800 / 2000 [ 40%]  (Warmup) \nChain 1 Iteration:  900 / 2000 [ 45%]  (Warmup) \nChain 1 Iteration: 1000 / 2000 [ 50%]  (Warmup) \nChain 1 Iteration: 1001 / 2000 [ 50%]  (Sampling) \nChain 1 Iteration: 1100 / 2000 [ 55%]  (Sampling) \nChain 1 Iteration: 1200 / 2000 [ 60%]  (Sampling) \nChain 2 Iteration:  300 / 2000 [ 15%]  (Warmup) \nChain 2 Iteration:  400 / 2000 [ 20%]  (Warmup) \nChain 2 Iteration:  500 / 2000 [ 25%]  (Warmup) \nChain 2 Iteration:  600 / 2000 [ 30%]  (Warmup) \nChain 2 Iteration:  700 / 2000 [ 35%]  (Warmup) \nChain 2 Iteration:  800 / 2000 [ 40%]  (Warmup) \nChain 2 Iteration:  900 / 2000 [ 45%]  (Warmup) \nChain 2 Iteration: 1000 / 2000 [ 50%]  (Warmup) \nChain 2 Iteration: 1001 / 2000 [ 50%]  (Sampling) \nChain 2 Iteration: 1100 / 2000 [ 55%]  (Sampling) \nChain 3 Iteration:  600 / 2000 [ 30%]  (Warmup) \nChain 3 Iteration:  700 / 2000 [ 35%]  (Warmup) \nChain 3 Iteration:  800 / 2000 [ 40%]  (Warmup) \nChain 3 Iteration:  900 / 2000 [ 45%]  (Warmup) \nChain 3 Iteration: 1000 / 2000 [ 50%]  (Warmup) \nChain 3 Iteration: 1001 / 2000 [ 50%]  (Sampling) \nChain 3 Iteration: 1100 / 2000 [ 55%]  (Sampling) \nChain 3 Iteration: 1200 / 2000 [ 60%]  (Sampling) \n\n\nChain 4 Iteration:  300 / 2000 [ 15%]  (Warmup) \nChain 4 Iteration:  400 / 2000 [ 20%]  (Warmup) \nChain 4 Iteration:  500 / 2000 [ 25%]  (Warmup) \nChain 4 Iteration:  600 / 2000 [ 30%]  (Warmup) \nChain 4 Iteration:  700 / 2000 [ 35%]  (Warmup) \nChain 4 Iteration:  800 / 2000 [ 40%]  (Warmup) \nChain 4 Iteration:  900 / 2000 [ 45%]  (Warmup) \nChain 4 Iteration: 1000 / 2000 [ 50%]  (Warmup) \nChain 4 Iteration: 1001 / 2000 [ 50%]  (Sampling) \nChain 1 Iteration: 1300 / 2000 [ 65%]  (Sampling) \nChain 1 Iteration: 1400 / 2000 [ 70%]  (Sampling) \nChain 1 Iteration: 1500 / 2000 [ 75%]  (Sampling) \nChain 2 Iteration: 1200 / 2000 [ 60%]  (Sampling) \nChain 2 Iteration: 1300 / 2000 [ 65%]  (Sampling) \nChain 2 Iteration: 1400 / 2000 [ 70%]  (Sampling) \nChain 2 Iteration: 1500 / 2000 [ 75%]  (Sampling) \nChain 3 Iteration: 1300 / 2000 [ 65%]  (Sampling) \nChain 3 Iteration: 1400 / 2000 [ 70%]  (Sampling) \nChain 3 Iteration: 1500 / 2000 [ 75%]  (Sampling) \nChain 4 Iteration: 1100 / 2000 [ 55%]  (Sampling) \nChain 4 Iteration: 1200 / 2000 [ 60%]  (Sampling) \nChain 4 Iteration: 1300 / 2000 [ 65%]  (Sampling) \nChain 4 Iteration: 1400 / 2000 [ 70%]  (Sampling) \nChain 1 Iteration: 1600 / 2000 [ 80%]  (Sampling) \nChain 1 Iteration: 1700 / 2000 [ 85%]  (Sampling) \nChain 1 Iteration: 1800 / 2000 [ 90%]  (Sampling) \nChain 1 Iteration: 1900 / 2000 [ 95%]  (Sampling) \nChain 2 Iteration: 1600 / 2000 [ 80%]  (Sampling) \nChain 2 Iteration: 1700 / 2000 [ 85%]  (Sampling) \nChain 2 Iteration: 1800 / 2000 [ 90%]  (Sampling) \nChain 2 Iteration: 1900 / 2000 [ 95%]  (Sampling) \nChain 3 Iteration: 1600 / 2000 [ 80%]  (Sampling) \nChain 3 Iteration: 1700 / 2000 [ 85%]  (Sampling) \nChain 3 Iteration: 1800 / 2000 [ 90%]  (Sampling) \nChain 3 Iteration: 1900 / 2000 [ 95%]  (Sampling) \nChain 4 Iteration: 1500 / 2000 [ 75%]  (Sampling) \nChain 4 Iteration: 1600 / 2000 [ 80%]  (Sampling) \nChain 4 Iteration: 1700 / 2000 [ 85%]  (Sampling) \nChain 1 Iteration: 2000 / 2000 [100%]  (Sampling) \nChain 2 Iteration: 2000 / 2000 [100%]  (Sampling) \nChain 3 Iteration: 2000 / 2000 [100%]  (Sampling) \nChain 4 Iteration: 1800 / 2000 [ 90%]  (Sampling) \nChain 4 Iteration: 1900 / 2000 [ 95%]  (Sampling) \nChain 4 Iteration: 2000 / 2000 [100%]  (Sampling) \nChain 1 finished in 0.5 seconds.\nChain 2 finished in 0.5 seconds.\nChain 3 finished in 0.5 seconds.\nChain 4 finished in 0.5 seconds.\n\nAll 4 chains finished successfully.\nMean chain execution time: 0.5 seconds.\nTotal execution time: 0.6 seconds.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/30-tutorial-ddi.html#priors",
+    "href": "chapters/30-tutorial-ddi.html#priors",
+    "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
+    "section": "11.4 Priors",
+    "text": "11.4 Priors\nratio_bias_TIN ~ Normal(0,1)\n\nmean_BSV_bias ~ Normal(0,1)\n\nlog_sd_BSV_bias ~ Cauchy(0,1)\n\nextra_var_TIN ~ Half-Cauchy(0,1)\n\n11.4.1 Prior sensitivity\nSimulation studies showed:\n\nPriors have the largest impact when few validation datasets are available.\nPrior influence decreases substantially as the qualification dataset grows.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/30-tutorial-ddi.html#posterior-summaries",
+    "href": "chapters/30-tutorial-ddi.html#posterior-summaries",
+    "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
+    "section": "12.1 Posterior summaries",
+    "text": "12.1 Posterior summaries\n\n\nCode\nfit$summary(\n  variables = c(\n    \"ratio_bias_TIN\",\n    \"mean_BSV_bias\",\n    \"log_sd_BSV_bias\",\n    \"extra_var_TIN\"\n  )\n)\n\n\n# A tibble: 8 × 10\n  variable    mean  median     sd    mad       q5    q95  rhat ess_bulk ess_tail\n  &lt;chr&gt;      &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;    &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;\n1 ratio_b… -0.0532 -0.0530 0.0701 0.0657 -0.167   0.0576  1.00    4315.    2470.\n2 ratio_b… -0.0157 -0.0147 0.0599 0.0568 -0.114   0.0833  1.00    5112.    2766.\n3 ratio_b…  0.0216  0.0218 0.0644 0.0615 -0.0821  0.126   1.00    4918.    2656.\n4 mean_BS…  0.0493  0.0492 0.0501 0.0500 -0.0319  0.132   1.00    7168.    2831.\n5 log_sd_…  0.0559  0.0472 0.0421 0.0430  0.00386 0.136   1.00    3019.    2353.\n6 extra_v…  0.0598  0.0510 0.0373 0.0265  0.0210  0.129   1.00    5842.    2550.\n7 extra_v…  0.0551  0.0488 0.0303 0.0226  0.0214  0.111   1.00    4988.    2666.\n8 extra_v…  0.0591  0.0518 0.0312 0.0229  0.0253  0.116   1.00    5178.    2345.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/30-tutorial-ddi.html#trace-plots",
+    "href": "chapters/30-tutorial-ddi.html#trace-plots",
+    "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
+    "section": "12.2 Trace plots",
+    "text": "12.2 Trace plots\n\n\nCode\nmcmc_trace(\n  as_draws_array(draws),\n  pars = c(\n    \"mean_BSV_bias\",\n    \"log_sd_BSV_bias\"\n  )\n)",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/30-tutorial-ddi.html#posterior-densities",
+    "href": "chapters/30-tutorial-ddi.html#posterior-densities",
+    "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
+    "section": "12.3 Posterior densities",
+    "text": "12.3 Posterior densities\n\n\nCode\nmcmc_dens_overlay(\n  as_draws_array(draws),\n  pars = c(\n    \"mean_BSV_bias\",\n    \"log_sd_BSV_bias\"\n  )\n)",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/30-tutorial-ddi.html#ratio-bias-by-inhibitor-class",
+    "href": "chapters/30-tutorial-ddi.html#ratio-bias-by-inhibitor-class",
+    "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
+    "section": "13.1 Ratio bias by inhibitor class",
+    "text": "13.1 Ratio bias by inhibitor class\n\n\nCode\nfit$summary(\n  variables = \"ratio_bias_TIN\"\n)\n\n\n# A tibble: 3 × 10\n  variable     mean  median     sd    mad      q5    q95  rhat ess_bulk ess_tail\n  &lt;chr&gt;       &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;\n1 ratio_bi… -0.0532 -0.0530 0.0701 0.0657 -0.167  0.0576  1.00    4315.    2470.\n2 ratio_bi… -0.0157 -0.0147 0.0599 0.0568 -0.114  0.0833  1.00    5112.    2766.\n3 ratio_bi…  0.0216  0.0218 0.0644 0.0615 -0.0821 0.126   1.00    4918.    2656.\n\n\nInterpretation:\n\nPositive values → overprediction\nNegative values → underprediction\nValues near zero → little systematic bias",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/30-tutorial-ddi.html#variability-correction",
+    "href": "chapters/30-tutorial-ddi.html#variability-correction",
+    "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
+    "section": "13.2 Variability correction",
+    "text": "13.2 Variability correction\n\n\nCode\nfit$summary(\n  variables = c(\n    \"mean_BSV_bias\",\n    \"log_sd_BSV_bias\"\n  )\n)\n\n\n# A tibble: 2 × 10\n  variable      mean median     sd    mad       q5   q95  rhat ess_bulk ess_tail\n  &lt;chr&gt;        &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;\n1 mean_BSV_b… 0.0493 0.0492 0.0501 0.0500 -0.0319  0.132  1.00    7168.    2831.\n2 log_sd_BSV… 0.0559 0.0472 0.0421 0.0430  0.00386 0.136  1.00    3019.    2353.\n\n\nInterpretation:\nThese parameters quantify differences between observed and simulated variability.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/30-tutorial-ddi.html#additional-uncertainty",
+    "href": "chapters/30-tutorial-ddi.html#additional-uncertainty",
+    "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
+    "section": "13.3 Additional uncertainty",
+    "text": "13.3 Additional uncertainty\n\n\nCode\nfit$summary(\n  variables = \"extra_var_TIN\"\n)\n\n\n# A tibble: 3 × 10\n  variable        mean median     sd    mad     q5   q95  rhat ess_bulk ess_tail\n  &lt;chr&gt;          &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;\n1 extra_var_TI… 0.0598 0.0510 0.0373 0.0265 0.0210 0.129  1.00    5842.    2550.\n2 extra_var_TI… 0.0551 0.0488 0.0303 0.0226 0.0214 0.111  1.00    4988.    2666.\n3 extra_var_TI… 0.0591 0.0518 0.0312 0.0229 0.0253 0.116  1.00    5178.    2345.\n\n\nInterpretation:\nThese parameters control predictive interval width and represent uncertainty not captured by simulated variability.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/30-tutorial-ddi.html#posterior-parameter-visualization",
+    "href": "chapters/30-tutorial-ddi.html#posterior-parameter-visualization",
+    "title": "6  Tutorial: Drug–Drug Interaction (DDI) Case Study",
+    "section": "13.4 Posterior parameter visualization",
+    "text": "13.4 Posterior parameter visualization\n\n\nCode\nmcmc_areas(\n  as_draws_array(\n    fit$draws(\n      variables = c(\n        \"ratio_bias_TIN\",\n        \"mean_BSV_bias\",\n        \"extra_var_TIN\"\n      )\n    )\n  )\n)",
     "crumbs": [
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tutorial: Drug–Drug Interaction (DDI) Case Study</span>"
     ]

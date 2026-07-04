@@ -108,6 +108,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -281,18 +310,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="3.3" class="anchored" data-anchor-id="model-formulation"><span class="header-section-number">3.3</span> Model formulation</h2>
 <p>Let:</p>
 <ul>
-<li>(GMR_{obs,i}) denote the observed geometric mean ratio (GMR) in study (i)</li>
-<li>(GMR_{pred,i}) denote the predicted GMR</li>
+<li><span class="math inline">\(GMR_{obs,i}\)</span> denote the observed geometric mean ratio (GMR) in study (i)</li>
+<li><span class="math inline">\(GMR_{pred,i}\)</span> denote the predicted GMR</li>
 </ul>
 <p>We model the log-transformed GMR:</p>
-<p>[ (GMR_{obs,i}) Normal ( (GMR_{pred,i}) + _{GMR}, ) ]</p>
+<p><span class="math inline">\(log(GMR_{obs,i}) \sim Normal \Big(log(GMR_{pred,i}) + \beta_{GMR},
+\sqrt{\sigma_{obs,i}^{2}+\sigma_{stu}^{2}} \Big)\)</span></p>
 <p>where:</p>
 <ul>
-<li>(_{GMR}) = systematic bias</li>
-<li>(_{obs}) = within-study uncertainty</li>
-<li>(_{stu}) = between-study variability</li>
+<li><span class="math inline">\(\beta_{GMR}\)</span> = systematic bias</li>
+<li><span class="math inline">\(\sigma_{obs}\)</span> = within-study uncertainty</li>
+<li><span class="math inline">\(\sigma_{stu}\)</span> = between-study variability</li>
 </ul>
-<p>The parameter () captures systematic over- or underprediction, while (*) quantifies variability in predictive performance across studies.</p>
+<p>The parameter <span class="math inline">\(\beta_{GMR}\)</span> captures systematic over- or underprediction, while <span class="math inline">\(\sigma_{stu}\)</span> quantifies variability in predictive performance across studies.</p>
 <hr>
 </section>
 <section id="prior-specification" class="level2" data-number="3.4">
@@ -300,10 +330,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>As with any Bayesian analysis, prior distributions must be specified.</p>
 <p>Priors represent information available before analysing the qualification dataset.</p>
 <p>In this tutorial, weakly informative priors are used:</p>
-<p>[ _{GMR} Normal(0,1) ]</p>
-<p>[ _{stu} HalfCauchy(0,1) ]</p>
-<p>The prior for (_{GMR}) reflects an expectation that model predictions are approximately unbiased while allowing substantial deviations if supported by the data.</p>
-<p>The prior for (_{stu}) favours smaller values of variability while allowing larger uncertainty when supported by the validation dataset.</p>
+<p><span class="math inline">\(\beta_{GMR} \sim Normal(0,1)\)</span></p>
+<p><span class="math inline">\(\sigma_{stu} \sim HalfCauchy(0,1)\)</span></p>
+<p>The prior for <span class="math inline">\(\beta_{GMR}\)</span> reflects an expectation that model predictions are approximately unbiased while allowing substantial deviations if supported by the data.</p>
+<p>The prior for <span class="math inline">\(\sigma_{stu}\)</span> favours smaller values of variability while allowing larger uncertainty when supported by the validation dataset.</p>
 <hr>
 <section id="sources-of-prior-information" class="level3" data-number="3.4.1">
 <h3 data-number="3.4.1" class="anchored" data-anchor-id="sources-of-prior-information"><span class="header-section-number">3.4.1</span> Sources of prior information</h3>
@@ -323,7 +353,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="influence-of-priors-and-validation-dataset-size" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="influence-of-priors-and-validation-dataset-size"><span class="header-section-number">3.5</span> Influence of priors and validation dataset size</h2>
 <p>Bayesian inference combines prior information and observed data:</p>
-<p>[ Posterior Likelihood Prior ]</p>
+<p><span class="math inline">\(Posterior \propto Likelihood \times Prior\)</span></p>
 <p>The relative influence of priors depends strongly on the amount of available validation data.</p>
 <section id="small-qualification-datasets" class="level3" data-number="3.5.1">
 <h3 data-number="3.5.1" class="anchored" data-anchor-id="small-qualification-datasets"><span class="header-section-number">3.5.1</span> Small qualification datasets</h3>
@@ -353,11 +383,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>This can be achieved by repeating the analysis using several plausible prior specifications.</p>
 <p>Examples include:</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 36%">
+<col style="width: 37%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Scenario</th>
-<th>Prior for β_GMR</th>
-<th>Prior for σ_stu</th>
+<th>Prior for <span class="math inline">\(\beta_{GMR}\)</span></th>
+<th>Prior for <span class="math inline">\(\sigma_{stu}\)</span></th>
 </tr>
 </thead>
 <tbody>
@@ -637,22 +672,22 @@ Total execution time: 0.3 seconds.</code></pre>
 <h2 data-number="3.11" class="anchored" data-anchor-id="interpretation-of-results"><span class="header-section-number">3.11</span> Interpretation of results</h2>
 <p>The BHMA model provides two key outputs:</p>
 <ul>
-<li>Bias parameter ((_{GMR}))</li>
-<li>Between-study variability ((_{stu}))</li>
+<li>Bias parameter (<span class="math inline">\(\beta_{GMR}\)</span>)</li>
+<li>Between-study variability (<span class="math inline">\(\sigma_{stu}\)</span>)</li>
 </ul>
 <p>Together, these quantities describe predictive reliability.</p>
 <section id="bias" class="level3" data-number="3.11.1">
 <h3 data-number="3.11.1" class="anchored" data-anchor-id="bias"><span class="header-section-number">3.11.1</span> Bias</h3>
 <ul>
-<li>β_GMR ≈ 0 → predictions are approximately unbiased</li>
-<li>β_GMR &gt; 0 → systematic overprediction</li>
-<li>β_GMR &lt; 0 → systematic underprediction</li>
+<li><span class="math inline">\(\beta_{GMR}\)</span> ≈ 0 → predictions are approximately unbiased</li>
+<li><span class="math inline">\(\beta_{GMR}\)</span> &gt; 0 → systematic overprediction</li>
+<li><span class="math inline">\(\beta_{GMR}\)</span> &lt; 0 → systematic underprediction</li>
 </ul>
 <p>A large bias may indicate model misspecification or systematic errors in model development.</p>
 </section>
 <section id="between-study-variability" class="level3" data-number="3.11.2">
 <h3 data-number="3.11.2" class="anchored" data-anchor-id="between-study-variability"><span class="header-section-number">3.11.2</span> Between-study variability</h3>
-<p>(_{stu}) quantifies heterogeneity across studies.</p>
+<p>(<span class="math inline">\(\sigma\_{stu}\)</span>) quantifies heterogeneity across studies.</p>
 <ul>
 <li>Small values suggest consistent performance.</li>
 <li>Large values suggest substantial variability across contexts.</li>

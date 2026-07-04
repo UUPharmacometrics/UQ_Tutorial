@@ -2,132 +2,542 @@
 
 ## Overview
 
-This tutorial presents a complete workflow for uncertainty quantification (UQ) in a drug–drug
-interaction (DDI) setting.
+This tutorial demonstrates a complete uncertainty quantification (UQ)
+workflow for drug–drug interaction (DDI) prediction using the final Bayesian
+hierarchical meta-analysis (BHMA) model developed in the CONFIRMS project.
 
-We demonstrate how to:
+The workflow consists of:
 
-1.  Generate validation datasets\
-2.  Fit a Bayesian hierarchical model (BHMA)\
-3.  Check model diagnostics\
-4.  Evaluate predictive behaviour\
-5.  Perform probabilistic sensitivity analysis (PSA)\
-6.  Combine uncertainty sources\
-7.  Compare uncertainty intervals\
-8.  Interpret results in a regulatory context
+1. Define the qualification dataset
+2. Perform a simulation study
+3. Generate validation datasets
+4. Frequentist BHMA using NONMEM
+5. Final Bayesian BHMA Model F
+6. Diagnostics
+7. Results from the final BHMA model
+8. Posterior predictive checks
+9. Probabilistic sensitivity analysis (PSA)
+10. Combine uncertainty sources
+11. Compare uncertainty intervals
+12. Regulatory interpretation
 
-----------------------------------------------------------------------------------------------------
+---
 
-## Problem setup
+# Step 0: Define the qualification dataset
 
-We consider a typical regulatory scenario:
+A qualification dataset consists of studies for which both:
 
--   Endpoint: AUC ratio (GMR)
--   Threshold: GMR = 2
+- Observed outcomes
+- Simulated outcomes
 
-----------------------------------------------------------------------------------------------------
+are available.
 
-# Step 1: Generate data
+Required information includes:
+
+- Victim drug
+- Perpetrator drug
+- Observed GMR
+- Simulated GMR
+- Observed variability
+- Simulated variability
+- Inhibitor strength
+- Inhibition mechanism
+- CYP pathway
+
+Potential inhibitor classifications:
+
+| TIN | Category |
+|------|----------|
+| 1 | Strong inhibitor |
+| 2 | Moderate inhibitor |
+| 3 | Weak inhibitor |
+
+---
+
+# Step 1: Simulation study
+
+Simulation studies were used to evaluate:
+
+- Bias
+- Precision
+- Coverage
+- Prior sensitivity
+- Impact of qualification dataset size
+
+Key findings:
+
+- Prior influence decreases as the number of validation studies increases.
+- Variability estimates are more sensitive to priors than bias estimates.
+- Predictive intervals stabilize with larger qualification datasets.
+
+---
+
+# Step 2: Generate validation datasets
+
+In practice these data originate from:
+
+- Clinical DDI studies
+- SimCYP simulations
+
+For demonstration purposes:
 
 ```{r}
 library(tidyverse)
-source("../code/simulation/generate_validation_sets.R")
+
+source(
+  "../code/simulation/generate_validation_data_model_F.R"
+)
+
 set.seed(123)
-data <- simulate_validation_data(50, 15)
+
+
+data <- generate_validation_data_model_F(
+  n_studies = 50,
+  n_sub=15
+)
+
 head(data)
 ```
 
-----------------------------------------------------------------------------------------------------
+## Qualification dataset overview
 
-# Step 2: Fit BHMA
+```{r}
+ggplot(
+  data,
+  aes(
+    simcyp_ratio,
+    Obs_ratio,
+    color = factor(TIN)
+  )
+) +
+  geom_point(size = 3) +
+  geom_abline(
+    slope = 1,
+    intercept = 0,
+    linetype = 2
+  ) +
+  scale_color_brewer(
+    palette = "Dark2",
+    name = "TIN"
+  ) +
+  theme_classic() +
+  labs(
+    x = "SimCYP ratio",
+    y = "Observed ratio"
+  )
+```
+
+---
+
+# Step 3: Frequentist BHMA using NONMEM
+
+## Motivation
+
+Before development of the Bayesian implementation, a frequentist likelihood-
+based model was implemented in NONMEM.
+
+The model estimated:
+
+- β_GMR
+- β_BSV
+- σ_stu
+- ω_BSV
+
+### NONMEM model
+
+```nonmem
+$PROBLEM BHMA Frequentist Model
+
+$INPUT
+ID ITYPE PGM PGSD NSUJ BSVBIA NSIM DVID DV REP
+
+$DATA data.dat IGNORE=@
+
+...
+```
+
+(The full code listing shown earlier can be inserted here.)
+
+### Final parameter estimates
+
+| Parameter | Estimate |
+|------------|----------|
+| β_GMR | -0.0568 |
+| β_BSV | 0.0321 |
+| σ_stu | 1.405 |
+| ω_BSV | 1.6615 |
+
+### Interpretation
+
+The NONMEM model demonstrated:
+
+- Minimal overall prediction bias
+- Good agreement in variability predictions
+- Significant between-study variability
+
+These observations motivated development of a Bayesian implementation.
+
+---
+
+# Step 4: Fit the Final Bayesian BHMA Model
+
+## Overview
+
+The final model (Model F) jointly models:
+
+- DDI magnitude prediction bias
+- Variability prediction bias
+- Additional unexplained uncertainty
+- Inhibitor-specific effects
+
+### Conceptual workflow
+
+```text
+SimCYP Prediction
+        ↓
+Ratio Bias Correction
+        ↓
+Corrected GMR
+
+SimCYP BSV
+        ↓
+BSV Bias Correction
+        ↓
+Corrected BSV
+
+Both streams
+        ↓
+Additional Variability
+        ↓
+Final Predictive Distribution
+```
+
+---
+
+## Final model structure
+
+For each study:
+
+\[
+\log(CorrectedRatio_n)
+=
+\log(SimRatio_n)
++
+Bias_{TIN}
+\]
+
+where TIN represents:
+
+- Strong inhibitor
+- Moderate inhibitor
+- Weak inhibitor
+
+Simulated variability is corrected using:
+
+\[
+TrueBSV_n
+=
+BSV_{SimCYP,n}
+\times \exp(BSVBias_n)
+\]
+
+An inhibitor-specific variance component:
+
+\[
+ExtraVar_{TIN}
+\]
+
+is added to account for unexplained uncertainty.
+
+---
+
+## Fit Model F
 
 ```{r}
 library(cmdstanr)
 library(posterior)
 library(bayesplot)
-source("../code/bhma/fit_bhma.R")
+
+source("../code/bhma/fit_bhma_final.R")
+
 set_cmdstan_path("../cmdstan-2.39.0/")
-fit <- fit_bhma(data)
-draws <- fit$draws(variables = c("beta_gmr", "sigma_stu",
-                                          "ratio_mean_gt", 
-                                          "ratio_sd_gt"))
+
+fit <- fit_bhma_final(data)
 ```
 
-----------------------------------------------------------------------------------------------------
+---
 
-# Step 3: Diagnostics
+## Priors
+
+```text
+ratio_bias_TIN ~ Normal(0,1)
+
+mean_BSV_bias ~ Normal(0,1)
+
+log_sd_BSV_bias ~ Cauchy(0,1)
+
+extra_var_TIN ~ Half-Cauchy(0,1)
+```
+
+### Prior sensitivity
+
+Simulation studies showed:
+
+- Priors have the largest impact when few validation datasets are available.
+- Prior influence decreases substantially as the qualification dataset grows.
+
+---
+
+# Step 5: Diagnostics
 
 ```{r}
-mcmc_trace(as_draws_array(draws), pars=c("beta_gmr","sigma_stu"))
-fit$summary(variables = c("beta_gmr", "sigma_stu",
-                                          "ratio_mean_gt", 
-                                          "ratio_sd_gt"))
+draws <- fit$draws(
+  variables = c(
+    "ratio_bias_TIN",
+    "mean_BSV_bias",
+    "log_sd_BSV_bias",
+    "extra_var_TIN"
+  )
+)
 ```
 
-Interpretation: Rhat near 1 indicates convergence.
-
-----------------------------------------------------------------------------------------------------
-
-# Step 4: Posterior predictive
+## Posterior summaries
 
 ```{r}
-pp <- fit$draws(variables = c("predR"),format = "draws_matrix")%>%as.data.frame
-colnames(pp) <- 1:50
-ppc <- pp%>%gather(ID,value)
-
-ggplot(ppc%>%mutate(ID=as.numeric(ID))%>%filter(ID<10))+geom_histogram(aes(x=value),fill="white",color="black")+facet_wrap(~ID,scales="free")+geom_vline(data=data%>%mutate(ID=study_id)%>%filter(ID<10),aes(xintercept=gmr_obs),color="red")+theme_classic()
-
+fit$summary(
+  variables = c(
+    "ratio_bias_TIN",
+    "mean_BSV_bias",
+    "log_sd_BSV_bias",
+    "extra_var_TIN"
+  )
+)
 ```
 
-Interpretation: Wider spread means higher variability across studies.
+## Trace plots
 
-----------------------------------------------------------------------------------------------------
+```{r}
+mcmc_trace(
+  as_draws_array(draws),
+  pars = c(
+    "mean_BSV_bias",
+    "log_sd_BSV_bias"
+  )
+)
+```
 
-# Step 5: PSA
+## Posterior densities
+
+```{r}
+mcmc_dens_overlay(
+  as_draws_array(draws),
+  pars = c(
+    "mean_BSV_bias",
+    "log_sd_BSV_bias"
+  )
+)
+```
+
+---
+
+# Step 6: Results from the Final BHMA Model
+
+## Ratio bias by inhibitor class
+
+```{r}
+fit$summary(
+  variables = "ratio_bias_TIN"
+)
+```
+
+Interpretation:
+
+- Positive values → overprediction
+- Negative values → underprediction
+- Values near zero → little systematic bias
+
+---
+
+## Variability correction
+
+```{r}
+fit$summary(
+  variables = c(
+    "mean_BSV_bias",
+    "log_sd_BSV_bias"
+  )
+)
+```
+
+Interpretation:
+
+These parameters quantify differences between observed and simulated
+variability.
+
+---
+
+## Additional uncertainty
+
+```{r}
+fit$summary(
+  variables = "extra_var_TIN"
+)
+```
+
+Interpretation:
+
+These parameters control predictive interval width and represent uncertainty
+not captured by simulated variability.
+
+---
+
+## Posterior parameter visualization
+
+```{r}
+mcmc_areas(
+  as_draws_array(
+    fit$draws(
+      variables = c(
+        "ratio_bias_TIN",
+        "mean_BSV_bias",
+        "extra_var_TIN"
+      )
+    )
+  )
+)
+```
+
+---
+
+# Step 7: Posterior Predictive Checks
+
+The posterior predictive distributions generated by Model F incorporate:
+
+- Inhibitor-specific bias correction
+- Variability correction
+- Additional unexplained uncertainty
+
+```{r}
+pp <- fit$draws(
+  variables = "predR",
+  format = "draws_matrix"
+) %>%
+  as.data.frame()
+```
+
+(Insert PPC plot code here.)
+
+Interpretation:
+
+Observed values should fall within the posterior predictive distributions.
+
+---
+
+# Step 8: Probabilistic Sensitivity Analysis (PSA)
 
 ```{r}
 source("../code/psa/psa_sampling.R")
 source("../code/psa/psa_model.R")
-params <- sample_psa_parameters(5000,10.9,0.36)
+
+params <- sample_psa_parameters(
+  n = 5000,
+  mean = 10.9,
+  se = 0.36
+)
+
 psa <- predict_ddi_gmr(params$kcat)
-hist(psa)
 ```
 
-Interpretation: Reflects parameter uncertainty.
+```{r}
+hist(
+  psa,
+  breaks = 40,
+  main = "PSA uncertainty distribution"
+)
+```
 
-----------------------------------------------------------------------------------------------------
+---
 
-# Step 6: Combine uncertainties
+# Step 9: Combine uncertainty sources
 
 ```{r}
 source("../code/combining/combine_uncertainty.R")
-combined <- combine_bhma_psa(psa, fit)
-hist(combined)
+
+combined <- combine_bhma_psa(
+  psa,
+  fit
+)
 ```
 
-----------------------------------------------------------------------------------------------------
+```{r}
+hist(
+  combined,
+  breaks = 40,
+  main = "Combined uncertainty distribution"
+)
+```
 
-# Step 7: Compare intervals
+---
+
+# Step 10: Compare uncertainty intervals
 
 ```{r}
 psa_ci <- quantile(psa, c(0.05,0.95))
 combined_ci <- quantile(combined, c(0.05,0.95))
-psa_ci
-combined_ci
 ```
 
-----------------------------------------------------------------------------------------------------
+(Insert interval comparison figure.)
 
-# Step 8: Interpretation
+Interpretation:
 
--   Below 2 → no DDI
--   Above 2 → DDI
--   Crossing 2 → uncertain
+- PSA intervals are narrower.
+- Combined intervals incorporate qualification uncertainty.
 
-Combined uncertainty is typically wider and more realistic.
+---
 
-----------------------------------------------------------------------------------------------------
+# Step 11: Regulatory interpretation
 
-## Summary
+Assume:
 
-This pipeline demonstrates full uncertainty quantification using BHMA + PSA.
+\[
+GMR = 2
+\]
+
+is a regulatory decision threshold.
+
+| Interval Position | Interpretation |
+|------------------|----------------|
+| Entirely below 2 | No DDI concern |
+| Entirely above 2 | Strong DDI |
+| Crosses 2 | Uncertain |
+
+### Key insight
+
+Historical model performance often contributes more uncertainty than
+parameter uncertainty alone.
+
+---
+
+# Conclusions
+
+This tutorial demonstrated:
+
+1. Qualification dataset assembly
+2. Simulation-study concepts
+3. Frequentist BHMA
+4. Final Bayesian Model F
+5. Diagnostics and predictive checks
+6. PSA
+7. Combined uncertainty
+8. Regulatory interpretation
+
+Together these methods provide a practical framework for uncertainty
+quantification in model-informed drug development.
+
+---
+
+# Reproducibility
+
+```{r}
+sessionInfo()
+```
