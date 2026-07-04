@@ -156,12 +156,20 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#uncertainty-quantification" id="toc-uncertainty-quantification" class="nav-link active" data-scroll-target="#uncertainty-quantification"><span class="header-section-number">2.1</span> Uncertainty quantification</a>
+  <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background"><span class="header-section-number">2.1</span> Background</a></li>
+  <li><a href="#model-development-and-qualification" id="toc-model-development-and-qualification" class="nav-link" data-scroll-target="#model-development-and-qualification"><span class="header-section-number">2.2</span> Model development and qualification</a></li>
+  <li><a href="#qualification-datasets" id="toc-qualification-datasets" class="nav-link" data-scroll-target="#qualification-datasets"><span class="header-section-number">2.3</span> Qualification datasets</a></li>
+  <li><a href="#inhibitor-strength" id="toc-inhibitor-strength" class="nav-link" data-scroll-target="#inhibitor-strength"><span class="header-section-number">2.4</span> Inhibitor strength</a></li>
+  <li><a href="#mechanism-of-inhibition" id="toc-mechanism-of-inhibition" class="nav-link" data-scroll-target="#mechanism-of-inhibition"><span class="header-section-number">2.5</span> Mechanism of inhibition</a></li>
+  <li><a href="#study-characteristics-and-potential-covariates" id="toc-study-characteristics-and-potential-covariates" class="nav-link" data-scroll-target="#study-characteristics-and-potential-covariates"><span class="header-section-number">2.6</span> Study characteristics and potential covariates</a></li>
+  <li><a href="#uncertainty-quantification" id="toc-uncertainty-quantification" class="nav-link" data-scroll-target="#uncertainty-quantification"><span class="header-section-number">2.7</span> Uncertainty quantification</a>
   <ul class="collapse">
-  <li><a href="#predictive-performance-uncertainty-bhma" id="toc-predictive-performance-uncertainty-bhma" class="nav-link" data-scroll-target="#predictive-performance-uncertainty-bhma"><span class="header-section-number">2.1.1</span> 1. Predictive performance uncertainty (BHMA)</a></li>
-  <li><a href="#parameter-uncertainty-psa" id="toc-parameter-uncertainty-psa" class="nav-link" data-scroll-target="#parameter-uncertainty-psa"><span class="header-section-number">2.1.2</span> 2. Parameter uncertainty (PSA)</a></li>
+  <li><a href="#predictive-performance-uncertainty-bhma" id="toc-predictive-performance-uncertainty-bhma" class="nav-link" data-scroll-target="#predictive-performance-uncertainty-bhma"><span class="header-section-number">2.7.1</span> Predictive performance uncertainty (BHMA)</a></li>
+  <li><a href="#parameter-uncertainty-psa" id="toc-parameter-uncertainty-psa" class="nav-link" data-scroll-target="#parameter-uncertainty-psa"><span class="header-section-number">2.7.2</span> Parameter uncertainty (PSA)</a></li>
   </ul></li>
-  <li><a href="#aim-of-this-book" id="toc-aim-of-this-book" class="nav-link" data-scroll-target="#aim-of-this-book"><span class="header-section-number">2.2</span> Aim of this book</a></li>
+  <li><a href="#combining-uncertainty-sources" id="toc-combining-uncertainty-sources" class="nav-link" data-scroll-target="#combining-uncertainty-sources"><span class="header-section-number">2.8</span> Combining uncertainty sources</a></li>
+  <li><a href="#aim-of-this-book" id="toc-aim-of-this-book" class="nav-link" data-scroll-target="#aim-of-this-book"><span class="header-section-number">2.9</span> Aim of this book</a></li>
+  <li><a href="#structure-of-the-book" id="toc-structure-of-the-book" class="nav-link" data-scroll-target="#structure-of-the-book"><span class="header-section-number">2.10</span> Structure of the book</a></li>
   </ul>
 </nav>
     </div>
@@ -187,26 +195,204 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="background" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="background"><span class="header-section-number">2.1</span> Background</h2>
 <p>Model-informed drug development (MIDD) plays an increasingly important role in modern regulatory decision-making. Mechanistic models, including physiologically based pharmacokinetic (PBPK) and quantitative systems pharmacology (QSP) models, are routinely used to predict drug exposure, drug–drug interactions (DDIs), and dosing strategies in special populations.</p>
-<p>However, these models are complex and rely on numerous assumptions and inputs. Uncertainty arises from multiple sources: - parameter uncertainty (e.g.&nbsp;enzyme kinetics) - model structure assumptions - variability across studies and populations</p>
-<p>A key challenge is that such uncertainty is often not fully quantified or communicated, limiting confidence in model-based decisions.</p>
-<section id="uncertainty-quantification" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="uncertainty-quantification"><span class="header-section-number">2.1</span> Uncertainty quantification</h2>
-<p>Uncertainty quantification (UQ) provides a structured framework to: - characterise uncertainty in model inputs and outputs - propagate uncertainty through models - evaluate predictive reliability</p>
-<p>Two complementary approaches are central:</p>
-<section id="predictive-performance-uncertainty-bhma" class="level3" data-number="2.1.1">
-<h3 data-number="2.1.1" class="anchored" data-anchor-id="predictive-performance-uncertainty-bhma"><span class="header-section-number">2.1.1</span> 1. Predictive performance uncertainty (BHMA)</h3>
-<p>Bayesian hierarchical meta-analysis (BHMA) quantifies how well model predictions match observed data across studies, capturing: - systematic bias - between-study variability</p>
+<p>However, these models are complex and rely on numerous assumptions, experimental measurements, and model parameters. Uncertainty arises from multiple sources, including:</p>
+<ul>
+<li>Parameter uncertainty (e.g.&nbsp;enzyme kinetic parameters)</li>
+<li>Model structure assumptions</li>
+<li>Variability in experimental measurements</li>
+<li>Variability across compounds, studies, and populations</li>
+</ul>
+<p>A key challenge is that these uncertainties are often not fully characterised or communicated, potentially limiting confidence in model-based decisions.</p>
+<p>The objective of uncertainty quantification (UQ) is therefore not only to estimate the uncertainty associated with a prediction, but also to identify and understand the underlying sources of uncertainty and their implications for decision-making.</p>
+<hr>
 </section>
-<section id="parameter-uncertainty-psa" class="level3" data-number="2.1.2">
-<h3 data-number="2.1.2" class="anchored" data-anchor-id="parameter-uncertainty-psa"><span class="header-section-number">2.1.2</span> 2. Parameter uncertainty (PSA)</h3>
-<p>Probabilistic sensitivity analysis (PSA) propagates uncertainty in model inputs (e.g.&nbsp;kcat, Km) to assess their impact on predictions.</p>
+<section id="model-development-and-qualification" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="model-development-and-qualification"><span class="header-section-number">2.2</span> Model development and qualification</h2>
+<p>Before uncertainty can be quantified, a model must first be developed, qualified, and evaluated against relevant data. Uncertainty quantification methods such as Bayesian hierarchical meta-analysis (BHMA) and probabilistic sensitivity analysis (PSA) are not intended to replace model development; rather, they characterise the uncertainty that remains after a model has been established.</p>
+<p>In the context of DDI prediction, model development typically begins with the construction of a mechanistic PBPK model informed by:</p>
+<ul>
+<li>Physicochemical properties</li>
+<li>In vitro metabolism data</li>
+<li>Transporter information</li>
+<li>Clinical pharmacokinetic observations</li>
+<li>Literature-derived information</li>
+</ul>
+<p>Once developed, the model must be evaluated against a qualification dataset. Such datasets contain studies for which both observed and predicted DDI outcomes are available and serve as the basis for assessing predictive performance.</p>
+<p>The quality of the uncertainty assessment depends directly on the quality and diversity of the qualification dataset. If only a limited number of studies are available, estimates of bias and between-study variability may be highly uncertain. Conversely, large and diverse qualification datasets allow more robust estimation of uncertainty and improve confidence in future predictions.</p>
+<hr>
+</section>
+<section id="qualification-datasets" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="qualification-datasets"><span class="header-section-number">2.3</span> Qualification datasets</h2>
+<p>Qualification datasets form the foundation of the uncertainty assessment workflow described in this book.</p>
+<p>For each study, relevant information may include:</p>
+<ul>
+<li>Study identifier</li>
+<li>Victim drug</li>
+<li>Perpetrator drug</li>
+<li>Observed GMR</li>
+<li>Predicted GMR</li>
+<li>Number of study participants</li>
+<li>Dosing regimen</li>
+<li>Population characteristics</li>
+<li>Mechanism of inhibition</li>
+<li>Inhibitor strength category</li>
+</ul>
+<p>These data provide the basis for estimating model bias and predictive variability using Bayesian hierarchical approaches.</p>
+<p>The workflow adopted throughout this book therefore begins by defining and evaluating the qualification dataset before applying formal uncertainty quantification methods.</p>
+<hr>
+</section>
+<section id="inhibitor-strength" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="inhibitor-strength"><span class="header-section-number">2.4</span> Inhibitor strength</h2>
+<p>A particularly important characteristic in DDI prediction is inhibitor strength.</p>
+<p>Regulatory guidance commonly distinguishes:</p>
+<ul>
+<li>Strong inhibitors</li>
+<li>Moderate inhibitors</li>
+<li>Weak inhibitors</li>
+</ul>
+<p>These categories reflect the expected magnitude of enzyme inhibition and are associated with differing clinical risks.</p>
+<p>From a modelling perspective, predictive performance may vary across inhibitor strength categories. For example, a modelling platform may predict weak interactions accurately while exhibiting larger uncertainty for strong inhibitors.</p>
+<p>For this reason, qualification datasets should ideally include studies covering a broad range of inhibitor strengths.</p>
+<p>Exploring uncertainty separately for strong, moderate, and weak inhibitors may also help identify situations where model predictions are more or less reliable.</p>
+<hr>
+</section>
+<section id="mechanism-of-inhibition" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="mechanism-of-inhibition"><span class="header-section-number">2.5</span> Mechanism of inhibition</h2>
+<p>The mechanism through which an inhibitor acts may also influence model performance and uncertainty.</p>
+<p>Common mechanisms include:</p>
+<ul>
+<li>Competitive inhibition</li>
+<li>Non-competitive inhibition</li>
+<li>Mixed inhibition</li>
+<li>Mechanism-based inhibition (MBI)</li>
+</ul>
+<p>Competitive inhibition is typically characterised by reversible competition between substrate and inhibitor molecules. In contrast, mechanism-based inhibition often results in time-dependent inactivation of enzymes and may produce larger or more persistent DDIs.</p>
+<p>Because these mechanisms can differ substantially in both biology and model complexity, inhibition mechanism represents a potentially important source of variability in predictive performance.</p>
+<p>Consequently, inhibition mechanism may be considered as a candidate covariate when exploring sources of uncertainty using BHMA.</p>
+<hr>
+</section>
+<section id="study-characteristics-and-potential-covariates" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="study-characteristics-and-potential-covariates"><span class="header-section-number">2.6</span> Study characteristics and potential covariates</h2>
+<p>Model performance may depend on a range of study-level and compound-level characteristics. These variables may explain part of the variability observed between studies and thus represent potential covariates in BHMA models.</p>
+<p>Examples include:</p>
+<ul>
+<li>Inhibitor strength</li>
+<li>Inhibition mechanism</li>
+<li>CYP enzyme involved</li>
+<li>Victim drug characteristics</li>
+<li>Perpetrator drug characteristics</li>
+<li>Dosing regimen</li>
+<li>Study design</li>
+<li>Population characteristics</li>
+<li>DDI magnitude</li>
+</ul>
+<p>The inclusion of covariates should be guided by:</p>
+<ul>
+<li>Biological plausibility</li>
+<li>Availability of data</li>
+<li>Number of available studies</li>
+<li>Intended model complexity</li>
+</ul>
+<p>When validation datasets are limited, overly complex models may increase uncertainty rather than reduce it. For this reason, the tutorial in this book focuses primarily on a baseline BHMA model without covariates, while highlighting opportunities for future extensions.</p>
+<hr>
+</section>
+<section id="uncertainty-quantification" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="uncertainty-quantification"><span class="header-section-number">2.7</span> Uncertainty quantification</h2>
+<p>Uncertainty quantification (UQ) provides a structured framework to:</p>
+<ul>
+<li>Characterise uncertainty in model inputs and outputs</li>
+<li>Propagate uncertainty through models</li>
+<li>Evaluate predictive reliability</li>
+<li>Support transparent decision-making</li>
+</ul>
+<p>Two complementary approaches form the foundation of this book.</p>
+<section id="predictive-performance-uncertainty-bhma" class="level3" data-number="2.7.1">
+<h3 data-number="2.7.1" class="anchored" data-anchor-id="predictive-performance-uncertainty-bhma"><span class="header-section-number">2.7.1</span> Predictive performance uncertainty (BHMA)</h3>
+<p>Bayesian hierarchical meta-analysis (BHMA) quantifies how well model predictions reproduce observed outcomes across multiple studies.</p>
+<p>BHMA captures:</p>
+<ul>
+<li>Systematic bias</li>
+<li>Between-study variability</li>
+<li>Predictive uncertainty</li>
+<li>Performance across qualification datasets</li>
+</ul>
+<p>The resulting uncertainty estimates provide a measure of confidence in future predictions generated using the modelling platform.</p>
+</section>
+<section id="parameter-uncertainty-psa" class="level3" data-number="2.7.2">
+<h3 data-number="2.7.2" class="anchored" data-anchor-id="parameter-uncertainty-psa"><span class="header-section-number">2.7.2</span> Parameter uncertainty (PSA)</h3>
+<p>Probabilistic sensitivity analysis (PSA) quantifies uncertainty arising from uncertain model inputs.</p>
+<p>Examples include:</p>
+<ul>
+<li>Enzyme kinetic parameters</li>
+<li>Binding parameters</li>
+<li>Physiological variables</li>
+<li>Experimental measurements</li>
+</ul>
+<p>Parameter uncertainty is propagated through the model by repeatedly sampling input parameter distributions and evaluating resulting predictions.</p>
+<p>PSA therefore provides a complementary view of uncertainty by focusing on parameter variability rather than predictive performance.</p>
+<hr>
 </section>
 </section>
-<section id="aim-of-this-book" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="aim-of-this-book"><span class="header-section-number">2.2</span> Aim of this book</h2>
-<p>This book provides: - a practical introduction to UQ methods - reproducible workflows in R and Stan - a complete tutorial for DDI applications - guidance for regulatory interpretation</p>
-<p>It is developed within the CONFIRMS project, which evaluates best practices for uncertainty quantification in complex models.</p>
+<section id="combining-uncertainty-sources" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="combining-uncertainty-sources"><span class="header-section-number">2.8</span> Combining uncertainty sources</h2>
+<p>BHMA and PSA address different components of uncertainty.</p>
+<p>BHMA primarily captures:</p>
+<ul>
+<li>Predictive performance uncertainty</li>
+<li>Between-study variability</li>
+<li>Platform-level uncertainty</li>
+</ul>
+<p>PSA primarily captures:</p>
+<ul>
+<li>Parameter uncertainty</li>
+<li>Drug-specific uncertainty</li>
+</ul>
+<p>Neither approach alone provides a complete picture.</p>
+<p>Combining both sources of uncertainty allows uncertainty estimates to reflect both parameter variability and historical model performance, resulting in a more realistic assessment of predictive confidence.</p>
+<p>This combined framework forms the central theme of the tutorial presented in this book.</p>
+<hr>
+</section>
+<section id="aim-of-this-book" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="aim-of-this-book"><span class="header-section-number">2.9</span> Aim of this book</h2>
+<p>This book provides:</p>
+<ul>
+<li>An introduction to uncertainty quantification for complex models</li>
+<li>Guidance on model development and qualification</li>
+<li>Reproducible workflows in R and Stan</li>
+<li>Practical implementation of BHMA and PSA methods</li>
+<li>A complete DDI-focused tutorial</li>
+<li>Recommendations for uncertainty interpretation</li>
+<li>Guidance for regulatory decision-making</li>
+</ul>
+<p>The tutorial component demonstrates a complete workflow beginning with the construction of a qualification dataset and continuing through model evaluation, uncertainty quantification, uncertainty propagation, and regulatory interpretation.</p>
+<hr>
+</section>
+<section id="structure-of-the-book" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="structure-of-the-book"><span class="header-section-number">2.10</span> Structure of the book</h2>
+<p>The book is organised into three major components:</p>
+<ol type="1">
+<li><strong>Concepts and methodology</strong>
+<ul>
+<li>Model qualification</li>
+<li>Bayesian hierarchical meta-analysis</li>
+<li>Probabilistic sensitivity analysis</li>
+</ul></li>
+<li><strong>Practical tutorials</strong>
+<ul>
+<li>DDI case study</li>
+<li>End-to-end uncertainty workflows</li>
+</ul></li>
+<li><strong>Toolkit implementation</strong>
+<ul>
+<li>R package functions</li>
+<li>Stan models</li>
+<li>Reproducible examples</li>
+</ul></li>
+</ol>
+<p>Together, these components provide a complete framework for assessing and communicating uncertainty in model-informed drug development applications.</p>
 
 
 </section>

@@ -2,19 +2,177 @@
 
 ## Overview
 
-BHMA is used to quantify uncertainty in model predictions across multiple studies. It captures two
-key components:
+Bayesian hierarchical meta-analysis (BHMA) is used to quantify uncertainty in model predictions
+across multiple validation studies.
 
--   Bias (systematic deviation between predictions and observations)
--   Between-study variability
+For model-informed drug development applications, qualification datasets often contain observed and
+predicted outcomes from a collection of studies. Although a model may perform well on average,
+predictive performance is rarely identical across all studies. Consequently, uncertainty associated
+with model performance must be quantified before predictions can be used confidently for
+decision-making.
+
+BHMA addresses this problem by estimating:
+
+-   Systematic bias between observed and predicted outcomes
+-   Between-study variability in model performance
+-   Uncertainty in future predictions
+
+In the context of DDI assessment, BHMA provides a quantitative framework for evaluating how reliably
+a modelling platform predicts observed drug-drug interactions across a range of compounds and study
+conditions.
+
+----------------------------------------------------------------------------------------------------
+
+## Why use BHMA?
+
+Traditional model qualification often relies on visual predictive checks or summary statistics.
+
+While useful, these approaches typically do not provide a rigorous estimate of prediction
+uncertainty.
+
+BHMA provides several advantages:
+
+-   Explicit quantification of model bias
+-   Estimation of between-study variability
+-   Probabilistic prediction intervals
+-   Direct incorporation of uncertainty into future predictions
+
+These features make BHMA particularly useful when model predictions are used to support regulatory
+or clinical decisions.
+
+----------------------------------------------------------------------------------------------------
 
 ## Model formulation
 
+Let:
+
+-   (GMR\_{obs,i}) denote the observed geometric mean ratio (GMR) in study (i)
+-   (GMR\_{pred,i}) denote the predicted GMR
+
 We model the log-transformed GMR:
 
-$\log(GMR_{obs,i}) \sim \mathcal{N}\left( \log(GMR_{pred,i}) + \beta_{GMR},\sqrt{\frac{\sigma_{obs,i}^2}{N_{sub,i}} + \sigma_{stu}^2}\right)$
+\[ \log(GMR\_{obs,i}) \sim Normal \Big( \log(GMR\_{pred,i}) + \beta\_{GMR},
+\sqrt{\sigma_{obs,i}^{2}+\sigma_{stu}^{2}} \Big) \]
 
-Where: - $\beta_{GMR}$ = bias - $\sigma_{stu}$ = between-study variability
+where:
+
+-   (\beta\_{GMR}) = systematic bias
+-   (\sigma\_{obs}) = within-study uncertainty
+-   (\sigma\_{stu}) = between-study variability
+
+The parameter (\beta*{GMR}) captures systematic over- or underprediction, while (*\sigma{stu})
+quantifies variability in predictive performance across studies.
+
+----------------------------------------------------------------------------------------------------
+
+## Prior specification
+
+As with any Bayesian analysis, prior distributions must be specified.
+
+Priors represent information available before analysing the qualification dataset.
+
+In this tutorial, weakly informative priors are used:
+
+\[ \beta\_{GMR} \sim Normal(0,1) \]
+
+\[ \sigma\_{stu} \sim HalfCauchy(0,1) \]
+
+The prior for (\beta\_{GMR}) reflects an expectation that model predictions are approximately
+unbiased while allowing substantial deviations if supported by the data.
+
+The prior for (\sigma\_{stu}) favours smaller values of variability while allowing larger
+uncertainty when supported by the validation dataset.
+
+----------------------------------------------------------------------------------------------------
+
+### Sources of prior information
+
+Prior distributions may be informed by:
+
+-   Historical qualification datasets
+-   Previous PBPK qualification studies
+-   Published model evaluations
+-   Expert knowledge
+-   Regulatory experience
+
+When prior information is limited, weakly informative priors are generally preferred.
+
+When substantial historical evidence exists, more informative priors may be used, particularly when
+only a small number of validation studies are available.
+
+----------------------------------------------------------------------------------------------------
+
+## Influence of priors and validation dataset size
+
+Bayesian inference combines prior information and observed data:
+
+\[ Posterior \propto Likelihood \times Prior \]
+
+The relative influence of priors depends strongly on the amount of available validation data.
+
+### Small qualification datasets
+
+When only a limited number of validation studies are available:
+
+-   Posterior estimates may depend more strongly on prior assumptions
+-   Estimates of between-study variability may be unstable
+-   Predictive intervals may differ across reasonable prior specifications
+
+Consequently, prior selection becomes particularly important when fewer than approximately 10–20
+studies are available.
+
+### Large qualification datasets
+
+As the number of validation studies increases:
+
+-   Posterior estimates become increasingly data-driven
+-   The influence of priors decreases
+-   Different reasonable priors tend to produce similar results
+
+In this setting, uncertainty estimates are typically more robust.
+
+----------------------------------------------------------------------------------------------------
+
+## Prior sensitivity analysis
+
+A standard Bayesian practice is to assess the sensitivity of conclusions to prior assumptions.
+
+This can be achieved by repeating the analysis using several plausible prior specifications.
+
+Examples include:
+
+| Scenario         | Prior for β_GMR | Prior for σ_stu   |
+|------------------|-----------------|-------------------|
+| Baseline         | Normal(0,1)     | HalfCauchy(0,1)   |
+| More informative | Normal(0,0.5)   | HalfNormal(0,0.5) |
+| Less informative | Normal(0,2)     | HalfCauchy(0,2)   |
+
+If posterior estimates remain stable across prior specifications, conclusions can be considered
+robust.
+
+Conversely, substantial differences suggest that uncertainty estimates depend strongly on prior
+assumptions and should be interpreted cautiously.
+
+----------------------------------------------------------------------------------------------------
+
+## Insights from simulation studies
+
+Simulation studies performed during method development provide useful insight into prior influence.
+
+Several general observations emerged:
+
+-   Prior influence decreases as the number of validation studies increases.
+-   Estimates of between-study variability are generally more sensitive to prior assumptions than
+    bias estimates.
+-   Different priors tend to converge toward similar posterior estimates when validation datasets
+    become sufficiently large.
+-   Predictive intervals are most sensitive to prior assumptions when only a small number of
+    validation studies are available.
+
+These observations support a simple practical rule:
+
+> Prior sensitivity analyses should always be performed, particularly when qualification datasets
+> are small.
 
 ----------------------------------------------------------------------------------------------------
 
@@ -25,79 +183,208 @@ library(cmdstanr)
 library(posterior)
 library(bayesplot)
 library(tidyverse)
+
 source("../code/bhma/fit_bhma.R")
 source("../code/simulation/generate_validation_sets.R")
 set_cmdstan_path("../cmdstan-2.39.0/")
 
 set.seed(123)
-data <- simulate_validation_data(50,15)
+
+data <- simulate_validation_data(
+  n_studies = 50,
+  n_sub = 15
+)
+
 fit <- fit_bhma(data)
-draws <- fit$draws(variables = c("beta_gmr", "sigma_stu",
-                                          "ratio_mean_gt", 
-                                          "ratio_sd_gt"))
+
+draws <- fit$draws(
+  variables = c(
+    "beta_gmr",
+    "sigma_stu",
+    "ratio_mean_gt",
+    "ratio_sd_gt"
+  )
+)
 ```
+
+----------------------------------------------------------------------------------------------------
 
 ## Diagnostics
 
-```{r}
+### Posterior summaries
 
-fit$summary(variables = c("beta_gmr", "sigma_stu",
-                                          "ratio_mean_gt", 
-                                          "ratio_sd_gt"))
-mcmc_trace(as_draws_array(draws), pars=c("beta_gmr","sigma_stu"))
-apply(draws,3,posterior::rhat)
-apply(draws,3,ess_bulk)
+```{r}
+fit$summary(
+  variables = c(
+    "beta_gmr",
+    "sigma_stu",
+    "ratio_mean_gt",
+    "ratio_sd_gt"
+  )
+)
 ```
 
-## Posterior predictive check
+----------------------------------------------------------------------------------------------------
+
+### Trace plots
 
 ```{r}
-pp <- fit$draws(variables = c("predR"),format = "draws_matrix")%>%as.data.frame
+mcmc_trace(
+  as_draws_array(draws),
+  pars = c("beta_gmr", "sigma_stu")
+)
+```
+
+----------------------------------------------------------------------------------------------------
+
+### Convergence diagnostics
+
+```{r}
+apply(draws, 3, posterior::rhat)
+
+apply(draws, 3, posterior::ess_bulk)
+```
+
+----------------------------------------------------------------------------------------------------
+
+### Interpretation
+
+Indicators of a well-behaved fit include:
+
+-   R̂ values close to 1
+-   Large effective sample sizes
+-   Good mixing across chains
+
+Poor convergence may indicate:
+
+-   insufficient sampling
+-   model misspecification
+-   overly influential priors
+
+In such cases, results should be interpreted cautiously.
+
+----------------------------------------------------------------------------------------------------
+
+## Posterior predictive checks
+
+Posterior predictive checks assess whether the model can reproduce the observed validation data.
+
+```{r}
+pp <- fit$draws(
+  variables = c("predR"),
+  format = "draws_matrix"
+) %>%
+  as.data.frame()
+
 colnames(pp) <- 1:50
-ppc <- pp%>%gather(ID,value)
 
-ggplot(ppc%>%mutate(ID=as.numeric(ID))%>%filter(ID<10))+geom_histogram(aes(x=value),fill="white",color="black")+facet_wrap(~ID,scales="free")+geom_vline(data=data%>%mutate(ID=study_id)%>%filter(ID<10),aes(xintercept=gmr_obs),color="red")+theme_classic()
+ppc <- pp %>%
+  pivot_longer(
+    cols = everything(),
+    names_to = "ID",
+    values_to = "value"
+  )
 
+ggplot(
+  ppc %>%
+    mutate(ID = as.numeric(ID)) %>%
+    filter(ID < 10)
+) +
+  geom_histogram(
+    aes(x = value),
+    fill = "white",
+    colour = "black"
+  ) +
+  facet_wrap(~ID, scales = "free") +
+  geom_vline(
+    data = data %>%
+      filter(study_id < 10),
+    aes(xintercept = gmr_obs),
+    colour = "red"
+  ) +
+  theme_classic()
 ```
+
+----------------------------------------------------------------------------------------------------
+
+### Interpretation
+
+-   Histograms represent posterior predictive distributions.
+-   Red lines indicate observed study outcomes.
+
+If observed values consistently fall within predictive distributions, the model is considered well
+calibrated.
+
+Substantial discrepancies may indicate:
+
+-   model bias
+-   missing covariates
+-   inappropriate assumptions
+-   underestimation of uncertainty
+
+----------------------------------------------------------------------------------------------------
 
 ## Interpretation of results
 
-The BHMA model provides two key outputs: the bias parameter ($\beta_{GMR}$) and the between-study
-variability ($\sigma_{stu}$). These quantities directly inform how reliable model predictions are
-across different scenarios.
+The BHMA model provides two key outputs:
 
-### Bias ($\beta_{GMR}$)
+-   Bias parameter ((\beta\_{GMR}))
+-   Between-study variability ((\sigma\_{stu}))
 
--   If $\beta_{GMR}$ ≈ 0: → predictions are unbiased on average\
--   If $\beta_{GMR}$ \> 0: → model tends to overpredict DDI magnitude\
--   If $\beta_{GMR}$ \< 0: → model tends to underpredict
+Together, these quantities describe predictive reliability.
 
-A large bias indicates systematic model misspecification and may require model refinement.
+### Bias
+
+-   β_GMR ≈ 0 → predictions are approximately unbiased
+-   β_GMR \> 0 → systematic overprediction
+-   β_GMR \< 0 → systematic underprediction
+
+A large bias may indicate model misspecification or systematic errors in model development.
+
+### Between-study variability
+
+(\sigma\_{stu}) quantifies heterogeneity across studies.
+
+-   Small values suggest consistent performance.
+-   Large values suggest substantial variability across contexts.
+
+This parameter is often one of the most important contributors to overall predictive uncertainty.
+
+### Influence of priors on interpretation
+
+When validation datasets are large, estimated bias and variability are typically dominated by
+information contained in the data.
+
+When only a small number of studies are available, prior assumptions may have a more noticeable
+impact on uncertainty estimates.
+
+Consequently, prior sensitivity should always be examined before drawing strong conclusions from a
+BHMA analysis.
 
 ----------------------------------------------------------------------------------------------------
 
-### Between-study variability ($\sigma_{stu}$)
+## Regulatory relevance
 
-This parameter reflects heterogeneity across studies:
+Regulatory decisions frequently depend on understanding not only the most likely prediction, but
+also the uncertainty surrounding that prediction.
 
--   Small $\sigma_{stu}$: → consistent model performance\
--   Large $\sigma_{stu}$: → predictions vary substantially across contexts
+BHMA directly addresses this need by providing:
 
-This is particularly important for regulatory applications, where robustness across studies is
-essential.
+-   quantitative estimates of predictive uncertainty
+-   uncertainty intervals for future predictions
+-   evaluation of model reliability across studies
 
-----------------------------------------------------------------------------------------------------
-
-### Practical implication
-
-Even if bias is small, a large $\sigma_{stu}$ can result in wide predictive intervals. This implies that the
-model may not be reliable for decision-making without further refinement or additional evidence.
+As a result, BHMA provides a transparent framework for integrating model qualification into
+model-informed decision-making.
 
 ----------------------------------------------------------------------------------------------------
 
-### Regulatory relevance
+## Key takeaways
 
-Regulators are typically concerned with: - whether uncertainty intervals cross critical thresholds -
-whether predictions are robust across populations
-
-BHMA directly addresses these questions by quantifying platform-level uncertainty.
+-   BHMA quantifies predictive performance uncertainty.
+-   The model estimates both bias and between-study variability.
+-   Priors are most influential when validation datasets are small.
+-   Prior sensitivity analyses should be considered standard practice.
+-   Posterior predictive checks are essential for evaluating model adequacy.
+-   BHMA uncertainty should be combined with PSA uncertainty to obtain a more complete uncertainty
+    assessment.
