@@ -46,21 +46,21 @@ or clinical decisions.
 
 Let:
 
--   (GMR\_{obs,i}) denote the observed geometric mean ratio (GMR) in study (i)
--   (GMR\_{pred,i}) denote the predicted GMR
+-   $GMR_{obs,i}$ denote the observed geometric mean ratio (GMR) in study (i)
+-   $GMR_{pred,i}$ denote the predicted GMR
 
 We model the log-transformed GMR:
 
-\[ \log(GMR\_{obs,i}) \sim Normal \Big( \log(GMR\_{pred,i}) + \beta\_{GMR},
-\sqrt{\sigma_{obs,i}^{2}+\sigma_{stu}^{2}} \Big) \]
+$log(GMR_{obs,i}) \sim Normal \Big(log(GMR_{pred,i}) + \beta_{GMR},
+\sqrt{\sigma_{obs,i}^{2}+\sigma_{stu}^{2}} \Big)$
 
 where:
 
--   (\beta\_{GMR}) = systematic bias
--   (\sigma\_{obs}) = within-study uncertainty
--   (\sigma\_{stu}) = between-study variability
+-   $\beta_{GMR}$ = systematic bias
+-   $\sigma_{obs}$ = within-study uncertainty
+-   $\sigma_{stu}$ = between-study variability
 
-The parameter (\beta*{GMR}) captures systematic over- or underprediction, while (*\sigma{stu})
+The parameter $\beta_{GMR}$ captures systematic over- or underprediction, while $\sigma_{stu}$
 quantifies variability in predictive performance across studies.
 
 ----------------------------------------------------------------------------------------------------
@@ -73,15 +73,15 @@ Priors represent information available before analysing the qualification datase
 
 In this tutorial, weakly informative priors are used:
 
-\[ \beta\_{GMR} \sim Normal(0,1) \]
+$\beta_{GMR} \sim Normal(0,1)$
 
-\[ \sigma\_{stu} \sim HalfCauchy(0,1) \]
+$\sigma_{stu} \sim HalfCauchy(0,1)$
 
-The prior for (\beta\_{GMR}) reflects an expectation that model predictions are approximately
+The prior for $\beta_{GMR}$ reflects an expectation that model predictions are approximately
 unbiased while allowing substantial deviations if supported by the data.
 
-The prior for (\sigma\_{stu}) favours smaller values of variability while allowing larger
-uncertainty when supported by the validation dataset.
+The prior for $\sigma_{stu}$ favours smaller values of variability while allowing larger uncertainty
+when supported by the validation dataset.
 
 ----------------------------------------------------------------------------------------------------
 
@@ -106,7 +106,7 @@ only a small number of validation studies are available.
 
 Bayesian inference combines prior information and observed data:
 
-\[ Posterior \propto Likelihood \times Prior \]
+$Posterior \propto Likelihood \times Prior$
 
 The relative influence of priors depends strongly on the amount of available validation data.
 
@@ -141,11 +141,11 @@ This can be achieved by repeating the analysis using several plausible prior spe
 
 Examples include:
 
-| Scenario         | Prior for β_GMR | Prior for σ_stu   |
-|------------------|-----------------|-------------------|
-| Baseline         | Normal(0,1)     | HalfCauchy(0,1)   |
-| More informative | Normal(0,0.5)   | HalfNormal(0,0.5) |
-| Less informative | Normal(0,2)     | HalfCauchy(0,2)   |
+| Scenario         | Prior for $\beta_{GMR}$ | Prior for $\sigma_{stu}$ |
+|------------------|-------------------------|--------------------------|
+| Baseline         | Normal(0,1)             | HalfCauchy(0,1)          |
+| More informative | Normal(0,0.5)           | HalfNormal(0,0.5)        |
+| Less informative | Normal(0,2)             | HalfCauchy(0,2)          |
 
 If posterior estimates remain stable across prior specifications, conclusions can be considered
 robust.
@@ -328,22 +328,22 @@ Substantial discrepancies may indicate:
 
 The BHMA model provides two key outputs:
 
--   Bias parameter ((\beta\_{GMR}))
--   Between-study variability ((\sigma\_{stu}))
+-   Bias parameter ($\beta_{GMR}$)
+-   Between-study variability ($\sigma_{stu}$)
 
 Together, these quantities describe predictive reliability.
 
 ### Bias
 
--   β_GMR ≈ 0 → predictions are approximately unbiased
--   β_GMR \> 0 → systematic overprediction
--   β_GMR \< 0 → systematic underprediction
+-   $\beta_{GMR}$ ≈ 0 → predictions are approximately unbiased
+-   $\beta_{GMR}$ \> 0 → systematic overprediction
+-   $\beta_{GMR}$ \< 0 → systematic underprediction
 
 A large bias may indicate model misspecification or systematic errors in model development.
 
 ### Between-study variability
 
-(\sigma\_{stu}) quantifies heterogeneity across studies.
+($\sigma\_{stu}$) quantifies heterogeneity across studies.
 
 -   Small values suggest consistent performance.
 -   Large values suggest substantial variability across contexts.
