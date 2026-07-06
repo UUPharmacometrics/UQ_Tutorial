@@ -153,19 +153,34 @@ ID ITYPE PGM PGSD NSUJ BSVBIA NSIM DVID DV REP
 
 $DATA data.dat IGNORE=@
 
-...
+BETA_GMR = THETA(1)
+BETA_BSV = THETA(2) + ETA(1)
+SIGMA_STU = THETA(3)
+
+LOG_CORR_RATIO = LOG(PGM) + BETA_GMR
+TRUE_BSV = LOG(PGSD)**2 * EXP(BETA_BSV)
+SHAPE = NSUJ/2
+SCALE = TRUE_BSV/SHAPE
+RATE = 1/SCALE
+TOTAL_VAR_OF_RATIO = TRUE_BSV/NSUJ + SIGMA_STU
+TOTAL_SD_OF_VAR = SQRT(TOTAL_VAR_OF_RATIO)
+
+ ; Log-Likelihood for observation DV
+ ; Formula: (k-1)*ln(x) - (x/theta) - k*ln(theta) - ln(Gamma(k))
+
+IF(DVID.EQ.1) LOGL = -0.5 * LOG(2 * 3.14159 * TOTAL_VAR_OF_RATIO) - (LOG(DV)) - (LOG(DV) - LOG_CORR_RATIO)**2 / (2 * TOTAL_VAR_OF_RATIO)
+IF (DVID.EQ.2) LOGL = (SHAPE-1)*LOG(LOG(DV)**2) - (LOG(DV)**2/SCALE) - SHAPE*LOG(SCALE) - GAMLN(SHAPE)
+Y = -2*LOGL ; Custom likelihood
+
+$ESTIMATION METHOD=1 -2LL LAPL
+$COVARIANCE UNCONDITIONAL PFCOND=1 PRECOND=1
+
+$THETA  -0.0568 ; 1 Beta_gmr
+$THETA  0.0321 ; 2 Beta_BSV
+$THETA  1.405 ; 3 Sigma_stu
+
+$OMEGA  1.6615  ;      1 BSV
 ```
-
-(The full code listing shown earlier can be inserted here.)
-
-### Final parameter estimates
-
-| Parameter | Estimate |
-|------------|----------|
-| β_GMR | -0.0568 |
-| β_BSV | 0.0321 |
-| σ_stu | 1.405 |
-| ω_BSV | 1.6615 |
 
 ### Interpretation
 
