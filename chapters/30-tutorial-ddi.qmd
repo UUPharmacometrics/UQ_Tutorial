@@ -51,6 +51,7 @@ Potential inhibitor classifications:
 | 1 | Strong inhibitor |
 | 2 | Moderate inhibitor |
 | 3 | Weak inhibitor |
+
 ---
 
 ## Step 2: Simulation study
@@ -68,6 +69,15 @@ Key findings:
 - Prior influence decreases as the number of validation studies increases.
 - Variability estimates are more sensitive to priors than bias estimates.
 - Predictive intervals stabilize with larger qualification datasets.
+
+These findings were observed consistently across the simulation studies
+performed during development of the BHMA framework. In particular, model
+performance became increasingly data-driven as the number of qualification
+datasets increased, while prior assumptions had a greater influence when
+fewer studies were available.
+
+Detailed simulation results are reported in Deliverable 4,
+Section 4.1.
 
 ---
 
@@ -189,11 +199,111 @@ The NONMEM model demonstrated:
 - Good agreement in variability predictions
 - Significant between-study variability
 
-These observations motivated development of a Bayesian implementation.
+These observations motivated development of a Bayesian implementation. The frequentist implementation served as a reference point for the
+development of the Bayesian framework. Although the FHMA model successfully
+quantified bias and between-study variability, several limitations were
+identified, including difficulty propagating uncertainty to future
+predictions and limited flexibility for incorporating additional model
+structure.
+
+The details describing FHMA in relation to BHMA are described in Deliverable 4,
+Section 3.1.4.
 
 ---
 
-## Step 5: Fit the Final BHMA Model
+## Step 5: Development of the final BHMA model
+
+The final Bayesian model was not developed in a single step. Instead,
+multiple candidate models were evaluated during the course of the project.
+
+### Initial model
+
+The initial Bayesian implementation was a direct translation of the
+frequentist NONMEM model and estimated:
+
+- a single GMR bias term
+- a single variability bias term
+- a single between-study variability parameter
+
+Although this model captured overall uncertainty, it assumed that all DDI
+scenarios behaved similarly.
+
+---
+
+### Introducing inhibitor-specific effects
+
+Qualification datasets contained:
+
+- Strong inhibitors
+- Moderate inhibitors
+- Weak inhibitors
+
+Exploratory analyses indicated that predictive performance differed between
+these classes.
+
+Consequently, a single global bias parameter was replaced with inhibitor-
+specific parameters:
+
+$ratio\_bias\_{TIN}$
+
+allowing different corrections to be applied depending on inhibitor type.
+
+---
+
+### Introducing variability correction
+
+Further analyses demonstrated that discrepancies existed not only in
+predicted GMR values, but also in predicted variability.
+
+The parameter:
+
+$mean\_BSV\_bias$
+
+was therefore introduced to quantify systematic differences between observed
+and simulated between-subject variability.
+
+---
+
+### Introducing additional uncertainty
+
+Even after correcting GMR and variability predictions, substantial residual
+uncertainty remained.
+
+To account for this, inhibitor-specific residual variance parameters:
+
+$extra\_var\_TIN$
+
+were introduced.
+
+These parameters capture uncertainty not explained by:
+
+- sample size
+- predicted variability
+- systematic bias corrections
+
+and contribute directly to predictive interval width.
+
+---
+
+### Selecting the final model
+
+Several candidate models were evaluated using:
+
+- simulation studies
+- predictive interval coverage
+- convergence diagnostics
+- posterior predictive checks
+
+The final model was selected because it:
+
+- produced the most reliable predictive intervals
+- captured inhibitor-specific behaviour
+- reproduced observed variability
+- demonstrated robust performance across simulation scenarios
+
+Detailed model comparison results are provided in Deliverable 4.
+
+## Step 6: Fit the Final BHMA Model
 
 ### Overview
 
@@ -227,6 +337,31 @@ Final Predictive Distribution
 ```
 
 ---
+
+### Development of the final BHMA model
+
+Several candidate Bayesian models were evaluated during the course of the
+project.
+
+The initial BHMA model used a single bias parameter and a single residual
+uncertainty term. However, exploratory analyses suggested that predictive
+performance differed between inhibitor categories and that simulated
+variability predictions required additional correction.
+
+The development process therefore proceeded through several sequential model
+extensions:
+
+1. Bayesian translation of the frequentist model.
+2. Introduction of inhibitor-specific bias parameters.
+3. Introduction of BSV correction terms.
+4. Introduction of inhibitor-specific uncertainty terms.
+5. Evaluation using simulation studies and posterior predictive checks.
+
+The final model was selected because it provided the most reliable
+predictive intervals while maintaining good convergence properties.
+
+Model comparison results are reported in Deliverable 4,
+Section 3.1.
 
 ### Final model structure
 
@@ -322,7 +457,7 @@ generated quantities {
 
 ---
 
-### Fit Model F
+### Fit Final BHMA Model
 
 ```{r}
 library(cmdstanr)
@@ -357,9 +492,17 @@ Simulation studies showed:
 - Priors have the largest impact when few validation datasets are available.
 - Prior influence decreases substantially as the qualification dataset grows.
 
+This behaviour was consistently observed during simulation studies used to
+evaluate candidate BHMA models. The results demonstrated that uncertainty
+estimates became increasingly robust to prior assumptions as the number of
+qualification studies increased.
+
+A detailed prior-sensitivity evaluation is presented in Deliverable 4,
+Section 3.1.3.1.
+
 ---
 
-## Step 6: Diagnostics
+## Step 7: Diagnostics
 
 ```{r}
 draws <- fit$draws(
@@ -411,7 +554,7 @@ mcmc_dens_overlay(
 
 ---
 
-## Step 7: Results from the Final BHMA Model
+## Step 8: Results from the Final BHMA Model
 
 ### Ratio bias by inhibitor class
 
@@ -480,7 +623,7 @@ mcmc_areas(
 
 ---
 
-## Step 8: Posterior Predictive Checks
+## Step 9: Posterior Predictive Checks
 
 The posterior predictive distributions generated by Model F incorporate:
 
@@ -494,9 +637,38 @@ pp <- fit$draws(
   format = "draws_matrix"
 ) %>%
   as.data.frame()
-```
 
-(Insert PPC plot code here.)
+colnames(pp) <- seq_len(nrow(data))
+
+pp_long <- pp %>%
+  pivot_longer(
+    everything(),
+    names_to = "study_id",
+    values_to = "pred"
+  )
+
+ggplot(
+  pp_long %>%
+    filter(as.numeric(study_id) <= 9)
+) +
+  geom_histogram(
+    aes(pred),
+    bins = 30,
+    fill = "white",
+    colour = "black"
+  ) +
+  facet_wrap(
+    ~study_id,
+    scales = "free"
+  ) +
+  geom_vline(
+    data = data %>%
+      filter(study_id <= 9),
+    aes(xintercept = Obs_ratio),
+    colour = "red"
+  ) +
+  theme_classic()
+```
 
 Interpretation:
 
@@ -504,7 +676,7 @@ Observed values should fall within the posterior predictive distributions.
 
 ---
 
-## Step 9: Probabilistic Sensitivity Analysis (PSA)
+## Step 10: Probabilistic Sensitivity Analysis (PSA)
 
 ```{r}
 source("../code/psa/psa_sampling.R")
@@ -529,7 +701,7 @@ hist(
 
 ---
 
-## Step 10: Combine uncertainty sources
+## Step 11: Combine uncertainty sources
 
 ```{r}
 source("../code/combining/combine_uncertainty.R")
@@ -546,18 +718,84 @@ hist(
   breaks = 40,
   main = "Combined uncertainty distribution"
 )
+
+comparison_df <- tibble(
+  value = c(psa, combined),
+  method = c(
+    rep("PSA", length(psa)),
+    rep("Combined", length(combined))
+  )
+)
+
+ggplot(
+  comparison_df,
+  aes(
+    x = value,
+    fill = method
+  )
+) +
+  geom_density(alpha = 0.4) +
+  theme_classic() +
+  labs(
+    x = "Predicted GMR",
+    y = "Density"
+  )
+
 ```
 
 ---
 
-## Step 11: Compare uncertainty intervals
+## Step 12: Compare uncertainty intervals
 
 ```{r}
 psa_ci <- quantile(psa, c(0.05,0.95))
 combined_ci <- quantile(combined, c(0.05,0.95))
-```
 
-(Insert interval comparison figure.)
+library(tibble)
+
+intervals <- tibble(
+  method = c(
+    "PSA",
+    "Combined"
+  ),
+  lower = c(
+    psa_ci[1],
+    combined_ci[1]
+  ),
+  upper = c(
+    psa_ci[2],
+    combined_ci[2]
+  )
+)
+
+ggplot(
+  intervals,
+  aes(y = method)
+) +
+  geom_errorbarh(
+    aes(
+      xmin = lower,
+      xmax = upper
+    ),
+    height = 0.25
+  ) +
+  geom_point(
+    aes(
+      x = (lower + upper)/2
+    ),
+    size = 3
+  ) +
+  geom_vline(
+    xintercept = 2,
+    colour = "red",
+    linetype = 2
+  ) +
+  theme_classic() +
+  labs(
+    x = "GMR",
+    y = NULL
+  )
+```
 
 Interpretation:
 
@@ -566,7 +804,7 @@ Interpretation:
 
 ---
 
-## Step 12: Regulatory interpretation
+## Step 13: Regulatory interpretation
 
 Assume:
 
