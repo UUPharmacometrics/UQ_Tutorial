@@ -2,9 +2,38 @@
 
 ## Overview
 
+### Relationship to the Deliverable
+
+This tutorial is intended to be read alongside Deliverable 4 and should not
+be considered a replacement for the full report.
+
+The Deliverable describes:
+
+- the methodological development process;
+- simulation studies;
+- model comparison exercises;
+- qualification analyses;
+- justification for selecting the final BHMA model.
+
+In contrast, this tutorial focuses on practical implementation.
+
+Specifically, the tutorial demonstrates:
+
+- how qualification datasets are assembled;
+- how the frequentist and Bayesian models are fitted;
+- how uncertainty estimates are generated;
+- how BHMA and PSA are combined;
+- how uncertainty intervals can be interpreted for decision-making.
+
+Readers interested primarily in the scientific rationale and model selection
+process are encouraged to consult Deliverable 4, while readers seeking to
+reproduce the methodology may use this tutorial as a practical guide.
+
 This tutorial demonstrates a complete uncertainty quantification (UQ)
 workflow for drug–drug interaction (DDI) prediction using the final Bayesian
 hierarchical meta-analysis (BHMA) model developed in the CONFIRMS project.
+
+### Workflow
 
 The workflow consists of:
 
@@ -12,14 +41,15 @@ The workflow consists of:
 2. Perform a simulation study
 3. Generate validation datasets
 4. Frequentist hierarchical meta-analysis (FHMA) using NONMEM
-5. Final BHMA
-6. Diagnostics
-7. Results from the final BHMA model
-8. Posterior predictive checks
-9. Probabilistic sensitivity analysis (PSA)
-10. Combine uncertainty sources
-11. Compare uncertainty intervals
-12. Regulatory interpretation
+5. Development of BHMA
+6. Final BHMA
+7. Diagnostics
+8. Results from the final BHMA model
+9. Posterior predictive checks
+10. Probabilistic sensitivity analysis (PSA)
+11. Combine uncertainty sources
+12. Compare uncertainty intervals
+13. Regulatory interpretation
 
 ---
 
@@ -33,6 +63,24 @@ A qualification dataset consists of studies for which both:
 are available.
 
 Required information includes:
+
+### Context of use
+
+The context of use (CoU) defines the scientific question that the model is
+intended to address.
+
+In this tutorial, the primary objective is to predict changes in exposure of
+the victim drug following co-administration with an inhibitor.
+
+Consequently, qualification focuses on the ability of the modelling platform
+to predict victim-drug exposure changes across a range of inhibitor
+strengths and inhibition mechanisms.
+
+The resulting uncertainty intervals should therefore be interpreted in the
+context of predictions for the victim drug rather than the inhibitor itself.
+
+As always, the appropriate context of use must be defined before model
+qualification and uncertainty quantification are performed.
 
 - Victim drug
 - Perpetrator drug
@@ -142,8 +190,7 @@ ggplot(
 
 ### Motivation
 
-Before development of the Bayesian implementation, a frequentist likelihood-
-based model was implemented in NONMEM.
+As a complement to the development of the Bayesian implementation, a frequentist likelihood-based model was implemented in NONMEM.
 
 The model estimated:
 
@@ -301,7 +348,17 @@ The final model was selected because it:
 - reproduced observed variability
 - demonstrated robust performance across simulation scenarios
 
-Detailed model comparison results are provided in Deliverable 4.
+The final model presented in this tutorial corresponds to the final BHMA model described in Deliverable 4 and was selected as the recommended uncertainty
+quantification framework following evaluation of multiple candidate models. Detailed model comparison results are provided in Deliverable 4, Section 3.1.
+
+### Candidate models evaluated
+
+| Model | Features | Selected |
+|---------|---------|---------|
+| Model 1 | Global bias | No |
+| Model 2 | Global bias + BSV correction | No |
+| Model 3 | Inhibitor-specific bias | No |
+| Model 4 | Full final model | Yes |
 
 ## Step 6: Fit the Final BHMA Model
 
@@ -360,8 +417,7 @@ extensions:
 The final model was selected because it provided the most reliable
 predictive intervals while maintaining good convergence properties.
 
-Model comparison results are reported in Deliverable 4,
-Section 3.1.
+
 
 ### Final model structure
 
@@ -558,6 +614,12 @@ mcmc_dens_overlay(
 
 ### Ratio bias by inhibitor class
 
+The estimates presented here correspond to the final Bayesian model selected
+during the qualification exercise. These parameters were used to generate
+the predictive uncertainty intervals recommended for future DDI predictions.
+
+Final parameter estimates are reported in Deliverable 4, Appendix Table S1.
+
 ```{r}
 fit$summary(
   variables = "ratio_bias_TIN"
@@ -592,6 +654,12 @@ variability.
 
 ### Additional uncertainty
 
+Simulation studies demonstrated that inclusion of these inhibitor-specific
+variance terms improved coverage of predictive intervals and reduced
+systematic underestimation of uncertainty.
+
+These findings formed one of the primary justifications for selecting the model as the final qualification framework (Deliverable 4, Section 4.1.1).
+
 ```{r}
 fit$summary(
   variables = "extra_var_TIN"
@@ -625,7 +693,7 @@ mcmc_areas(
 
 ## Step 9: Posterior Predictive Checks
 
-The posterior predictive distributions generated by Model F incorporate:
+The posterior predictive distributions generated by the final BHMA model incorporate:
 
 - Inhibitor-specific bias correction
 - Variability correction
@@ -674,6 +742,13 @@ Interpretation:
 
 Observed values should fall within the posterior predictive distributions.
 
+Posterior predictive checks were one of the principal criteria used during
+model development. Candidate models producing inadequate predictive
+distributions were rejected in favour of models that better reproduced the
+observed qualification datasets.
+
+Examples of these model comparisons are provided in Deliverable 4, Figures 4 and 5.
+
 ---
 
 ## Step 10: Probabilistic Sensitivity Analysis (PSA)
@@ -711,6 +786,14 @@ combined <- combine_bhma_psa(
   fit
 )
 ```
+
+The combination procedure follows the uncertainty framework recommended in
+the final deliverable. BHMA captures uncertainty associated with historical
+predictive performance, while PSA captures uncertainty associated with model
+inputs.
+
+Combining both components provides a more realistic representation of total
+predictive uncertainty than either approach alone.
 
 ```{r}
 hist(
@@ -806,11 +889,26 @@ Interpretation:
 
 ## Step 13: Regulatory interpretation
 
-Assume:
+For illustration, we assume a regulatory decision threshold of:
 
 $GMR = 2$
 
-is a regulatory decision threshold.
+which is commonly used when discussing drug–drug interactions.
+
+However, the appropriate decision threshold is context-dependent and should
+be determined on a case-by-case basis.
+
+In practice, acceptable exposure changes are often guided by:
+
+- exposure–response relationships;
+- therapeutic window considerations;
+- safety margins;
+- regulatory requirements;
+- clinical relevance.
+
+Consequently, the uncertainty quantification framework presented here is not
+restricted to a threshold of 2. The same workflow can be applied using any
+clinically relevant exposure threshold.
 
 | Interval Position | Interpretation |
 |------------------|----------------|
@@ -818,16 +916,58 @@ is a regulatory decision threshold.
 | Entirely above 2 | Strong DDI |
 | Crosses 2 | Uncertain |
 
+### Exposure–response perspective
+
+The ultimate objective of uncertainty quantification is not to determine
+whether a GMR exceeds an arbitrary threshold, but to quantify confidence in
+predictions that inform clinical decision-making.
+
+Whenever possible, uncertainty intervals should therefore be interpreted in
+conjunction with exposure–response information for the victim drug.
+
+For some compounds, exposure changes substantially smaller than two-fold may
+be clinically important, whereas for others considerably larger changes may
+be acceptable.
+
+The decision context should therefore always guide interpretation of the
+predicted uncertainty interval.
+
 ### Key insight
 
 Historical model performance often contributes more uncertainty than
 parameter uncertainty alone.
 
+This observation was consistently observed during the qualification
+analyses. In several simulation scenarios, uncertainty associated with model
+performance exceeded uncertainty associated with individual model
+parameters, highlighting the importance of model qualification in decision-
+making.
+
+Further examples are provided in Deliverable 4, Section 4.3.
+
 ---
 
 ## Conclusions
 
-This tutorial demonstrated:
+The final Bayesian Hierarchical Meta-Analysis model presented in this tutorial corresponds to the
+recommended uncertainty quantification framework identified during the
+CONFIRMS qualification exercise.
+
+Compared with the frequentist implementation, the final model:
+
+- accounts for inhibitor-specific prediction bias;
+- corrects variability predictions;
+- incorporates residual uncertainty;
+- produces posterior predictive uncertainty distributions.
+
+Simulation studies and qualification analyses demonstrated improved
+predictive interval coverage and more robust uncertainty estimates relative
+to simpler models.
+
+The methodology and supporting model-comparison results are documented in
+Deliverable 4.
+
+### This tutorial demonstrated:
 
 1. Qualification dataset assembly
 2. Simulation-study concepts

@@ -219,8 +219,15 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">6.1</span> Overview</a></li>
-  <li><a href="#step-1-define-the-qualification-dataset" id="toc-step-1-define-the-qualification-dataset" class="nav-link" data-scroll-target="#step-1-define-the-qualification-dataset"><span class="header-section-number">6.2</span> Step 1: Define the qualification dataset</a></li>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">6.1</span> Overview</a>
+  <ul class="collapse">
+  <li><a href="#relationship-to-the-deliverable" id="toc-relationship-to-the-deliverable" class="nav-link" data-scroll-target="#relationship-to-the-deliverable"><span class="header-section-number">6.1.1</span> Relationship to the Deliverable</a></li>
+  <li><a href="#workflow" id="toc-workflow" class="nav-link" data-scroll-target="#workflow"><span class="header-section-number">6.1.2</span> Workflow</a></li>
+  </ul></li>
+  <li><a href="#step-1-define-the-qualification-dataset" id="toc-step-1-define-the-qualification-dataset" class="nav-link" data-scroll-target="#step-1-define-the-qualification-dataset"><span class="header-section-number">6.2</span> Step 1: Define the qualification dataset</a>
+  <ul class="collapse">
+  <li><a href="#context-of-use" id="toc-context-of-use" class="nav-link" data-scroll-target="#context-of-use"><span class="header-section-number">6.2.1</span> Context of use</a></li>
+  </ul></li>
   <li><a href="#step-2-simulation-study" id="toc-step-2-simulation-study" class="nav-link" data-scroll-target="#step-2-simulation-study"><span class="header-section-number">6.3</span> Step 2: Simulation study</a></li>
   <li><a href="#step-3-generate-validation-datasets" id="toc-step-3-generate-validation-datasets" class="nav-link" data-scroll-target="#step-3-generate-validation-datasets"><span class="header-section-number">6.4</span> Step 3: Generate validation datasets</a>
   <ul class="collapse">
@@ -239,6 +246,7 @@ window.Quarto = {
   <li><a href="#introducing-variability-correction" id="toc-introducing-variability-correction" class="nav-link" data-scroll-target="#introducing-variability-correction"><span class="header-section-number">6.6.3</span> Introducing variability correction</a></li>
   <li><a href="#introducing-additional-uncertainty" id="toc-introducing-additional-uncertainty" class="nav-link" data-scroll-target="#introducing-additional-uncertainty"><span class="header-section-number">6.6.4</span> Introducing additional uncertainty</a></li>
   <li><a href="#selecting-the-final-model" id="toc-selecting-the-final-model" class="nav-link" data-scroll-target="#selecting-the-final-model"><span class="header-section-number">6.6.5</span> Selecting the final model</a></li>
+  <li><a href="#candidate-models-evaluated" id="toc-candidate-models-evaluated" class="nav-link" data-scroll-target="#candidate-models-evaluated"><span class="header-section-number">6.6.6</span> Candidate models evaluated</a></li>
   </ul></li>
   <li><a href="#step-6-fit-the-final-bhma-model" id="toc-step-6-fit-the-final-bhma-model" class="nav-link" data-scroll-target="#step-6-fit-the-final-bhma-model"><span class="header-section-number">6.7</span> Step 6: Fit the Final BHMA Model</a>
   <ul class="collapse">
@@ -270,9 +278,13 @@ window.Quarto = {
   <li><a href="#step-12-compare-uncertainty-intervals" id="toc-step-12-compare-uncertainty-intervals" class="nav-link" data-scroll-target="#step-12-compare-uncertainty-intervals"><span class="header-section-number">6.13</span> Step 12: Compare uncertainty intervals</a></li>
   <li><a href="#step-13-regulatory-interpretation" id="toc-step-13-regulatory-interpretation" class="nav-link" data-scroll-target="#step-13-regulatory-interpretation"><span class="header-section-number">6.14</span> Step 13: Regulatory interpretation</a>
   <ul class="collapse">
-  <li><a href="#key-insight" id="toc-key-insight" class="nav-link" data-scroll-target="#key-insight"><span class="header-section-number">6.14.1</span> Key insight</a></li>
+  <li><a href="#exposureresponse-perspective" id="toc-exposureresponse-perspective" class="nav-link" data-scroll-target="#exposureresponse-perspective"><span class="header-section-number">6.14.1</span> Exposure–response perspective</a></li>
+  <li><a href="#key-insight" id="toc-key-insight" class="nav-link" data-scroll-target="#key-insight"><span class="header-section-number">6.14.2</span> Key insight</a></li>
   </ul></li>
-  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions"><span class="header-section-number">6.15</span> Conclusions</a></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions"><span class="header-section-number">6.15</span> Conclusions</a>
+  <ul class="collapse">
+  <li><a href="#this-tutorial-demonstrated" id="toc-this-tutorial-demonstrated" class="nav-link" data-scroll-target="#this-tutorial-demonstrated"><span class="header-section-number">6.15.1</span> This tutorial demonstrated:</a></li>
+  </ul></li>
   <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility"><span class="header-section-number">6.16</span> Reproducibility</a></li>
   </ul>
 </nav>
@@ -301,13 +313,38 @@ window.Quarto = {
 
 <section id="overview" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">6.1</span> Overview</h2>
+<section id="relationship-to-the-deliverable" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="relationship-to-the-deliverable"><span class="header-section-number">6.1.1</span> Relationship to the Deliverable</h3>
+<p>This tutorial is intended to be read alongside Deliverable 4 and should not be considered a replacement for the full report.</p>
+<p>The Deliverable describes:</p>
+<ul>
+<li>the methodological development process;</li>
+<li>simulation studies;</li>
+<li>model comparison exercises;</li>
+<li>qualification analyses;</li>
+<li>justification for selecting the final BHMA model.</li>
+</ul>
+<p>In contrast, this tutorial focuses on practical implementation.</p>
+<p>Specifically, the tutorial demonstrates:</p>
+<ul>
+<li>how qualification datasets are assembled;</li>
+<li>how the frequentist and Bayesian models are fitted;</li>
+<li>how uncertainty estimates are generated;</li>
+<li>how BHMA and PSA are combined;</li>
+<li>how uncertainty intervals can be interpreted for decision-making.</li>
+</ul>
+<p>Readers interested primarily in the scientific rationale and model selection process are encouraged to consult Deliverable 4, while readers seeking to reproduce the methodology may use this tutorial as a practical guide.</p>
 <p>This tutorial demonstrates a complete uncertainty quantification (UQ) workflow for drug–drug interaction (DDI) prediction using the final Bayesian hierarchical meta-analysis (BHMA) model developed in the CONFIRMS project.</p>
+</section>
+<section id="workflow" class="level3" data-number="6.1.2">
+<h3 data-number="6.1.2" class="anchored" data-anchor-id="workflow"><span class="header-section-number">6.1.2</span> Workflow</h3>
 <p>The workflow consists of:</p>
 <ol type="1">
 <li>Define the qualification dataset</li>
 <li>Perform a simulation study</li>
 <li>Generate validation datasets</li>
 <li>Frequentist hierarchical meta-analysis (FHMA) using NONMEM</li>
+<li>Development of BHMA</li>
 <li>Final BHMA</li>
 <li>Diagnostics</li>
 <li>Results from the final BHMA model</li>
@@ -319,6 +356,7 @@ window.Quarto = {
 </ol>
 <hr>
 </section>
+</section>
 <section id="step-1-define-the-qualification-dataset" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="step-1-define-the-qualification-dataset"><span class="header-section-number">6.2</span> Step 1: Define the qualification dataset</h2>
 <p>A qualification dataset consists of studies for which both:</p>
@@ -328,6 +366,13 @@ window.Quarto = {
 </ul>
 <p>are available.</p>
 <p>Required information includes:</p>
+<section id="context-of-use" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="context-of-use"><span class="header-section-number">6.2.1</span> Context of use</h3>
+<p>The context of use (CoU) defines the scientific question that the model is intended to address.</p>
+<p>In this tutorial, the primary objective is to predict changes in exposure of the victim drug following co-administration with an inhibitor.</p>
+<p>Consequently, qualification focuses on the ability of the modelling platform to predict victim-drug exposure changes across a range of inhibitor strengths and inhibition mechanisms.</p>
+<p>The resulting uncertainty intervals should therefore be interpreted in the context of predictions for the victim drug rather than the inhibitor itself.</p>
+<p>As always, the appropriate context of use must be defined before model qualification and uncertainty quantification are performed.</p>
 <ul>
 <li>Victim drug</li>
 <li>Perpetrator drug</li>
@@ -363,6 +408,7 @@ window.Quarto = {
 </tbody>
 </table>
 <hr>
+</section>
 </section>
 <section id="step-2-simulation-study" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="step-2-simulation-study"><span class="header-section-number">6.3</span> Step 2: Simulation study</h2>
@@ -468,7 +514,7 @@ window.Quarto = {
 <h2 data-number="6.5" class="anchored" data-anchor-id="step-4-frequentist-hierarchical-meta-analysis-fhma-using-nonmem"><span class="header-section-number">6.5</span> Step 4: Frequentist Hierarchical Meta-Analysis (FHMA) using NONMEM</h2>
 <section id="motivation" class="level3" data-number="6.5.1">
 <h3 data-number="6.5.1" class="anchored" data-anchor-id="motivation"><span class="header-section-number">6.5.1</span> Motivation</h3>
-<p>Before development of the Bayesian implementation, a frequentist likelihood- based model was implemented in NONMEM.</p>
+<p>As a complement to the development of the Bayesian implementation, a frequentist likelihood-based model was implemented in NONMEM.</p>
 <p>The model estimated:</p>
 <ul>
 <li><span class="math inline">\(β_{GMR}\)</span></li>
@@ -594,7 +640,41 @@ $OMEGA  1.6615  ;      1 BSV</code></pre>
 <li>reproduced observed variability</li>
 <li>demonstrated robust performance across simulation scenarios</li>
 </ul>
-<p>Detailed model comparison results are provided in Deliverable 4.</p>
+<p>The final model presented in this tutorial corresponds to the final BHMA model described in Deliverable 4 and was selected as the recommended uncertainty quantification framework following evaluation of multiple candidate models. Detailed model comparison results are provided in Deliverable 4, Section 3.1.</p>
+</section>
+<section id="candidate-models-evaluated" class="level3" data-number="6.6.6">
+<h3 data-number="6.6.6" class="anchored" data-anchor-id="candidate-models-evaluated"><span class="header-section-number">6.6.6</span> Candidate models evaluated</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Features</th>
+<th>Selected</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Model 1</td>
+<td>Global bias</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Model 2</td>
+<td>Global bias + BSV correction</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>Model 3</td>
+<td>Inhibitor-specific bias</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Model 4</td>
+<td>Full final model</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
 </section>
 </section>
 <section id="step-6-fit-the-final-bhma-model" class="level2" data-number="6.7">
@@ -643,7 +723,6 @@ Final Predictive Distribution</code></pre>
 <li>Evaluation using simulation studies and posterior predictive checks.</li>
 </ol>
 <p>The final model was selected because it provided the most reliable predictive intervals while maintaining good convergence properties.</p>
-<p>Model comparison results are reported in Deliverable 4, Section 3.1.</p>
 </section>
 <section id="final-model-structure" class="level3" data-number="6.7.4">
 <h3 data-number="6.7.4" class="anchored" data-anchor-id="final-model-structure"><span class="header-section-number">6.7.4</span> Final model structure</h3>
@@ -748,8 +827,7 @@ Final Predictive Distribution</code></pre>
 <pre><code>Running MCMC with 4 parallel chains...
 
 Chain 1 Iteration:    1 / 2000 [  0%]  (Warmup) 
-Chain 1 Iteration:  100 / 2000 [  5%]  (Warmup) 
-Chain 1 Iteration:  200 / 2000 [ 10%]  (Warmup) </code></pre>
+Chain 1 Iteration:  100 / 2000 [  5%]  (Warmup) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Chain 2 Iteration:    1 / 2000 [  0%]  (Warmup) 
@@ -759,9 +837,7 @@ Chain 2 Iteration:  200 / 2000 [ 10%]  (Warmup) </code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>Chain 3 Iteration:    1 / 2000 [  0%]  (Warmup) 
 Chain 3 Iteration:  100 / 2000 [  5%]  (Warmup) 
-Chain 3 Iteration:  200 / 2000 [ 10%]  (Warmup) 
-Chain 3 Iteration:  300 / 2000 [ 15%]  (Warmup) 
-Chain 3 Iteration:  400 / 2000 [ 20%]  (Warmup) </code></pre>
+Chain 3 Iteration:  200 / 2000 [ 10%]  (Warmup) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Chain 4 Iteration:    1 / 2000 [  0%]  (Warmup) 
@@ -769,7 +845,8 @@ Chain 4 Iteration:  100 / 2000 [  5%]  (Warmup)
 Chain 4 Iteration:  200 / 2000 [ 10%]  (Warmup) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Chain 1 Iteration:  300 / 2000 [ 15%]  (Warmup) 
+<pre><code>Chain 1 Iteration:  200 / 2000 [ 10%]  (Warmup) 
+Chain 1 Iteration:  300 / 2000 [ 15%]  (Warmup) 
 Chain 1 Iteration:  400 / 2000 [ 20%]  (Warmup) 
 Chain 1 Iteration:  500 / 2000 [ 25%]  (Warmup) 
 Chain 1 Iteration:  600 / 2000 [ 30%]  (Warmup) 
@@ -788,15 +865,15 @@ Chain 2 Iteration:  800 / 2000 [ 40%]  (Warmup)
 Chain 2 Iteration:  900 / 2000 [ 45%]  (Warmup) 
 Chain 2 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
 Chain 2 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
-Chain 2 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
+Chain 3 Iteration:  300 / 2000 [ 15%]  (Warmup) 
+Chain 3 Iteration:  400 / 2000 [ 20%]  (Warmup) 
 Chain 3 Iteration:  500 / 2000 [ 25%]  (Warmup) 
 Chain 3 Iteration:  600 / 2000 [ 30%]  (Warmup) 
 Chain 3 Iteration:  700 / 2000 [ 35%]  (Warmup) 
 Chain 3 Iteration:  800 / 2000 [ 40%]  (Warmup) 
 Chain 3 Iteration:  900 / 2000 [ 45%]  (Warmup) 
 Chain 3 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
-Chain 3 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
-Chain 3 Iteration: 1100 / 2000 [ 55%]  (Sampling) </code></pre>
+Chain 3 Iteration: 1001 / 2000 [ 50%]  (Sampling) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Chain 4 Iteration:  300 / 2000 [ 15%]  (Warmup) 
@@ -812,10 +889,11 @@ Chain 1 Iteration: 1200 / 2000 [ 60%]  (Sampling)
 Chain 1 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
 Chain 1 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
 Chain 1 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
+Chain 2 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
 Chain 2 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
 Chain 2 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
 Chain 2 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
-Chain 2 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
+Chain 3 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
 Chain 3 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
 Chain 3 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
 Chain 3 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
@@ -825,33 +903,34 @@ Chain 4 Iteration: 1300 / 2000 [ 65%]  (Sampling)
 Chain 1 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 1 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
 Chain 1 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
-Chain 1 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
+Chain 2 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
 Chain 2 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 2 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
 Chain 2 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
 Chain 3 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
 Chain 3 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 3 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
-Chain 3 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
 Chain 4 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
 Chain 4 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
 Chain 4 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 4 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
+Chain 1 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 Chain 1 Iteration: 2000 / 2000 [100%]  (Sampling) 
 Chain 2 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 Chain 2 Iteration: 2000 / 2000 [100%]  (Sampling) 
+Chain 3 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
 Chain 3 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 Chain 3 Iteration: 2000 / 2000 [100%]  (Sampling) 
 Chain 4 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
 Chain 4 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 Chain 4 Iteration: 2000 / 2000 [100%]  (Sampling) 
-Chain 1 finished in 0.5 seconds.
-Chain 2 finished in 0.5 seconds.
-Chain 3 finished in 0.5 seconds.
-Chain 4 finished in 0.5 seconds.
+Chain 1 finished in 0.6 seconds.
+Chain 2 finished in 0.6 seconds.
+Chain 3 finished in 0.6 seconds.
+Chain 4 finished in 0.6 seconds.
 
 All 4 chains finished successfully.
-Mean chain execution time: 0.5 seconds.
+Mean chain execution time: 0.6 seconds.
 Total execution time: 0.7 seconds.</code></pre>
 </div>
 </div>
@@ -973,6 +1052,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 <h2 data-number="6.9" class="anchored" data-anchor-id="step-8-results-from-the-final-bhma-model"><span class="header-section-number">6.9</span> Step 8: Results from the Final BHMA Model</h2>
 <section id="ratio-bias-by-inhibitor-class" class="level3" data-number="6.9.1">
 <h3 data-number="6.9.1" class="anchored" data-anchor-id="ratio-bias-by-inhibitor-class"><span class="header-section-number">6.9.1</span> Ratio bias by inhibitor class</h3>
+<p>The estimates presented here correspond to the final Bayesian model selected during the qualification exercise. These parameters were used to generate the predictive uncertainty intervals recommended for future DDI predictions.</p>
+<p>Final parameter estimates are reported in Deliverable 4, Appendix Table S1.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -1023,6 +1104,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </section>
 <section id="additional-uncertainty" class="level3" data-number="6.9.3">
 <h3 data-number="6.9.3" class="anchored" data-anchor-id="additional-uncertainty"><span class="header-section-number">6.9.3</span> Additional uncertainty</h3>
+<p>Simulation studies demonstrated that inclusion of these inhibitor-specific variance terms improved coverage of predictive intervals and reduced systematic underestimation of uncertainty.</p>
+<p>These findings formed one of the primary justifications for selecting the model as the final qualification framework (Deliverable 4, Section 4.1.1).</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -1073,7 +1156,7 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </section>
 <section id="step-9-posterior-predictive-checks" class="level2" data-number="6.10">
 <h2 data-number="6.10" class="anchored" data-anchor-id="step-9-posterior-predictive-checks"><span class="header-section-number">6.10</span> Step 9: Posterior Predictive Checks</h2>
-<p>The posterior predictive distributions generated by Model F incorporate:</p>
+<p>The posterior predictive distributions generated by the final BHMA model incorporate:</p>
 <ul>
 <li>Inhibitor-specific bias correction</li>
 <li>Variability correction</li>
@@ -1129,6 +1212,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </div>
 <p>Interpretation:</p>
 <p>Observed values should fall within the posterior predictive distributions.</p>
+<p>Posterior predictive checks were one of the principal criteria used during model development. Candidate models producing inadequate predictive distributions were rejected in favour of models that better reproduced the observed qualification datasets.</p>
+<p>Examples of these model comparisons are provided in Deliverable 4, Figures 4 and 5.</p>
 <hr>
 </section>
 <section id="step-10-probabilistic-sensitivity-analysis-psa" class="level2" data-number="6.11">
@@ -1180,6 +1265,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 <span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+<p>The combination procedure follows the uncertainty framework recommended in the final deliverable. BHMA captures uncertainty associated with historical predictive performance, while PSA captures uncertainty associated with model inputs.</p>
+<p>Combining both components provides a more realistic representation of total predictive uncertainty than either approach alone.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -1300,9 +1387,19 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </section>
 <section id="step-13-regulatory-interpretation" class="level2" data-number="6.14">
 <h2 data-number="6.14" class="anchored" data-anchor-id="step-13-regulatory-interpretation"><span class="header-section-number">6.14</span> Step 13: Regulatory interpretation</h2>
-<p>Assume:</p>
+<p>For illustration, we assume a regulatory decision threshold of:</p>
 <p><span class="math inline">\(GMR = 2\)</span></p>
-<p>is a regulatory decision threshold.</p>
+<p>which is commonly used when discussing drug–drug interactions.</p>
+<p>However, the appropriate decision threshold is context-dependent and should be determined on a case-by-case basis.</p>
+<p>In practice, acceptable exposure changes are often guided by:</p>
+<ul>
+<li>exposure–response relationships;</li>
+<li>therapeutic window considerations;</li>
+<li>safety margins;</li>
+<li>regulatory requirements;</li>
+<li>clinical relevance.</li>
+</ul>
+<p>Consequently, the uncertainty quantification framework presented here is not restricted to a threshold of 2. The same workflow can be applied using any clinically relevant exposure threshold.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1325,15 +1422,35 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </tr>
 </tbody>
 </table>
-<section id="key-insight" class="level3" data-number="6.14.1">
-<h3 data-number="6.14.1" class="anchored" data-anchor-id="key-insight"><span class="header-section-number">6.14.1</span> Key insight</h3>
+<section id="exposureresponse-perspective" class="level3" data-number="6.14.1">
+<h3 data-number="6.14.1" class="anchored" data-anchor-id="exposureresponse-perspective"><span class="header-section-number">6.14.1</span> Exposure–response perspective</h3>
+<p>The ultimate objective of uncertainty quantification is not to determine whether a GMR exceeds an arbitrary threshold, but to quantify confidence in predictions that inform clinical decision-making.</p>
+<p>Whenever possible, uncertainty intervals should therefore be interpreted in conjunction with exposure–response information for the victim drug.</p>
+<p>For some compounds, exposure changes substantially smaller than two-fold may be clinically important, whereas for others considerably larger changes may be acceptable.</p>
+<p>The decision context should therefore always guide interpretation of the predicted uncertainty interval.</p>
+</section>
+<section id="key-insight" class="level3" data-number="6.14.2">
+<h3 data-number="6.14.2" class="anchored" data-anchor-id="key-insight"><span class="header-section-number">6.14.2</span> Key insight</h3>
 <p>Historical model performance often contributes more uncertainty than parameter uncertainty alone.</p>
+<p>This observation was consistently observed during the qualification analyses. In several simulation scenarios, uncertainty associated with model performance exceeded uncertainty associated with individual model parameters, highlighting the importance of model qualification in decision- making.</p>
+<p>Further examples are provided in Deliverable 4, Section 4.3.</p>
 <hr>
 </section>
 </section>
 <section id="conclusions" class="level2" data-number="6.15">
 <h2 data-number="6.15" class="anchored" data-anchor-id="conclusions"><span class="header-section-number">6.15</span> Conclusions</h2>
-<p>This tutorial demonstrated:</p>
+<p>The final Bayesian Hierarchical Meta-Analysis model presented in this tutorial corresponds to the recommended uncertainty quantification framework identified during the CONFIRMS qualification exercise.</p>
+<p>Compared with the frequentist implementation, the final model:</p>
+<ul>
+<li>accounts for inhibitor-specific prediction bias;</li>
+<li>corrects variability predictions;</li>
+<li>incorporates residual uncertainty;</li>
+<li>produces posterior predictive uncertainty distributions.</li>
+</ul>
+<p>Simulation studies and qualification analyses demonstrated improved predictive interval coverage and more robust uncertainty estimates relative to simpler models.</p>
+<p>The methodology and supporting model-comparison results are documented in Deliverable 4.</p>
+<section id="this-tutorial-demonstrated" class="level3" data-number="6.15.1">
+<h3 data-number="6.15.1" class="anchored" data-anchor-id="this-tutorial-demonstrated"><span class="header-section-number">6.15.1</span> This tutorial demonstrated:</h3>
 <ol type="1">
 <li>Qualification dataset assembly</li>
 <li>Simulation-study concepts</li>
@@ -1346,6 +1463,7 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </ol>
 <p>Together these methods provide a practical framework for uncertainty quantification in model-informed drug development.</p>
 <hr>
+</section>
 </section>
 <section id="reproducibility" class="level2" data-number="6.16">
 <h2 data-number="6.16" class="anchored" data-anchor-id="reproducibility"><span class="header-section-number">6.16</span> Reproducibility</h2>
