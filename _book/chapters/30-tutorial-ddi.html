@@ -107,6 +107,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -191,56 +220,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">6.1</span> Overview</a></li>
-  <li><a href="#step-0-define-the-qualification-dataset" id="toc-step-0-define-the-qualification-dataset" class="nav-link" data-scroll-target="#step-0-define-the-qualification-dataset"><span class="header-section-number">7</span> Step 0: Define the qualification dataset</a></li>
-  <li><a href="#step-1-simulation-study" id="toc-step-1-simulation-study" class="nav-link" data-scroll-target="#step-1-simulation-study"><span class="header-section-number">8</span> Step 1: Simulation study</a></li>
-  <li><a href="#step-2-generate-validation-datasets" id="toc-step-2-generate-validation-datasets" class="nav-link" data-scroll-target="#step-2-generate-validation-datasets"><span class="header-section-number">9</span> Step 2: Generate validation datasets</a>
+  <li><a href="#step-0-define-the-qualification-dataset" id="toc-step-0-define-the-qualification-dataset" class="nav-link" data-scroll-target="#step-0-define-the-qualification-dataset"><span class="header-section-number">6.2</span> Step 0: Define the qualification dataset</a></li>
+  <li><a href="#step-1-simulation-study" id="toc-step-1-simulation-study" class="nav-link" data-scroll-target="#step-1-simulation-study"><span class="header-section-number">6.3</span> Step 1: Simulation study</a></li>
+  <li><a href="#step-2-generate-validation-datasets" id="toc-step-2-generate-validation-datasets" class="nav-link" data-scroll-target="#step-2-generate-validation-datasets"><span class="header-section-number">6.4</span> Step 2: Generate validation datasets</a>
   <ul class="collapse">
-  <li><a href="#qualification-dataset-overview" id="toc-qualification-dataset-overview" class="nav-link" data-scroll-target="#qualification-dataset-overview"><span class="header-section-number">9.1</span> Qualification dataset overview</a></li>
+  <li><a href="#qualification-dataset-overview" id="toc-qualification-dataset-overview" class="nav-link" data-scroll-target="#qualification-dataset-overview"><span class="header-section-number">6.4.1</span> Qualification dataset overview</a></li>
   </ul></li>
-  <li><a href="#step-3-frequentist-bhma-using-nonmem" id="toc-step-3-frequentist-bhma-using-nonmem" class="nav-link" data-scroll-target="#step-3-frequentist-bhma-using-nonmem"><span class="header-section-number">10</span> Step 3: Frequentist BHMA using NONMEM</a>
+  <li><a href="#step-3-frequentist-bhma-using-nonmem" id="toc-step-3-frequentist-bhma-using-nonmem" class="nav-link" data-scroll-target="#step-3-frequentist-bhma-using-nonmem"><span class="header-section-number">6.5</span> Step 3: Frequentist BHMA using NONMEM</a>
   <ul class="collapse">
-  <li><a href="#motivation" id="toc-motivation" class="nav-link" data-scroll-target="#motivation"><span class="header-section-number">10.1</span> Motivation</a>
+  <li><a href="#motivation" id="toc-motivation" class="nav-link" data-scroll-target="#motivation"><span class="header-section-number">6.5.1</span> Motivation</a></li>
+  <li><a href="#nonmem-model" id="toc-nonmem-model" class="nav-link" data-scroll-target="#nonmem-model"><span class="header-section-number">6.5.2</span> NONMEM model</a></li>
+  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation"><span class="header-section-number">6.5.3</span> Interpretation</a></li>
+  </ul></li>
+  <li><a href="#step-4-fit-the-final-bayesian-bhma-model" id="toc-step-4-fit-the-final-bayesian-bhma-model" class="nav-link" data-scroll-target="#step-4-fit-the-final-bayesian-bhma-model"><span class="header-section-number">6.6</span> Step 4: Fit the Final Bayesian BHMA Model</a>
   <ul class="collapse">
-  <li><a href="#nonmem-model" id="toc-nonmem-model" class="nav-link" data-scroll-target="#nonmem-model"><span class="header-section-number">10.1.1</span> NONMEM model</a></li>
-  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation"><span class="header-section-number">10.1.2</span> Interpretation</a></li>
+  <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">6.6.1</span> Overview</a></li>
+  <li><a href="#conceptual-workflow" id="toc-conceptual-workflow" class="nav-link" data-scroll-target="#conceptual-workflow"><span class="header-section-number">6.6.2</span> Conceptual workflow</a></li>
+  <li><a href="#final-model-structure" id="toc-final-model-structure" class="nav-link" data-scroll-target="#final-model-structure"><span class="header-section-number">6.6.3</span> Final model structure</a></li>
+  <li><a href="#fit-model-f" id="toc-fit-model-f" class="nav-link" data-scroll-target="#fit-model-f"><span class="header-section-number">6.6.4</span> Fit Model F</a></li>
+  <li><a href="#priors" id="toc-priors" class="nav-link" data-scroll-target="#priors"><span class="header-section-number">6.6.5</span> Priors</a></li>
+  <li><a href="#prior-sensitivity" id="toc-prior-sensitivity" class="nav-link" data-scroll-target="#prior-sensitivity"><span class="header-section-number">6.6.6</span> Prior sensitivity</a></li>
   </ul></li>
-  </ul></li>
-  <li><a href="#step-4-fit-the-final-bayesian-bhma-model" id="toc-step-4-fit-the-final-bayesian-bhma-model" class="nav-link" data-scroll-target="#step-4-fit-the-final-bayesian-bhma-model"><span class="header-section-number">11</span> Step 4: Fit the Final Bayesian BHMA Model</a>
+  <li><a href="#step-5-diagnostics" id="toc-step-5-diagnostics" class="nav-link" data-scroll-target="#step-5-diagnostics"><span class="header-section-number">6.7</span> Step 5: Diagnostics</a>
   <ul class="collapse">
-  <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">11.1</span> Overview</a>
+  <li><a href="#posterior-summaries" id="toc-posterior-summaries" class="nav-link" data-scroll-target="#posterior-summaries"><span class="header-section-number">6.7.1</span> Posterior summaries</a></li>
+  <li><a href="#trace-plots" id="toc-trace-plots" class="nav-link" data-scroll-target="#trace-plots"><span class="header-section-number">6.7.2</span> Trace plots</a></li>
+  <li><a href="#posterior-densities" id="toc-posterior-densities" class="nav-link" data-scroll-target="#posterior-densities"><span class="header-section-number">6.7.3</span> Posterior densities</a></li>
+  </ul></li>
+  <li><a href="#step-6-results-from-the-final-bhma-model" id="toc-step-6-results-from-the-final-bhma-model" class="nav-link" data-scroll-target="#step-6-results-from-the-final-bhma-model"><span class="header-section-number">6.8</span> Step 6: Results from the Final BHMA Model</a>
   <ul class="collapse">
-  <li><a href="#conceptual-workflow" id="toc-conceptual-workflow" class="nav-link" data-scroll-target="#conceptual-workflow"><span class="header-section-number">11.1.1</span> Conceptual workflow</a></li>
+  <li><a href="#ratio-bias-by-inhibitor-class" id="toc-ratio-bias-by-inhibitor-class" class="nav-link" data-scroll-target="#ratio-bias-by-inhibitor-class"><span class="header-section-number">6.8.1</span> Ratio bias by inhibitor class</a></li>
+  <li><a href="#variability-correction" id="toc-variability-correction" class="nav-link" data-scroll-target="#variability-correction"><span class="header-section-number">6.8.2</span> Variability correction</a></li>
+  <li><a href="#additional-uncertainty" id="toc-additional-uncertainty" class="nav-link" data-scroll-target="#additional-uncertainty"><span class="header-section-number">6.8.3</span> Additional uncertainty</a></li>
+  <li><a href="#posterior-parameter-visualization" id="toc-posterior-parameter-visualization" class="nav-link" data-scroll-target="#posterior-parameter-visualization"><span class="header-section-number">6.8.4</span> Posterior parameter visualization</a></li>
   </ul></li>
-  <li><a href="#final-model-structure" id="toc-final-model-structure" class="nav-link" data-scroll-target="#final-model-structure"><span class="header-section-number">11.2</span> Final model structure</a></li>
-  <li><a href="#fit-model-f" id="toc-fit-model-f" class="nav-link" data-scroll-target="#fit-model-f"><span class="header-section-number">11.3</span> Fit Model F</a></li>
-  <li><a href="#priors" id="toc-priors" class="nav-link" data-scroll-target="#priors"><span class="header-section-number">11.4</span> Priors</a>
+  <li><a href="#step-7-posterior-predictive-checks" id="toc-step-7-posterior-predictive-checks" class="nav-link" data-scroll-target="#step-7-posterior-predictive-checks"><span class="header-section-number">6.9</span> Step 7: Posterior Predictive Checks</a></li>
+  <li><a href="#step-8-probabilistic-sensitivity-analysis-psa" id="toc-step-8-probabilistic-sensitivity-analysis-psa" class="nav-link" data-scroll-target="#step-8-probabilistic-sensitivity-analysis-psa"><span class="header-section-number">6.10</span> Step 8: Probabilistic Sensitivity Analysis (PSA)</a></li>
+  <li><a href="#step-9-combine-uncertainty-sources" id="toc-step-9-combine-uncertainty-sources" class="nav-link" data-scroll-target="#step-9-combine-uncertainty-sources"><span class="header-section-number">6.11</span> Step 9: Combine uncertainty sources</a></li>
+  <li><a href="#step-10-compare-uncertainty-intervals" id="toc-step-10-compare-uncertainty-intervals" class="nav-link" data-scroll-target="#step-10-compare-uncertainty-intervals"><span class="header-section-number">6.12</span> Step 10: Compare uncertainty intervals</a></li>
+  <li><a href="#step-11-regulatory-interpretation" id="toc-step-11-regulatory-interpretation" class="nav-link" data-scroll-target="#step-11-regulatory-interpretation"><span class="header-section-number">6.13</span> Step 11: Regulatory interpretation</a>
   <ul class="collapse">
-  <li><a href="#prior-sensitivity" id="toc-prior-sensitivity" class="nav-link" data-scroll-target="#prior-sensitivity"><span class="header-section-number">11.4.1</span> Prior sensitivity</a></li>
+  <li><a href="#key-insight" id="toc-key-insight" class="nav-link" data-scroll-target="#key-insight"><span class="header-section-number">6.13.1</span> Key insight</a></li>
   </ul></li>
-  </ul></li>
-  <li><a href="#step-5-diagnostics" id="toc-step-5-diagnostics" class="nav-link" data-scroll-target="#step-5-diagnostics"><span class="header-section-number">12</span> Step 5: Diagnostics</a>
-  <ul class="collapse">
-  <li><a href="#posterior-summaries" id="toc-posterior-summaries" class="nav-link" data-scroll-target="#posterior-summaries"><span class="header-section-number">12.1</span> Posterior summaries</a></li>
-  <li><a href="#trace-plots" id="toc-trace-plots" class="nav-link" data-scroll-target="#trace-plots"><span class="header-section-number">12.2</span> Trace plots</a></li>
-  <li><a href="#posterior-densities" id="toc-posterior-densities" class="nav-link" data-scroll-target="#posterior-densities"><span class="header-section-number">12.3</span> Posterior densities</a></li>
-  </ul></li>
-  <li><a href="#step-6-results-from-the-final-bhma-model" id="toc-step-6-results-from-the-final-bhma-model" class="nav-link" data-scroll-target="#step-6-results-from-the-final-bhma-model"><span class="header-section-number">13</span> Step 6: Results from the Final BHMA Model</a>
-  <ul class="collapse">
-  <li><a href="#ratio-bias-by-inhibitor-class" id="toc-ratio-bias-by-inhibitor-class" class="nav-link" data-scroll-target="#ratio-bias-by-inhibitor-class"><span class="header-section-number">13.1</span> Ratio bias by inhibitor class</a></li>
-  <li><a href="#variability-correction" id="toc-variability-correction" class="nav-link" data-scroll-target="#variability-correction"><span class="header-section-number">13.2</span> Variability correction</a></li>
-  <li><a href="#additional-uncertainty" id="toc-additional-uncertainty" class="nav-link" data-scroll-target="#additional-uncertainty"><span class="header-section-number">13.3</span> Additional uncertainty</a></li>
-  <li><a href="#posterior-parameter-visualization" id="toc-posterior-parameter-visualization" class="nav-link" data-scroll-target="#posterior-parameter-visualization"><span class="header-section-number">13.4</span> Posterior parameter visualization</a></li>
-  </ul></li>
-  <li><a href="#step-7-posterior-predictive-checks" id="toc-step-7-posterior-predictive-checks" class="nav-link" data-scroll-target="#step-7-posterior-predictive-checks"><span class="header-section-number">14</span> Step 7: Posterior Predictive Checks</a></li>
-  <li><a href="#step-8-probabilistic-sensitivity-analysis-psa" id="toc-step-8-probabilistic-sensitivity-analysis-psa" class="nav-link" data-scroll-target="#step-8-probabilistic-sensitivity-analysis-psa"><span class="header-section-number">15</span> Step 8: Probabilistic Sensitivity Analysis (PSA)</a></li>
-  <li><a href="#step-9-combine-uncertainty-sources" id="toc-step-9-combine-uncertainty-sources" class="nav-link" data-scroll-target="#step-9-combine-uncertainty-sources"><span class="header-section-number">16</span> Step 9: Combine uncertainty sources</a></li>
-  <li><a href="#step-10-compare-uncertainty-intervals" id="toc-step-10-compare-uncertainty-intervals" class="nav-link" data-scroll-target="#step-10-compare-uncertainty-intervals"><span class="header-section-number">17</span> Step 10: Compare uncertainty intervals</a></li>
-  <li><a href="#step-11-regulatory-interpretation" id="toc-step-11-regulatory-interpretation" class="nav-link" data-scroll-target="#step-11-regulatory-interpretation"><span class="header-section-number">18</span> Step 11: Regulatory interpretation</a>
-  <ul class="collapse">
-  <li><a href="#key-insight" id="toc-key-insight" class="nav-link" data-scroll-target="#key-insight"><span class="header-section-number">18.0.1</span> Key insight</a></li>
-  </ul></li>
-  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions"><span class="header-section-number">19</span> Conclusions</a></li>
-  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility"><span class="header-section-number">20</span> Reproducibility</a></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions"><span class="header-section-number">6.14</span> Conclusions</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility"><span class="header-section-number">6.15</span> Reproducibility</a></li>
   </ul>
 </nav>
     </div>
@@ -286,8 +309,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <hr>
 </section>
-<section id="step-0-define-the-qualification-dataset" class="level1" data-number="7">
-<h1 data-number="7"><span class="header-section-number">7</span> Step 0: Define the qualification dataset</h1>
+<section id="step-0-define-the-qualification-dataset" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="step-0-define-the-qualification-dataset"><span class="header-section-number">6.2</span> Step 0: Define the qualification dataset</h2>
 <p>A qualification dataset consists of studies for which both:</p>
 <ul>
 <li>Observed outcomes</li>
@@ -331,8 +354,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <hr>
 </section>
-<section id="step-1-simulation-study" class="level1" data-number="8">
-<h1 data-number="8"><span class="header-section-number">8</span> Step 1: Simulation study</h1>
+<section id="step-1-simulation-study" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="step-1-simulation-study"><span class="header-section-number">6.3</span> Step 1: Simulation study</h2>
 <p>Simulation studies were used to evaluate:</p>
 <ul>
 <li>Bias</li>
@@ -349,8 +372,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <hr>
 </section>
-<section id="step-2-generate-validation-datasets" class="level1" data-number="9">
-<h1 data-number="9"><span class="header-section-number">9</span> Step 2: Generate validation datasets</h1>
+<section id="step-2-generate-validation-datasets" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="step-2-generate-validation-datasets"><span class="header-section-number">6.4</span> Step 2: Generate validation datasets</h2>
 <p>In practice these data originate from:</p>
 <ul>
 <li>Clinical DDI studies</li>
@@ -389,8 +412,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 # ℹ 1 more variable: simcyp_ratio &lt;dbl&gt;</code></pre>
 </div>
 </div>
-<section id="qualification-dataset-overview" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="qualification-dataset-overview"><span class="header-section-number">9.1</span> Qualification dataset overview</h2>
+<section id="qualification-dataset-overview" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="qualification-dataset-overview"><span class="header-section-number">6.4.1</span> Qualification dataset overview</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -429,10 +452,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <hr>
 </section>
 </section>
-<section id="step-3-frequentist-bhma-using-nonmem" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> Step 3: Frequentist BHMA using NONMEM</h1>
-<section id="motivation" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="motivation"><span class="header-section-number">10.1</span> Motivation</h2>
+<section id="step-3-frequentist-bhma-using-nonmem" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="step-3-frequentist-bhma-using-nonmem"><span class="header-section-number">6.5</span> Step 3: Frequentist BHMA using NONMEM</h2>
+<section id="motivation" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="motivation"><span class="header-section-number">6.5.1</span> Motivation</h3>
 <p>Before development of the Bayesian implementation, a frequentist likelihood- based model was implemented in NONMEM.</p>
 <p>The model estimated:</p>
 <ul>
@@ -441,8 +464,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>σ_stu</li>
 <li>ω_BSV</li>
 </ul>
-<section id="nonmem-model" class="level3" data-number="10.1.1">
-<h3 data-number="10.1.1" class="anchored" data-anchor-id="nonmem-model"><span class="header-section-number">10.1.1</span> NONMEM model</h3>
+</section>
+<section id="nonmem-model" class="level3" data-number="6.5.2">
+<h3 data-number="6.5.2" class="anchored" data-anchor-id="nonmem-model"><span class="header-section-number">6.5.2</span> NONMEM model</h3>
 <pre class="nonmem"><code>$PROBLEM BHMA Frequentist Model
 
 $INPUT
@@ -478,8 +502,8 @@ $THETA  1.405 ; 3 Sigma_stu
 
 $OMEGA  1.6615  ;      1 BSV</code></pre>
 </section>
-<section id="interpretation" class="level3" data-number="10.1.2">
-<h3 data-number="10.1.2" class="anchored" data-anchor-id="interpretation"><span class="header-section-number">10.1.2</span> Interpretation</h3>
+<section id="interpretation" class="level3" data-number="6.5.3">
+<h3 data-number="6.5.3" class="anchored" data-anchor-id="interpretation"><span class="header-section-number">6.5.3</span> Interpretation</h3>
 <p>The NONMEM model demonstrated:</p>
 <ul>
 <li>Minimal overall prediction bias</li>
@@ -490,11 +514,10 @@ $OMEGA  1.6615  ;      1 BSV</code></pre>
 <hr>
 </section>
 </section>
-</section>
-<section id="step-4-fit-the-final-bayesian-bhma-model" class="level1" data-number="11">
-<h1 data-number="11"><span class="header-section-number">11</span> Step 4: Fit the Final Bayesian BHMA Model</h1>
-<section id="overview-1" class="level2" data-number="11.1">
-<h2 data-number="11.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">11.1</span> Overview</h2>
+<section id="step-4-fit-the-final-bayesian-bhma-model" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="step-4-fit-the-final-bayesian-bhma-model"><span class="header-section-number">6.6</span> Step 4: Fit the Final Bayesian BHMA Model</h2>
+<section id="overview-1" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">6.6.1</span> Overview</h3>
 <p>The final model (Model F) jointly models:</p>
 <ul>
 <li>DDI magnitude prediction bias</li>
@@ -502,8 +525,9 @@ $OMEGA  1.6615  ;      1 BSV</code></pre>
 <li>Additional unexplained uncertainty</li>
 <li>Inhibitor-specific effects</li>
 </ul>
-<section id="conceptual-workflow" class="level3" data-number="11.1.1">
-<h3 data-number="11.1.1" class="anchored" data-anchor-id="conceptual-workflow"><span class="header-section-number">11.1.1</span> Conceptual workflow</h3>
+</section>
+<section id="conceptual-workflow" class="level3" data-number="6.6.2">
+<h3 data-number="6.6.2" class="anchored" data-anchor-id="conceptual-workflow"><span class="header-section-number">6.6.2</span> Conceptual workflow</h3>
 <pre class="text"><code>SimCYP Prediction
         ↓
 Ratio Bias Correction
@@ -523,11 +547,10 @@ Additional Variability
 Final Predictive Distribution</code></pre>
 <hr>
 </section>
-</section>
-<section id="final-model-structure" class="level2" data-number="11.2">
-<h2 data-number="11.2" class="anchored" data-anchor-id="final-model-structure"><span class="header-section-number">11.2</span> Final model structure</h2>
+<section id="final-model-structure" class="level3" data-number="6.6.3">
+<h3 data-number="6.6.3" class="anchored" data-anchor-id="final-model-structure"><span class="header-section-number">6.6.3</span> Final model structure</h3>
 <p>For each study:</p>
-<p>[ (CorrectedRatio_n) = (SimRatio_n) + Bias_{TIN} ]</p>
+<p><span class="math inline">\(\log(CorrectedRatio_n) = \log(SimRatio_n) + Bias_{TIN}\)</span></p>
 <p>where TIN represents:</p>
 <ul>
 <li>Strong inhibitor</li>
@@ -535,14 +558,14 @@ Final Predictive Distribution</code></pre>
 <li>Weak inhibitor</li>
 </ul>
 <p>Simulated variability is corrected using:</p>
-<p>[ TrueBSV_n = BSV_{SimCYP,n} (BSVBias_n) ]</p>
+<p><span class="math inline">\(TrueBSV_n = BSV_{SimCYP,n} \times \exp(BSVBias_n)\)</span></p>
 <p>An inhibitor-specific variance component:</p>
-<p>[ ExtraVar_{TIN} ]</p>
+<p><span class="math inline">\(ExtraVar_{TIN}\)</span></p>
 <p>is added to account for unexplained uncertainty.</p>
 <hr>
 </section>
-<section id="fit-model-f" class="level2" data-number="11.3">
-<h2 data-number="11.3" class="anchored" data-anchor-id="fit-model-f"><span class="header-section-number">11.3</span> Fit Model F</h2>
+<section id="fit-model-f" class="level3" data-number="6.6.4">
+<h3 data-number="6.6.4" class="anchored" data-anchor-id="fit-model-f"><span class="header-section-number">6.6.4</span> Fit Model F</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -567,7 +590,8 @@ Chain 1 Iteration:  200 / 2000 [ 10%]  (Warmup) </code></pre>
 <pre><code>Chain 2 Iteration:    1 / 2000 [  0%]  (Warmup) 
 Chain 2 Iteration:  100 / 2000 [  5%]  (Warmup) 
 Chain 2 Iteration:  200 / 2000 [ 10%]  (Warmup) 
-Chain 2 Iteration:  300 / 2000 [ 15%]  (Warmup) </code></pre>
+Chain 2 Iteration:  300 / 2000 [ 15%]  (Warmup) 
+Chain 2 Iteration:  400 / 2000 [ 20%]  (Warmup) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Chain 3 Iteration:    1 / 2000 [  0%]  (Warmup) 
@@ -581,7 +605,8 @@ Chain 3 Iteration:  500 / 2000 [ 25%]  (Warmup) </code></pre>
 <pre><code>Chain 4 Iteration:    1 / 2000 [  0%]  (Warmup) 
 Chain 4 Iteration:  100 / 2000 [  5%]  (Warmup) 
 Chain 4 Iteration:  200 / 2000 [ 10%]  (Warmup) 
-Chain 4 Iteration:  300 / 2000 [ 15%]  (Warmup) </code></pre>
+Chain 4 Iteration:  300 / 2000 [ 15%]  (Warmup) 
+Chain 4 Iteration:  400 / 2000 [ 20%]  (Warmup) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Chain 1 Iteration:  300 / 2000 [ 15%]  (Warmup) 
@@ -593,84 +618,82 @@ Chain 1 Iteration:  800 / 2000 [ 40%]  (Warmup)
 Chain 1 Iteration:  900 / 2000 [ 45%]  (Warmup) 
 Chain 1 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
 Chain 1 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
-Chain 1 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
-Chain 1 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
-Chain 2 Iteration:  400 / 2000 [ 20%]  (Warmup) 
 Chain 2 Iteration:  500 / 2000 [ 25%]  (Warmup) 
 Chain 2 Iteration:  600 / 2000 [ 30%]  (Warmup) 
 Chain 2 Iteration:  700 / 2000 [ 35%]  (Warmup) 
 Chain 2 Iteration:  800 / 2000 [ 40%]  (Warmup) 
 Chain 2 Iteration:  900 / 2000 [ 45%]  (Warmup) 
-Chain 2 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
-Chain 2 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
-Chain 2 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
 Chain 3 Iteration:  600 / 2000 [ 30%]  (Warmup) 
 Chain 3 Iteration:  700 / 2000 [ 35%]  (Warmup) 
 Chain 3 Iteration:  800 / 2000 [ 40%]  (Warmup) 
-Chain 3 Iteration:  900 / 2000 [ 45%]  (Warmup) 
-Chain 3 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
-Chain 3 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
-Chain 3 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
-Chain 3 Iteration: 1200 / 2000 [ 60%]  (Sampling) </code></pre>
+Chain 3 Iteration:  900 / 2000 [ 45%]  (Warmup) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Chain 4 Iteration:  400 / 2000 [ 20%]  (Warmup) 
-Chain 4 Iteration:  500 / 2000 [ 25%]  (Warmup) 
+<pre><code>Chain 4 Iteration:  500 / 2000 [ 25%]  (Warmup) 
 Chain 4 Iteration:  600 / 2000 [ 30%]  (Warmup) 
 Chain 4 Iteration:  700 / 2000 [ 35%]  (Warmup) 
 Chain 4 Iteration:  800 / 2000 [ 40%]  (Warmup) 
+Chain 1 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
+Chain 2 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
+Chain 2 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
+Chain 2 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
+Chain 3 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
+Chain 3 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
+Chain 3 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
 Chain 4 Iteration:  900 / 2000 [ 45%]  (Warmup) 
 Chain 4 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
 Chain 4 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
+Chain 1 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
+Chain 2 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
+Chain 3 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
 Chain 4 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
 Chain 1 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
-Chain 1 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
-Chain 1 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
-Chain 2 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
 Chain 2 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
 Chain 2 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
-Chain 2 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
 Chain 3 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
 Chain 3 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
-Chain 3 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
 Chain 4 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
 Chain 4 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
+Chain 1 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
+Chain 1 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
+Chain 2 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
+Chain 2 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
+Chain 3 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
+Chain 3 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 4 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
 Chain 4 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
 Chain 1 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 1 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
 Chain 1 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
 Chain 1 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
-Chain 2 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 2 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
 Chain 2 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
 Chain 2 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
-Chain 3 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 3 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
 Chain 3 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
+Chain 3 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 Chain 4 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 4 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
 Chain 4 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
-Chain 1 Iteration: 2000 / 2000 [100%]  (Sampling) 
 Chain 2 Iteration: 2000 / 2000 [100%]  (Sampling) 
-Chain 3 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
+Chain 2 finished in 1.0 seconds.
+Chain 1 Iteration: 2000 / 2000 [100%]  (Sampling) 
 Chain 3 Iteration: 2000 / 2000 [100%]  (Sampling) 
 Chain 4 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 Chain 4 Iteration: 2000 / 2000 [100%]  (Sampling) 
-Chain 1 finished in 0.5 seconds.
-Chain 2 finished in 0.5 seconds.
-Chain 3 finished in 0.5 seconds.
-Chain 4 finished in 0.5 seconds.
+Chain 1 finished in 1.0 seconds.
+Chain 3 finished in 1.0 seconds.
+Chain 4 finished in 1.0 seconds.
 
 All 4 chains finished successfully.
-Mean chain execution time: 0.5 seconds.
-Total execution time: 0.6 seconds.</code></pre>
+Mean chain execution time: 1.0 seconds.
+Total execution time: 1.1 seconds.</code></pre>
 </div>
 </div>
 <hr>
 </section>
-<section id="priors" class="level2" data-number="11.4">
-<h2 data-number="11.4" class="anchored" data-anchor-id="priors"><span class="header-section-number">11.4</span> Priors</h2>
+<section id="priors" class="level3" data-number="6.6.5">
+<h3 data-number="6.6.5" class="anchored" data-anchor-id="priors"><span class="header-section-number">6.6.5</span> Priors</h3>
 <pre class="text"><code>ratio_bias_TIN ~ Normal(0,1)
 
 mean_BSV_bias ~ Normal(0,1)
@@ -678,8 +701,9 @@ mean_BSV_bias ~ Normal(0,1)
 log_sd_BSV_bias ~ Cauchy(0,1)
 
 extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
-<section id="prior-sensitivity" class="level3" data-number="11.4.1">
-<h3 data-number="11.4.1" class="anchored" data-anchor-id="prior-sensitivity"><span class="header-section-number">11.4.1</span> Prior sensitivity</h3>
+</section>
+<section id="prior-sensitivity" class="level3" data-number="6.6.6">
+<h3 data-number="6.6.6" class="anchored" data-anchor-id="prior-sensitivity"><span class="header-section-number">6.6.6</span> Prior sensitivity</h3>
 <p>Simulation studies showed:</p>
 <ul>
 <li>Priors have the largest impact when few validation datasets are available.</li>
@@ -688,9 +712,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 <hr>
 </section>
 </section>
-</section>
-<section id="step-5-diagnostics" class="level1" data-number="12">
-<h1 data-number="12"><span class="header-section-number">12</span> Step 5: Diagnostics</h1>
+<section id="step-5-diagnostics" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="step-5-diagnostics"><span class="header-section-number">6.7</span> Step 5: Diagnostics</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -704,8 +727,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<section id="posterior-summaries" class="level2" data-number="12.1">
-<h2 data-number="12.1" class="anchored" data-anchor-id="posterior-summaries"><span class="header-section-number">12.1</span> Posterior summaries</h2>
+<section id="posterior-summaries" class="level3" data-number="6.7.1">
+<h3 data-number="6.7.1" class="anchored" data-anchor-id="posterior-summaries"><span class="header-section-number">6.7.1</span> Posterior summaries</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -733,8 +756,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </div>
 </div>
 </section>
-<section id="trace-plots" class="level2" data-number="12.2">
-<h2 data-number="12.2" class="anchored" data-anchor-id="trace-plots"><span class="header-section-number">12.2</span> Trace plots</h2>
+<section id="trace-plots" class="level3" data-number="6.7.2">
+<h3 data-number="6.7.2" class="anchored" data-anchor-id="trace-plots"><span class="header-section-number">6.7.2</span> Trace plots</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -755,8 +778,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </div>
 </div>
 </section>
-<section id="posterior-densities" class="level2" data-number="12.3">
-<h2 data-number="12.3" class="anchored" data-anchor-id="posterior-densities"><span class="header-section-number">12.3</span> Posterior densities</h2>
+<section id="posterior-densities" class="level3" data-number="6.7.3">
+<h3 data-number="6.7.3" class="anchored" data-anchor-id="posterior-densities"><span class="header-section-number">6.7.3</span> Posterior densities</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -779,10 +802,10 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 <hr>
 </section>
 </section>
-<section id="step-6-results-from-the-final-bhma-model" class="level1" data-number="13">
-<h1 data-number="13"><span class="header-section-number">13</span> Step 6: Results from the Final BHMA Model</h1>
-<section id="ratio-bias-by-inhibitor-class" class="level2" data-number="13.1">
-<h2 data-number="13.1" class="anchored" data-anchor-id="ratio-bias-by-inhibitor-class"><span class="header-section-number">13.1</span> Ratio bias by inhibitor class</h2>
+<section id="step-6-results-from-the-final-bhma-model" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="step-6-results-from-the-final-bhma-model"><span class="header-section-number">6.8</span> Step 6: Results from the Final BHMA Model</h2>
+<section id="ratio-bias-by-inhibitor-class" class="level3" data-number="6.8.1">
+<h3 data-number="6.8.1" class="anchored" data-anchor-id="ratio-bias-by-inhibitor-class"><span class="header-section-number">6.8.1</span> Ratio bias by inhibitor class</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -807,8 +830,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </ul>
 <hr>
 </section>
-<section id="variability-correction" class="level2" data-number="13.2">
-<h2 data-number="13.2" class="anchored" data-anchor-id="variability-correction"><span class="header-section-number">13.2</span> Variability correction</h2>
+<section id="variability-correction" class="level3" data-number="6.8.2">
+<h3 data-number="6.8.2" class="anchored" data-anchor-id="variability-correction"><span class="header-section-number">6.8.2</span> Variability correction</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -831,8 +854,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 <p>These parameters quantify differences between observed and simulated variability.</p>
 <hr>
 </section>
-<section id="additional-uncertainty" class="level2" data-number="13.3">
-<h2 data-number="13.3" class="anchored" data-anchor-id="additional-uncertainty"><span class="header-section-number">13.3</span> Additional uncertainty</h2>
+<section id="additional-uncertainty" class="level3" data-number="6.8.3">
+<h3 data-number="6.8.3" class="anchored" data-anchor-id="additional-uncertainty"><span class="header-section-number">6.8.3</span> Additional uncertainty</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -853,8 +876,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 <p>These parameters control predictive interval width and represent uncertainty not captured by simulated variability.</p>
 <hr>
 </section>
-<section id="posterior-parameter-visualization" class="level2" data-number="13.4">
-<h2 data-number="13.4" class="anchored" data-anchor-id="posterior-parameter-visualization"><span class="header-section-number">13.4</span> Posterior parameter visualization</h2>
+<section id="posterior-parameter-visualization" class="level3" data-number="6.8.4">
+<h3 data-number="6.8.4" class="anchored" data-anchor-id="posterior-parameter-visualization"><span class="header-section-number">6.8.4</span> Posterior parameter visualization</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -881,8 +904,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 <hr>
 </section>
 </section>
-<section id="step-7-posterior-predictive-checks" class="level1" data-number="14">
-<h1 data-number="14"><span class="header-section-number">14</span> Step 7: Posterior Predictive Checks</h1>
+<section id="step-7-posterior-predictive-checks" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="step-7-posterior-predictive-checks"><span class="header-section-number">6.9</span> Step 7: Posterior Predictive Checks</h2>
 <p>The posterior predictive distributions generated by Model F incorporate:</p>
 <ul>
 <li>Inhibitor-specific bias correction</li>
@@ -904,8 +927,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 <p>Observed values should fall within the posterior predictive distributions.</p>
 <hr>
 </section>
-<section id="step-8-probabilistic-sensitivity-analysis-psa" class="level1" data-number="15">
-<h1 data-number="15"><span class="header-section-number">15</span> Step 8: Probabilistic Sensitivity Analysis (PSA)</h1>
+<section id="step-8-probabilistic-sensitivity-analysis-psa" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="step-8-probabilistic-sensitivity-analysis-psa"><span class="header-section-number">6.10</span> Step 8: Probabilistic Sensitivity Analysis (PSA)</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -940,8 +963,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </div>
 <hr>
 </section>
-<section id="step-9-combine-uncertainty-sources" class="level1" data-number="16">
-<h1 data-number="16"><span class="header-section-number">16</span> Step 9: Combine uncertainty sources</h1>
+<section id="step-9-combine-uncertainty-sources" class="level2" data-number="6.11">
+<h2 data-number="6.11" class="anchored" data-anchor-id="step-9-combine-uncertainty-sources"><span class="header-section-number">6.11</span> Step 9: Combine uncertainty sources</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -972,8 +995,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </div>
 <hr>
 </section>
-<section id="step-10-compare-uncertainty-intervals" class="level1" data-number="17">
-<h1 data-number="17"><span class="header-section-number">17</span> Step 10: Compare uncertainty intervals</h1>
+<section id="step-10-compare-uncertainty-intervals" class="level2" data-number="6.12">
+<h2 data-number="6.12" class="anchored" data-anchor-id="step-10-compare-uncertainty-intervals"><span class="header-section-number">6.12</span> Step 10: Compare uncertainty intervals</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -989,10 +1012,10 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </ul>
 <hr>
 </section>
-<section id="step-11-regulatory-interpretation" class="level1" data-number="18">
-<h1 data-number="18"><span class="header-section-number">18</span> Step 11: Regulatory interpretation</h1>
+<section id="step-11-regulatory-interpretation" class="level2" data-number="6.13">
+<h2 data-number="6.13" class="anchored" data-anchor-id="step-11-regulatory-interpretation"><span class="header-section-number">6.13</span> Step 11: Regulatory interpretation</h2>
 <p>Assume:</p>
-<p>[ GMR = 2 ]</p>
+<p><span class="math inline">\(GMR = 2\)</span></p>
 <p>is a regulatory decision threshold.</p>
 <table class="caption-top table">
 <thead>
@@ -1016,14 +1039,14 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </tr>
 </tbody>
 </table>
-<section id="key-insight" class="level3" data-number="18.0.1">
-<h3 data-number="18.0.1" class="anchored" data-anchor-id="key-insight"><span class="header-section-number">18.0.1</span> Key insight</h3>
+<section id="key-insight" class="level3" data-number="6.13.1">
+<h3 data-number="6.13.1" class="anchored" data-anchor-id="key-insight"><span class="header-section-number">6.13.1</span> Key insight</h3>
 <p>Historical model performance often contributes more uncertainty than parameter uncertainty alone.</p>
 <hr>
 </section>
 </section>
-<section id="conclusions" class="level1" data-number="19">
-<h1 data-number="19"><span class="header-section-number">19</span> Conclusions</h1>
+<section id="conclusions" class="level2" data-number="6.14">
+<h2 data-number="6.14" class="anchored" data-anchor-id="conclusions"><span class="header-section-number">6.14</span> Conclusions</h2>
 <p>This tutorial demonstrated:</p>
 <ol type="1">
 <li>Qualification dataset assembly</li>
@@ -1038,8 +1061,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 <p>Together these methods provide a practical framework for uncertainty quantification in model-informed drug development.</p>
 <hr>
 </section>
-<section id="reproducibility" class="level1" data-number="20">
-<h1 data-number="20"><span class="header-section-number">20</span> Reproducibility</h1>
+<section id="reproducibility" class="level2" data-number="6.15">
+<h2 data-number="6.15" class="anchored" data-anchor-id="reproducibility"><span class="header-section-number">6.15</span> Reproducibility</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
