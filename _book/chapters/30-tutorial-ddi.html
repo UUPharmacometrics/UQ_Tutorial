@@ -282,18 +282,21 @@ window.Quarto = {
   <li><a href="#identifying-influential-parameters" id="toc-identifying-influential-parameters" class="nav-link" data-scroll-target="#identifying-influential-parameters"><span class="header-section-number">6.11.5</span> Identifying influential parameters</a></li>
   <li><a href="#relationship-to-bhma" id="toc-relationship-to-bhma" class="nav-link" data-scroll-target="#relationship-to-bhma"><span class="header-section-number">6.11.6</span> Relationship to BHMA</a></li>
   </ul></li>
-  <li><a href="#step-11-combine-uncertainty-sources" id="toc-step-11-combine-uncertainty-sources" class="nav-link" data-scroll-target="#step-11-combine-uncertainty-sources"><span class="header-section-number">6.12</span> Step 11: Combine uncertainty sources</a></li>
-  <li><a href="#step-12-compare-uncertainty-intervals" id="toc-step-12-compare-uncertainty-intervals" class="nav-link" data-scroll-target="#step-12-compare-uncertainty-intervals"><span class="header-section-number">6.13</span> Step 12: Compare uncertainty intervals</a></li>
-  <li><a href="#step-13-regulatory-interpretation" id="toc-step-13-regulatory-interpretation" class="nav-link" data-scroll-target="#step-13-regulatory-interpretation"><span class="header-section-number">6.14</span> Step 13: Regulatory interpretation</a>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><span class="header-section-number">7</span> —</a>
   <ul class="collapse">
-  <li><a href="#exposureresponse-perspective" id="toc-exposureresponse-perspective" class="nav-link" data-scroll-target="#exposureresponse-perspective"><span class="header-section-number">6.14.1</span> Exposure–response perspective</a></li>
-  <li><a href="#key-insight" id="toc-key-insight" class="nav-link" data-scroll-target="#key-insight"><span class="header-section-number">6.14.2</span> Key insight</a></li>
-  </ul></li>
-  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions"><span class="header-section-number">6.15</span> Conclusions</a>
+  <li><a href="#step-11-combine-uncertainty-sources" id="toc-step-11-combine-uncertainty-sources" class="nav-link" data-scroll-target="#step-11-combine-uncertainty-sources"><span class="header-section-number">7.1</span> Step 11: Combine uncertainty sources</a></li>
+  <li><a href="#step-12-compare-uncertainty-intervals" id="toc-step-12-compare-uncertainty-intervals" class="nav-link" data-scroll-target="#step-12-compare-uncertainty-intervals"><span class="header-section-number">7.2</span> Step 12: Compare uncertainty intervals</a></li>
+  <li><a href="#step-13-regulatory-interpretation" id="toc-step-13-regulatory-interpretation" class="nav-link" data-scroll-target="#step-13-regulatory-interpretation"><span class="header-section-number">7.3</span> Step 13: Regulatory interpretation</a>
   <ul class="collapse">
-  <li><a href="#this-tutorial-demonstrated" id="toc-this-tutorial-demonstrated" class="nav-link" data-scroll-target="#this-tutorial-demonstrated"><span class="header-section-number">6.15.1</span> This tutorial demonstrated:</a></li>
+  <li><a href="#exposureresponse-perspective" id="toc-exposureresponse-perspective" class="nav-link" data-scroll-target="#exposureresponse-perspective"><span class="header-section-number">7.3.1</span> Exposure–response perspective</a></li>
+  <li><a href="#key-insight" id="toc-key-insight" class="nav-link" data-scroll-target="#key-insight"><span class="header-section-number">7.3.2</span> Key insight</a></li>
   </ul></li>
-  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility"><span class="header-section-number">6.16</span> Reproducibility</a></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions"><span class="header-section-number">7.4</span> Conclusions</a>
+  <ul class="collapse">
+  <li><a href="#this-tutorial-demonstrated" id="toc-this-tutorial-demonstrated" class="nav-link" data-scroll-target="#this-tutorial-demonstrated"><span class="header-section-number">7.4.1</span> This tutorial demonstrated:</a></li>
+  </ul></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility"><span class="header-section-number">7.5</span> Reproducibility</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -605,7 +608,7 @@ $OMEGA  1.6615  ;      1 BSV</code></pre>
 </ul>
 <p>Exploratory analyses indicated that predictive performance differed between these classes.</p>
 <p>Consequently, a single global bias parameter was replaced with inhibitor- specific parameters:</p>
-<p><span class="math inline">\(ratio\_bias\_{TIN}\)</span></p>
+<p><span class="math inline">\(\beta_{GMR,TIM}\)</span></p>
 <p>allowing different corrections to be applied depending on inhibitor type.</p>
 <hr>
 </section>
@@ -613,7 +616,7 @@ $OMEGA  1.6615  ;      1 BSV</code></pre>
 <h3 data-number="6.6.3" class="anchored" data-anchor-id="introducing-variability-correction"><span class="header-section-number">6.6.3</span> Introducing variability correction</h3>
 <p>Further analyses demonstrated that discrepancies existed not only in predicted GMR values, but also in predicted variability.</p>
 <p>The parameter:</p>
-<p><span class="math inline">\(mean\_BSV\_bias\)</span></p>
+<p><span class="math inline">\(β_{BSV}\)</span></p>
 <p>was therefore introduced to quantify systematic differences between observed and simulated between-subject variability.</p>
 <hr>
 </section>
@@ -621,7 +624,7 @@ $OMEGA  1.6615  ;      1 BSV</code></pre>
 <h3 data-number="6.6.4" class="anchored" data-anchor-id="introducing-additional-uncertainty"><span class="header-section-number">6.6.4</span> Introducing additional uncertainty</h3>
 <p>Even after correcting GMR and variability predictions, substantial residual uncertainty remained.</p>
 <p>To account for this, inhibitor-specific residual variance parameters:</p>
-<p><span class="math inline">\(extra\_var\_TIN\)</span></p>
+<p><span class="math inline">\(σ_{stu,TIN}\)</span></p>
 <p>were introduced.</p>
 <p>These parameters capture uncertainty not explained by:</p>
 <ul>
@@ -734,8 +737,8 @@ Final Predictive Distribution</code></pre>
 </section>
 <section id="final-model-structure" class="level3" data-number="6.7.4">
 <h3 data-number="6.7.4" class="anchored" data-anchor-id="final-model-structure"><span class="header-section-number">6.7.4</span> Final model structure</h3>
-<p>For each study:</p>
-<p><span class="math inline">\(\log(CorrectedRatio_n) = \log(SimRatio_n) + Bias_{TIN}\)</span></p>
+<p>For each study <span class="math inline">\(n\)</span>:</p>
+<p><span class="math inline">\(\log(GMR_{true,n}) = \log(GMR_{pred,n}) + \beta_{GMR,TIN}\)</span></p>
 <p>where TIN represents:</p>
 <ul>
 <li>Strong inhibitor</li>
@@ -743,9 +746,9 @@ Final Predictive Distribution</code></pre>
 <li>Weak inhibitor</li>
 </ul>
 <p>Simulated variability is corrected using:</p>
-<p><span class="math inline">\(TrueBSV_n = BSV_{SimCYP,n} \times \exp(BSVBias_n)\)</span></p>
-<p>An inhibitor-specific variance component:</p>
-<p><span class="math inline">\(ExtraVar_{TIN}\)</span></p>
+<p><span class="math inline">\(BSV_{true,n} = BSV_{pred,n} \times \exp(\beta_{BSV,n})\)</span></p>
+<p>An inhibitor-specific standard deviation component:</p>
+<p><span class="math inline">\(\sigma_{stu,TIN}\)</span></p>
 <p>is added to account for unexplained uncertainty.</p>
 <hr>
 </section>
@@ -855,8 +858,7 @@ Chain 3 Iteration:  400 / 2000 [ 20%]  (Warmup) </code></pre>
 <pre><code>Chain 4 Iteration:    1 / 2000 [  0%]  (Warmup) 
 Chain 4 Iteration:  100 / 2000 [  5%]  (Warmup) 
 Chain 4 Iteration:  200 / 2000 [ 10%]  (Warmup) 
-Chain 4 Iteration:  300 / 2000 [ 15%]  (Warmup) 
-Chain 4 Iteration:  400 / 2000 [ 20%]  (Warmup) </code></pre>
+Chain 4 Iteration:  300 / 2000 [ 15%]  (Warmup) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Chain 1 Iteration:  300 / 2000 [ 15%]  (Warmup) 
@@ -869,7 +871,6 @@ Chain 1 Iteration:  900 / 2000 [ 45%]  (Warmup)
 Chain 1 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
 Chain 1 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
 Chain 1 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
-Chain 1 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
 Chain 2 Iteration:  400 / 2000 [ 20%]  (Warmup) 
 Chain 2 Iteration:  500 / 2000 [ 25%]  (Warmup) 
 Chain 2 Iteration:  600 / 2000 [ 30%]  (Warmup) 
@@ -889,7 +890,8 @@ Chain 3 Iteration: 1001 / 2000 [ 50%]  (Sampling)
 Chain 3 Iteration: 1100 / 2000 [ 55%]  (Sampling) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Chain 4 Iteration:  500 / 2000 [ 25%]  (Warmup) 
+<pre><code>Chain 4 Iteration:  400 / 2000 [ 20%]  (Warmup) 
+Chain 4 Iteration:  500 / 2000 [ 25%]  (Warmup) 
 Chain 4 Iteration:  600 / 2000 [ 30%]  (Warmup) 
 Chain 4 Iteration:  700 / 2000 [ 35%]  (Warmup) 
 Chain 4 Iteration:  800 / 2000 [ 40%]  (Warmup) 
@@ -897,6 +899,7 @@ Chain 4 Iteration:  900 / 2000 [ 45%]  (Warmup)
 Chain 4 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
 Chain 4 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
 Chain 4 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
+Chain 1 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
 Chain 1 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
 Chain 1 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
 Chain 1 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
@@ -914,7 +917,6 @@ Chain 4 Iteration: 1400 / 2000 [ 70%]  (Sampling)
 Chain 1 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 1 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
 Chain 1 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
-Chain 1 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 Chain 2 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 2 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
 Chain 2 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
@@ -925,6 +927,7 @@ Chain 4 Iteration: 1500 / 2000 [ 75%]  (Sampling)
 Chain 4 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 4 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
 Chain 4 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
+Chain 1 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 Chain 1 Iteration: 2000 / 2000 [100%]  (Sampling) 
 Chain 2 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 Chain 2 Iteration: 2000 / 2000 [100%]  (Sampling) 
@@ -939,7 +942,7 @@ Chain 4 finished in 0.5 seconds.
 
 All 4 chains finished successfully.
 Mean chain execution time: 0.5 seconds.
-Total execution time: 0.6 seconds.</code></pre>
+Total execution time: 0.7 seconds.</code></pre>
 </div>
 </div>
 <hr>
@@ -1347,11 +1350,13 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </ul>
 <p>Neither approach alone provides a complete representation of uncertainty.</p>
 <p>For this reason, both approaches are combined in the next step to generate a more realistic uncertainty estimate for future predictions.</p>
+</section>
+</section>
+<section id="section" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> —</h1>
 <hr>
-</section>
-</section>
-<section id="step-11-combine-uncertainty-sources" class="level2" data-number="6.12">
-<h2 data-number="6.12" class="anchored" data-anchor-id="step-11-combine-uncertainty-sources"><span class="header-section-number">6.12</span> Step 11: Combine uncertainty sources</h2>
+<section id="step-11-combine-uncertainty-sources" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="step-11-combine-uncertainty-sources"><span class="header-section-number">7.1</span> Step 11: Combine uncertainty sources</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -1415,8 +1420,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </div>
 <hr>
 </section>
-<section id="step-12-compare-uncertainty-intervals" class="level2" data-number="6.13">
-<h2 data-number="6.13" class="anchored" data-anchor-id="step-12-compare-uncertainty-intervals"><span class="header-section-number">6.13</span> Step 12: Compare uncertainty intervals</h2>
+<section id="step-12-compare-uncertainty-intervals" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="step-12-compare-uncertainty-intervals"><span class="header-section-number">7.2</span> Step 12: Compare uncertainty intervals</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -1483,8 +1488,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </ul>
 <hr>
 </section>
-<section id="step-13-regulatory-interpretation" class="level2" data-number="6.14">
-<h2 data-number="6.14" class="anchored" data-anchor-id="step-13-regulatory-interpretation"><span class="header-section-number">6.14</span> Step 13: Regulatory interpretation</h2>
+<section id="step-13-regulatory-interpretation" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="step-13-regulatory-interpretation"><span class="header-section-number">7.3</span> Step 13: Regulatory interpretation</h2>
 <p>For illustration, we assume a regulatory decision threshold of:</p>
 <p><span class="math inline">\(GMR = 2\)</span></p>
 <p>which is commonly used when discussing drug–drug interactions.</p>
@@ -1520,23 +1525,23 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </tr>
 </tbody>
 </table>
-<section id="exposureresponse-perspective" class="level3" data-number="6.14.1">
-<h3 data-number="6.14.1" class="anchored" data-anchor-id="exposureresponse-perspective"><span class="header-section-number">6.14.1</span> Exposure–response perspective</h3>
+<section id="exposureresponse-perspective" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="exposureresponse-perspective"><span class="header-section-number">7.3.1</span> Exposure–response perspective</h3>
 <p>The ultimate objective of uncertainty quantification is not to determine whether a GMR exceeds an arbitrary threshold, but to quantify confidence in predictions that inform clinical decision-making.</p>
 <p>Whenever possible, uncertainty intervals should therefore be interpreted in conjunction with exposure–response information for the victim drug.</p>
 <p>For some compounds, exposure changes substantially smaller than two-fold may be clinically important, whereas for others considerably larger changes may be acceptable.</p>
 <p>The decision context should therefore always guide interpretation of the predicted uncertainty interval.</p>
 </section>
-<section id="key-insight" class="level3" data-number="6.14.2">
-<h3 data-number="6.14.2" class="anchored" data-anchor-id="key-insight"><span class="header-section-number">6.14.2</span> Key insight</h3>
+<section id="key-insight" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="key-insight"><span class="header-section-number">7.3.2</span> Key insight</h3>
 <p>Historical model performance often contributes more uncertainty than parameter uncertainty alone.</p>
 <p>This observation was consistently observed during the qualification analyses. In several simulation scenarios, uncertainty associated with model performance exceeded uncertainty associated with individual model parameters, highlighting the importance of model qualification in decision- making.</p>
 <p>Further examples are provided in Deliverable 4, Section 4.3.</p>
 <hr>
 </section>
 </section>
-<section id="conclusions" class="level2" data-number="6.15">
-<h2 data-number="6.15" class="anchored" data-anchor-id="conclusions"><span class="header-section-number">6.15</span> Conclusions</h2>
+<section id="conclusions" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="conclusions"><span class="header-section-number">7.4</span> Conclusions</h2>
 <p>The final Bayesian Hierarchical Meta-Analysis model presented in this tutorial corresponds to the recommended uncertainty quantification framework identified during the CONFIRMS qualification exercise.</p>
 <p>Compared with the frequentist implementation, the final model:</p>
 <ul>
@@ -1547,8 +1552,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </ul>
 <p>Simulation studies and qualification analyses demonstrated improved predictive interval coverage and more robust uncertainty estimates relative to simpler models.</p>
 <p>The methodology and supporting model-comparison results are documented in Deliverable 4.</p>
-<section id="this-tutorial-demonstrated" class="level3" data-number="6.15.1">
-<h3 data-number="6.15.1" class="anchored" data-anchor-id="this-tutorial-demonstrated"><span class="header-section-number">6.15.1</span> This tutorial demonstrated:</h3>
+<section id="this-tutorial-demonstrated" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="this-tutorial-demonstrated"><span class="header-section-number">7.4.1</span> This tutorial demonstrated:</h3>
 <ol type="1">
 <li>Qualification dataset assembly</li>
 <li>Simulation-study concepts</li>
@@ -1563,8 +1568,8 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 <hr>
 </section>
 </section>
-<section id="reproducibility" class="level2" data-number="6.16">
-<h2 data-number="6.16" class="anchored" data-anchor-id="reproducibility"><span class="header-section-number">6.16</span> Reproducibility</h2>
+<section id="reproducibility" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="reproducibility"><span class="header-section-number">7.5</span> Reproducibility</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -1616,6 +1621,7 @@ loaded via a namespace (and not attached):
 </div>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

@@ -51,8 +51,7 @@ Let:
 
 We model the log-transformed GMR:
 
-$log(GMR_{obs,i}) \sim Normal \Big(log(GMR_{pred,i}) + \beta_{GMR},
-\sqrt{\sigma_{obs,i}^{2}+\sigma_{stu}^{2}} \Big)$
+$log(GMR_{obs,i}) \sim Normal \Big(log(GMR_{pred,i}) + \beta_{GMR}, \sqrt{\sigma_{obs,i}^{2}+\sigma_{stu}^{2}} \Big)$
 
 where:
 
@@ -73,7 +72,7 @@ Priors represent information available before analysing the qualification datase
 
 In this tutorial, weakly informative priors are used:
 
-$\beta_{GMR} \sim Normal(0,1)$
+$\beta_{GMR} \sim \mathcal{N}(0,1)$
 
 $\sigma_{stu} \sim HalfCauchy(0,1)$
 
@@ -143,9 +142,9 @@ Examples include:
 
 | Scenario         | Prior for $\beta_{GMR}$ | Prior for $\sigma_{stu}$ |
 |------------------|-------------------------|--------------------------|
-| Baseline         | Normal(0,1)             | HalfCauchy(0,1)          |
-| More informative | Normal(0,0.5)           | HalfNormal(0,0.5)        |
-| Less informative | Normal(0,2)             | HalfCauchy(0,2)          |
+| Baseline         | $\mathcal{N}(0,1)$      | HalfCauchy(0,1)          |
+| More informative | $\mathcal{N}(0,0.5)$    | HalfCauchy(0,0.5)        |
+| Less informative | $\mathcal{N}(0,2)$      | HalfCauchy(0,2)          |
 
 If posterior estimates remain stable across prior specifications, conclusions can be considered
 robust.
@@ -298,7 +297,7 @@ ggplot(
   facet_wrap(~ID, scales = "free") +
   geom_vline(
     data = data %>%
-      filter(study_id < 10),
+      filter(study_id < 10) %>% mutate(ID=study_id),
     aes(xintercept = gmr_obs),
     colour = "red"
   ) +
@@ -343,7 +342,7 @@ A large bias may indicate model misspecification or systematic errors in model d
 
 ### Between-study variability
 
-($\sigma\_{stu}$) quantifies heterogeneity across studies.
+($\sigma_{stu}$) quantifies heterogeneity across studies.
 
 -   Small values suggest consistent performance.
 -   Large values suggest substantial variability across contexts.
