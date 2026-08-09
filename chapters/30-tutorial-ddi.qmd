@@ -774,6 +774,116 @@ hist(
 )
 ```
 
+### Interpretation
+
+The PSA distribution represents the range of outcomes that may occur due to
+uncertainty in model input parameters.
+
+In this example, uncertainty arises from parameters such as enzyme kinetic
+constants and other model inputs used in the DDI prediction workflow.
+
+Each sample in the PSA distribution corresponds to:
+
+1. Sampling a plausible parameter set.
+2. Re-running the model using those parameters.
+3. Recording the resulting predicted GMR.
+
+The resulting distribution therefore reflects the uncertainty associated with
+parameter estimation and measurement error.
+
+---
+
+### Sources of parameter uncertainty
+
+Parameter uncertainty may arise from:
+
+- experimental variability;
+- measurement error;
+- limited sample sizes;
+- literature-derived parameters;
+- uncertainty in in vitro measurements.
+
+As a consequence, even if the model structure were perfect, uncertainty would
+still remain because parameter values are never known exactly.
+
+---
+
+### What PSA does and does not capture
+
+PSA captures:
+
+- uncertainty in parameter values;
+- uncertainty propagated through the model;
+- variability arising from parameter estimation.
+
+However, PSA does not capture:
+
+- historical model performance;
+- systematic prediction bias;
+- variability between qualification studies;
+- structural model uncertainty.
+
+These aspects are addressed through BHMA.
+
+Consequently, PSA alone should not be interpreted as a complete measure of
+predictive uncertainty.
+
+---
+
+### Interpreting the width of the PSA distribution
+
+The width of the PSA distribution reflects the sensitivity of model outputs
+to uncertain parameters.
+
+A narrow distribution suggests that:
+
+- predictions are relatively insensitive to parameter uncertainty;
+- uncertainty in model inputs has limited impact on predicted GMR.
+
+A wide distribution suggests that:
+
+- predictions are highly sensitive to uncertain parameters;
+- improved parameter estimation could reduce uncertainty substantially.
+
+---
+
+### Identifying influential parameters
+
+PSA can also be used to identify which parameters contribute most strongly
+to uncertainty.
+
+For example:
+
+- enzyme kinetic parameters;
+- inhibition constants;
+- physiological parameters;
+- protein binding parameters.
+
+If a small number of parameters dominate uncertainty, future experimental
+studies may focus on improving estimates of those parameters.
+
+---
+
+### Relationship to BHMA
+
+PSA and BHMA address different sources of uncertainty.
+
+BHMA captures:
+
+- qualification uncertainty;
+- historical model performance;
+- between-study variability.
+
+PSA captures:
+
+- parameter uncertainty;
+- uncertainty in model inputs.
+
+Neither approach alone provides a complete representation of uncertainty.
+
+For this reason, both approaches are combined in the next step to generate a
+more realistic uncertainty estimate for future predictions.
+
 ---
 
 ## Step 11: Combine uncertainty sources

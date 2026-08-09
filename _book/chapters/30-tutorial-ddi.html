@@ -273,7 +273,15 @@ window.Quarto = {
   <li><a href="#posterior-parameter-visualization" id="toc-posterior-parameter-visualization" class="nav-link" data-scroll-target="#posterior-parameter-visualization"><span class="header-section-number">6.9.4</span> Posterior parameter visualization</a></li>
   </ul></li>
   <li><a href="#step-9-posterior-predictive-checks" id="toc-step-9-posterior-predictive-checks" class="nav-link" data-scroll-target="#step-9-posterior-predictive-checks"><span class="header-section-number">6.10</span> Step 9: Posterior Predictive Checks</a></li>
-  <li><a href="#step-10-probabilistic-sensitivity-analysis-psa" id="toc-step-10-probabilistic-sensitivity-analysis-psa" class="nav-link" data-scroll-target="#step-10-probabilistic-sensitivity-analysis-psa"><span class="header-section-number">6.11</span> Step 10: Probabilistic Sensitivity Analysis (PSA)</a></li>
+  <li><a href="#step-10-probabilistic-sensitivity-analysis-psa" id="toc-step-10-probabilistic-sensitivity-analysis-psa" class="nav-link" data-scroll-target="#step-10-probabilistic-sensitivity-analysis-psa"><span class="header-section-number">6.11</span> Step 10: Probabilistic Sensitivity Analysis (PSA)</a>
+  <ul class="collapse">
+  <li><a href="#interpretation-1" id="toc-interpretation-1" class="nav-link" data-scroll-target="#interpretation-1"><span class="header-section-number">6.11.1</span> Interpretation</a></li>
+  <li><a href="#sources-of-parameter-uncertainty" id="toc-sources-of-parameter-uncertainty" class="nav-link" data-scroll-target="#sources-of-parameter-uncertainty"><span class="header-section-number">6.11.2</span> Sources of parameter uncertainty</a></li>
+  <li><a href="#what-psa-does-and-does-not-capture" id="toc-what-psa-does-and-does-not-capture" class="nav-link" data-scroll-target="#what-psa-does-and-does-not-capture"><span class="header-section-number">6.11.3</span> What PSA does and does not capture</a></li>
+  <li><a href="#interpreting-the-width-of-the-psa-distribution" id="toc-interpreting-the-width-of-the-psa-distribution" class="nav-link" data-scroll-target="#interpreting-the-width-of-the-psa-distribution"><span class="header-section-number">6.11.4</span> Interpreting the width of the PSA distribution</a></li>
+  <li><a href="#identifying-influential-parameters" id="toc-identifying-influential-parameters" class="nav-link" data-scroll-target="#identifying-influential-parameters"><span class="header-section-number">6.11.5</span> Identifying influential parameters</a></li>
+  <li><a href="#relationship-to-bhma" id="toc-relationship-to-bhma" class="nav-link" data-scroll-target="#relationship-to-bhma"><span class="header-section-number">6.11.6</span> Relationship to BHMA</a></li>
+  </ul></li>
   <li><a href="#step-11-combine-uncertainty-sources" id="toc-step-11-combine-uncertainty-sources" class="nav-link" data-scroll-target="#step-11-combine-uncertainty-sources"><span class="header-section-number">6.12</span> Step 11: Combine uncertainty sources</a></li>
   <li><a href="#step-12-compare-uncertainty-intervals" id="toc-step-12-compare-uncertainty-intervals" class="nav-link" data-scroll-target="#step-12-compare-uncertainty-intervals"><span class="header-section-number">6.13</span> Step 12: Compare uncertainty intervals</a></li>
   <li><a href="#step-13-regulatory-interpretation" id="toc-step-13-regulatory-interpretation" class="nav-link" data-scroll-target="#step-13-regulatory-interpretation"><span class="header-section-number">6.14</span> Step 13: Regulatory interpretation</a>
@@ -827,26 +835,31 @@ Final Predictive Distribution</code></pre>
 <pre><code>Running MCMC with 4 parallel chains...
 
 Chain 1 Iteration:    1 / 2000 [  0%]  (Warmup) 
-Chain 1 Iteration:  100 / 2000 [  5%]  (Warmup) </code></pre>
+Chain 1 Iteration:  100 / 2000 [  5%]  (Warmup) 
+Chain 1 Iteration:  200 / 2000 [ 10%]  (Warmup) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Chain 2 Iteration:    1 / 2000 [  0%]  (Warmup) 
 Chain 2 Iteration:  100 / 2000 [  5%]  (Warmup) 
-Chain 2 Iteration:  200 / 2000 [ 10%]  (Warmup) </code></pre>
+Chain 2 Iteration:  200 / 2000 [ 10%]  (Warmup) 
+Chain 2 Iteration:  300 / 2000 [ 15%]  (Warmup) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Chain 3 Iteration:    1 / 2000 [  0%]  (Warmup) 
 Chain 3 Iteration:  100 / 2000 [  5%]  (Warmup) 
-Chain 3 Iteration:  200 / 2000 [ 10%]  (Warmup) </code></pre>
+Chain 3 Iteration:  200 / 2000 [ 10%]  (Warmup) 
+Chain 3 Iteration:  300 / 2000 [ 15%]  (Warmup) 
+Chain 3 Iteration:  400 / 2000 [ 20%]  (Warmup) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Chain 4 Iteration:    1 / 2000 [  0%]  (Warmup) 
 Chain 4 Iteration:  100 / 2000 [  5%]  (Warmup) 
-Chain 4 Iteration:  200 / 2000 [ 10%]  (Warmup) </code></pre>
+Chain 4 Iteration:  200 / 2000 [ 10%]  (Warmup) 
+Chain 4 Iteration:  300 / 2000 [ 15%]  (Warmup) 
+Chain 4 Iteration:  400 / 2000 [ 20%]  (Warmup) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Chain 1 Iteration:  200 / 2000 [ 10%]  (Warmup) 
-Chain 1 Iteration:  300 / 2000 [ 15%]  (Warmup) 
+<pre><code>Chain 1 Iteration:  300 / 2000 [ 15%]  (Warmup) 
 Chain 1 Iteration:  400 / 2000 [ 20%]  (Warmup) 
 Chain 1 Iteration:  500 / 2000 [ 25%]  (Warmup) 
 Chain 1 Iteration:  600 / 2000 [ 30%]  (Warmup) 
@@ -856,7 +869,7 @@ Chain 1 Iteration:  900 / 2000 [ 45%]  (Warmup)
 Chain 1 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
 Chain 1 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
 Chain 1 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
-Chain 2 Iteration:  300 / 2000 [ 15%]  (Warmup) 
+Chain 1 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
 Chain 2 Iteration:  400 / 2000 [ 20%]  (Warmup) 
 Chain 2 Iteration:  500 / 2000 [ 25%]  (Warmup) 
 Chain 2 Iteration:  600 / 2000 [ 30%]  (Warmup) 
@@ -865,73 +878,68 @@ Chain 2 Iteration:  800 / 2000 [ 40%]  (Warmup)
 Chain 2 Iteration:  900 / 2000 [ 45%]  (Warmup) 
 Chain 2 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
 Chain 2 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
-Chain 3 Iteration:  300 / 2000 [ 15%]  (Warmup) 
-Chain 3 Iteration:  400 / 2000 [ 20%]  (Warmup) 
+Chain 2 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
 Chain 3 Iteration:  500 / 2000 [ 25%]  (Warmup) 
 Chain 3 Iteration:  600 / 2000 [ 30%]  (Warmup) 
 Chain 3 Iteration:  700 / 2000 [ 35%]  (Warmup) 
 Chain 3 Iteration:  800 / 2000 [ 40%]  (Warmup) 
 Chain 3 Iteration:  900 / 2000 [ 45%]  (Warmup) 
 Chain 3 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
-Chain 3 Iteration: 1001 / 2000 [ 50%]  (Sampling) </code></pre>
+Chain 3 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
+Chain 3 Iteration: 1100 / 2000 [ 55%]  (Sampling) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Chain 4 Iteration:  300 / 2000 [ 15%]  (Warmup) 
-Chain 4 Iteration:  400 / 2000 [ 20%]  (Warmup) 
-Chain 4 Iteration:  500 / 2000 [ 25%]  (Warmup) 
+<pre><code>Chain 4 Iteration:  500 / 2000 [ 25%]  (Warmup) 
 Chain 4 Iteration:  600 / 2000 [ 30%]  (Warmup) 
 Chain 4 Iteration:  700 / 2000 [ 35%]  (Warmup) 
 Chain 4 Iteration:  800 / 2000 [ 40%]  (Warmup) 
 Chain 4 Iteration:  900 / 2000 [ 45%]  (Warmup) 
 Chain 4 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
 Chain 4 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
-Chain 1 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
+Chain 4 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
 Chain 1 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
 Chain 1 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
 Chain 1 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
-Chain 2 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
 Chain 2 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
 Chain 2 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
 Chain 2 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
-Chain 3 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
+Chain 2 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
 Chain 3 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
 Chain 3 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
 Chain 3 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
-Chain 4 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
+Chain 3 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
 Chain 4 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
 Chain 4 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
+Chain 4 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
 Chain 1 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 1 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
 Chain 1 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
-Chain 2 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
+Chain 1 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 Chain 2 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 2 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
 Chain 2 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
-Chain 3 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
 Chain 3 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 3 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
-Chain 4 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
+Chain 3 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
 Chain 4 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
 Chain 4 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 4 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
-Chain 1 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
+Chain 4 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
 Chain 1 Iteration: 2000 / 2000 [100%]  (Sampling) 
 Chain 2 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 Chain 2 Iteration: 2000 / 2000 [100%]  (Sampling) 
-Chain 3 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
 Chain 3 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 Chain 3 Iteration: 2000 / 2000 [100%]  (Sampling) 
-Chain 4 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
 Chain 4 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
 Chain 4 Iteration: 2000 / 2000 [100%]  (Sampling) 
-Chain 1 finished in 0.6 seconds.
-Chain 2 finished in 0.6 seconds.
-Chain 3 finished in 0.6 seconds.
-Chain 4 finished in 0.6 seconds.
+Chain 1 finished in 0.5 seconds.
+Chain 2 finished in 0.5 seconds.
+Chain 3 finished in 0.5 seconds.
+Chain 4 finished in 0.5 seconds.
 
 All 4 chains finished successfully.
-Mean chain execution time: 0.6 seconds.
-Total execution time: 0.7 seconds.</code></pre>
+Mean chain execution time: 0.5 seconds.
+Total execution time: 0.6 seconds.</code></pre>
 </div>
 </div>
 <hr>
@@ -1250,7 +1258,97 @@ extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
 </div>
 </div>
 </div>
+<section id="interpretation-1" class="level3" data-number="6.11.1">
+<h3 data-number="6.11.1" class="anchored" data-anchor-id="interpretation-1"><span class="header-section-number">6.11.1</span> Interpretation</h3>
+<p>The PSA distribution represents the range of outcomes that may occur due to uncertainty in model input parameters.</p>
+<p>In this example, uncertainty arises from parameters such as enzyme kinetic constants and other model inputs used in the DDI prediction workflow.</p>
+<p>Each sample in the PSA distribution corresponds to:</p>
+<ol type="1">
+<li>Sampling a plausible parameter set.</li>
+<li>Re-running the model using those parameters.</li>
+<li>Recording the resulting predicted GMR.</li>
+</ol>
+<p>The resulting distribution therefore reflects the uncertainty associated with parameter estimation and measurement error.</p>
 <hr>
+</section>
+<section id="sources-of-parameter-uncertainty" class="level3" data-number="6.11.2">
+<h3 data-number="6.11.2" class="anchored" data-anchor-id="sources-of-parameter-uncertainty"><span class="header-section-number">6.11.2</span> Sources of parameter uncertainty</h3>
+<p>Parameter uncertainty may arise from:</p>
+<ul>
+<li>experimental variability;</li>
+<li>measurement error;</li>
+<li>limited sample sizes;</li>
+<li>literature-derived parameters;</li>
+<li>uncertainty in in vitro measurements.</li>
+</ul>
+<p>As a consequence, even if the model structure were perfect, uncertainty would still remain because parameter values are never known exactly.</p>
+<hr>
+</section>
+<section id="what-psa-does-and-does-not-capture" class="level3" data-number="6.11.3">
+<h3 data-number="6.11.3" class="anchored" data-anchor-id="what-psa-does-and-does-not-capture"><span class="header-section-number">6.11.3</span> What PSA does and does not capture</h3>
+<p>PSA captures:</p>
+<ul>
+<li>uncertainty in parameter values;</li>
+<li>uncertainty propagated through the model;</li>
+<li>variability arising from parameter estimation.</li>
+</ul>
+<p>However, PSA does not capture:</p>
+<ul>
+<li>historical model performance;</li>
+<li>systematic prediction bias;</li>
+<li>variability between qualification studies;</li>
+<li>structural model uncertainty.</li>
+</ul>
+<p>These aspects are addressed through BHMA.</p>
+<p>Consequently, PSA alone should not be interpreted as a complete measure of predictive uncertainty.</p>
+<hr>
+</section>
+<section id="interpreting-the-width-of-the-psa-distribution" class="level3" data-number="6.11.4">
+<h3 data-number="6.11.4" class="anchored" data-anchor-id="interpreting-the-width-of-the-psa-distribution"><span class="header-section-number">6.11.4</span> Interpreting the width of the PSA distribution</h3>
+<p>The width of the PSA distribution reflects the sensitivity of model outputs to uncertain parameters.</p>
+<p>A narrow distribution suggests that:</p>
+<ul>
+<li>predictions are relatively insensitive to parameter uncertainty;</li>
+<li>uncertainty in model inputs has limited impact on predicted GMR.</li>
+</ul>
+<p>A wide distribution suggests that:</p>
+<ul>
+<li>predictions are highly sensitive to uncertain parameters;</li>
+<li>improved parameter estimation could reduce uncertainty substantially.</li>
+</ul>
+<hr>
+</section>
+<section id="identifying-influential-parameters" class="level3" data-number="6.11.5">
+<h3 data-number="6.11.5" class="anchored" data-anchor-id="identifying-influential-parameters"><span class="header-section-number">6.11.5</span> Identifying influential parameters</h3>
+<p>PSA can also be used to identify which parameters contribute most strongly to uncertainty.</p>
+<p>For example:</p>
+<ul>
+<li>enzyme kinetic parameters;</li>
+<li>inhibition constants;</li>
+<li>physiological parameters;</li>
+<li>protein binding parameters.</li>
+</ul>
+<p>If a small number of parameters dominate uncertainty, future experimental studies may focus on improving estimates of those parameters.</p>
+<hr>
+</section>
+<section id="relationship-to-bhma" class="level3" data-number="6.11.6">
+<h3 data-number="6.11.6" class="anchored" data-anchor-id="relationship-to-bhma"><span class="header-section-number">6.11.6</span> Relationship to BHMA</h3>
+<p>PSA and BHMA address different sources of uncertainty.</p>
+<p>BHMA captures:</p>
+<ul>
+<li>qualification uncertainty;</li>
+<li>historical model performance;</li>
+<li>between-study variability.</li>
+</ul>
+<p>PSA captures:</p>
+<ul>
+<li>parameter uncertainty;</li>
+<li>uncertainty in model inputs.</li>
+</ul>
+<p>Neither approach alone provides a complete representation of uncertainty.</p>
+<p>For this reason, both approaches are combined in the next step to generate a more realistic uncertainty estimate for future predictions.</p>
+<hr>
+</section>
 </section>
 <section id="step-11-combine-uncertainty-sources" class="level2" data-number="6.12">
 <h2 data-number="6.12" class="anchored" data-anchor-id="step-11-combine-uncertainty-sources"><span class="header-section-number">6.12</span> Step 11: Combine uncertainty sources</h2>
