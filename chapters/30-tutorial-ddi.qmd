@@ -721,7 +721,9 @@ ggplot(
     aes(xintercept = Obs_ratio),
     colour = "red"
   ) +
-  theme_classic()
+  theme_classic()+
+  ylab("Count")+
+  xlab("Predicted GMR (fold change)")
 ```
 
 Interpretation:
@@ -755,7 +757,8 @@ psa <- predict_ddi_gmr(params$kcat)
 hist(
   psa,
   breaks = 40,
-  main = "PSA uncertainty distribution"
+  main = "PSA uncertainty distribution",
+  xlab = "Kcat parameter value"
 )
 ```
 

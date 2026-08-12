@@ -29,7 +29,7 @@ source("../code/psa/psa_model.R")
 
 params <- sample_psa_parameters(1000,10.9,0.36)
 gmr <- predict_ddi_gmr(params$kcat)
-hist(gmr)
+hist(gmr,xlab="GMR",main="Histogram of GMR")
 ```
 
 ## Interpretation of results
@@ -70,7 +70,10 @@ evidence.
 
 ### Regulatory relevance
 
-Regulators are typically concerned with: - whether uncertainty intervals cross critical thresholds -
-whether predictions are robust across populations
+Regulators are typically concerned with:
+
+-   whether uncertainty intervals cross critical thresholds
+
+-   whether predictions are robust across populations
 
 BHMA directly addresses these questions by quantifying platform-level uncertainty.

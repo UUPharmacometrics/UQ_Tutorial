@@ -301,7 +301,9 @@ ggplot(
     aes(xintercept = gmr_obs),
     colour = "red"
   ) +
-  theme_classic()
+  theme_classic()+
+  xlab("Predicted GMR")+
+  ylab("Count")
 ```
 
 ----------------------------------------------------------------------------------------------------
