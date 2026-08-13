@@ -1,0 +1,481 @@
+# Probabilistic Sensitivity Analysis (PSA)
+
+## Overview
+
+Probabilistic sensitivity analysis (PSA) quantifies uncertainty arising
+from uncertain model inputs by propagating parameter uncertainty through a
+computational model.
+
+Whereas BHMA focuses on uncertainty associated with predictive
+performance, PSA focuses on uncertainty associated with model parameters.
+
+Together, these approaches provide complementary perspectives on
+uncertainty.
+
+---
+
+## Theory
+
+Let \(\theta\) represent one or more uncertain model parameters.
+
+We define:
+
+\[
+\theta \sim p(\theta)
+\]
+
+and model output:
+
+\[
+Y = f(\theta)
+\]
+
+where \(f\) represents the prediction model.
+
+The objective of PSA is to estimate the distribution of \(Y\) induced by
+uncertainty in \(\theta\).
+
+This is achieved by repeatedly:
+
+1. Sampling parameters from their distributions.
+2. Running the model.
+3. Recording the resulting prediction.
+
+As the number of samples increases, the resulting distribution
+approximates the uncertainty in model outputs arising from uncertainty in
+model inputs.
+
+---
+
+## Why Use PSA?
+
+Model parameters are rarely known with certainty.
+
+Sources of uncertainty may include:
+
+- Experimental variability
+- Measurement error
+- Limited sample sizes
+- Literature-derived estimates
+- Uncertainty in in vitro measurements
+
+Even if a model structure is correct, uncertainty in parameter values will
+lead to uncertainty in predictions.
+
+PSA provides a framework for quantifying and propagating this uncertainty.
+
+---
+
+## Choosing Parameter Distributions
+
+A key step in PSA is selecting an appropriate probability distribution for
+each uncertain parameter.
+
+The chosen distribution should reflect available knowledge concerning the
+parameter and should be consistent with biological and experimental
+constraints.
+
+Common choices include:
+
+- Normal distributions
+- Log-normal distributions
+- Uniform distributions
+- Triangular distributions
+
+---
+
+### Example Distributions
+
+```{r}
+library(tidyverse)
+library(triangle)
+
+x <- seq(0, 20, length.out = 1000)
+
+dist_df <- bind_rows(
+  tibble(
+    x = x,
+    density = dunif(x, 5, 15),
+    distribution = "Uniform"
+  ),
+  tibble(
+    x = x,
+    density = dnorm(x, 10, 2),
+    distribution = "Normal"
+  ),
+  tibble(
+    x = x,
+    density = dtriangle(
+      x,
+      a = 5,
+      b = 15,
+      c = 10
+    ),
+    distribution = "Triangular"
+  )
+)
+
+ggplot(
+  dist_df,
+  aes(
+    x = x,
+    y = density,
+    colour = distribution
+  )
+) +
+  geom_line(linewidth = 1) +
+  theme_classic() +
+  labs(
+    x = "Parameter value",
+    y = "Probability density"
+  ) +
+  ggtitle(
+    "Example probability distributions used in PSA"
+  )
+```
+
+### Interpretation
+
+Different distributions encode different assumptions regarding parameter
+uncertainty.
+
+The uniform distribution assumes that all values within a specified range
+are equally plausible.
+
+The triangular distribution assumes that one value is most likely while
+uncertainty decreases linearly away from this value.
+
+The normal distribution assumes a symmetric uncertainty distribution
+centred around the most likely value.
+
+Consequently, two PSA analyses using the same parameter mean but different
+distributional assumptions may produce different uncertainty estimates.
+
+Selection of parameter distributions should therefore be based on
+available evidence rather than convenience.
+
+---
+
+## Example: Uncertainty in kcat
+
+For illustration, uncertainty is propagated through a single parameter,
+\(k_{cat}\).
+
+Although simplified, this example demonstrates the general principles of
+PSA.
+
+In practical PBPK applications, uncertainty may be propagated through many
+parameters simultaneously.
+
+In this example, uncertainty in \(k_{cat}\) is represented using a normal
+distribution defined by the estimated mean and standard error.
+
+This reflects the assumption that uncertainty around the parameter
+estimate is approximately symmetric.
+
+---
+
+## PSA Implementation
+
+```{r}
+source("../code/psa/psa_sampling.R")
+source("../code/psa/psa_model.R")
+
+params <- sample_psa_parameters(
+  n = 5000,
+  mean = 10.9,
+  se = 0.36
+)
+
+psa <- predict_ddi_gmr(
+  params$kcat
+)
+```
+
+---
+
+## PSA Uncertainty Distribution
+
+```{r}
+hist(
+  psa,
+  breaks = 40,
+  main = "PSA uncertainty distribution",
+  xlab = "Predicted GMR"
+)
+```
+
+### Interpretation
+
+The PSA distribution represents the range of outcomes that may occur due
+to uncertainty in model input parameters.
+
+In this example, uncertainty arises from the parameter \(k_{cat}\).
+
+Each sample in the PSA distribution corresponds to:
+
+1. Sampling a plausible value of \(k_{cat}\).
+2. Running the DDI prediction model.
+3. Recording the predicted GMR.
+
+The resulting distribution therefore reflects uncertainty associated with
+estimation of \(k_{cat}\).
+
+---
+
+## Interpreting the Width of the PSA Distribution
+
+The width of the PSA distribution reflects how sensitive model outputs are
+to uncertainty in parameter values.
+
+A narrow distribution suggests:
+
+- Predictions are relatively insensitive to parameter uncertainty.
+- Uncertainty in model inputs has limited impact on predicted GMR.
+
+A wide distribution suggests:
+
+- Predictions are highly sensitive to parameter uncertainty.
+- Improved parameter estimation may substantially reduce uncertainty.
+
+Thus, PSA can identify situations where uncertainty in model inputs
+represents an important contributor to prediction uncertainty.
+
+---
+
+## What PSA Does and Does Not Capture
+
+PSA captures:
+
+- Parameter uncertainty
+- Input uncertainty
+- Propagated uncertainty in model outputs
+
+However, PSA does not capture:
+
+- Historical model performance
+- Qualification uncertainty
+- Platform-level prediction bias
+- Between-study variability
+
+These sources of uncertainty are addressed through BHMA.
+
+Consequently, PSA alone should not be interpreted as a complete
+representation of predictive uncertainty.
+
+---
+
+## Identifying Influential Parameters
+
+PSA may also be used to identify parameters that contribute most strongly
+to uncertainty.
+
+Examples include:
+
+- Enzyme kinetic parameters
+- Inhibition constants
+- Physiological parameters
+- Protein binding parameters
+
+If a small number of parameters dominate uncertainty, future experimental
+efforts may focus on improving estimates of those parameters.
+
+---
+
+## Relationship to BHMA
+
+PSA and BHMA address different aspects of uncertainty.
+
+BHMA captures:
+
+- Qualification uncertainty
+- Historical model performance
+- Between-study variability
+
+PSA captures:
+
+- Parameter uncertainty
+- Input uncertainty
+
+Neither approach alone provides a complete picture of uncertainty.
+
+For this reason, both approaches are combined in the next section.
+
+---
+
+# Combining Uncertainty Sources
+
+## Overview
+
+The uncertainty framework developed in CONFIRMS combines uncertainty from:
+
+1. Model inputs (PSA)
+2. Historical model performance (BHMA)
+
+Combining both components provides a more realistic estimate of total
+predictive uncertainty than either approach alone.
+
+---
+
+## Combining PSA and BHMA
+
+```{r}
+library(cmdstanr)
+library(posterior)
+library(bayesplot)
+library(tidyverse)
+
+source("../code/bhma/fit_bhma_final.R")
+source("../code/simulation/generate_validation_data_model_F.R")
+
+
+set_cmdstan_path("../cmdstan-2.39.0/")
+
+data <- generate_validation_data_model_F(
+  n_studies = 50,
+  n_sub=15
+)
+
+fit <- fit_bhma_final(data)
+
+source("../code/combining/combine_uncertainty.R")
+
+combined <- combine_bhma_psa(
+  psa,
+  fit
+)
+```
+
+---
+
+## Combined Uncertainty Distribution
+
+```{r}
+hist(
+  combined,
+  breaks = 40,
+  main = "Combined uncertainty distribution"
+)
+```
+
+---
+
+## Comparing PSA and Combined Uncertainty
+
+```{r}
+comparison_df <- tibble(
+  value = c(psa, combined),
+  method = c(
+    rep("PSA", length(psa)),
+    rep("Combined", length(combined))
+  )
+)
+
+ggplot(
+  comparison_df,
+  aes(
+    x = value,
+    fill = method
+  )
+) +
+  geom_density(
+    alpha = 0.4
+  ) +
+  theme_classic() +
+  labs(
+    x = "Predicted GMR",
+    y = "Density"
+  )
+```
+
+### Interpretation
+
+The combined uncertainty distribution is typically wider than the PSA
+distribution because it incorporates uncertainty associated with model
+qualification.
+
+A useful interpretation is:
+
+- PSA asks: *How uncertain are the model inputs?*
+- BHMA asks: *How reliable has the modelling platform been historically?*
+- Combined uncertainty asks: *How uncertain is a future prediction?*
+
+---
+
+## Comparing Uncertainty Intervals
+
+```{r}
+psa_ci <- quantile(
+  psa,
+  c(0.05,0.95)
+)
+
+combined_ci <- quantile(
+  combined,
+  c(0.05,0.95)
+)
+
+intervals <- tibble(
+  method = c(
+    "PSA",
+    "Combined"
+  ),
+  lower = c(
+    psa_ci[1],
+    combined_ci[1]
+  ),
+  upper = c(
+    psa_ci[2],
+    combined_ci[2]
+  )
+)
+
+ggplot(
+  intervals,
+  aes(y = method)
+) +
+  geom_errorbarh(
+    aes(
+      xmin = lower,
+      xmax = upper
+    ),
+    height = 0.25
+  ) +
+  geom_point(
+    aes(
+      x = (lower + upper)/2
+    ),
+    size = 3
+  ) +
+  theme_classic() +
+  labs(
+    x = "Predicted GMR",
+    y = NULL
+  )
+```
+
+### Interpretation
+
+- PSA intervals reflect parameter uncertainty only.
+- Combined intervals include parameter uncertainty and qualification
+  uncertainty.
+- Combined intervals will therefore often be wider than PSA intervals.
+
+This widening reflects uncertainty associated with historical model
+performance and should not be interpreted as a weakness of the model.
+Rather, it represents a more complete characterization of uncertainty.
+
+---
+
+## Key Takeaways
+
+- PSA quantifies uncertainty arising from uncertain model inputs.
+- The choice of parameter distributions is an important modelling
+  decision.
+- PSA identifies how uncertainty in model inputs propagates to model
+  outputs.
+- PSA does not capture qualification uncertainty.
+- Combining PSA and BHMA provides a more realistic estimate of total
+  predictive uncertainty.
+- The resulting uncertainty intervals can support transparent
+  model-informed decision-making.

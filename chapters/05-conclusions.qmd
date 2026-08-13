@@ -1,0 +1,227 @@
+# Conclusions
+
+## Regulatory Interpretation
+
+The ultimate objective of uncertainty quantification is not simply to
+estimate uncertainty, but to support informed decision-making.
+
+Throughout this book, BHMA and PSA have been used to quantify uncertainty
+associated with DDI predictions and to provide a transparent description of
+the confidence that may be placed in those predictions.
+
+The resulting uncertainty intervals can then be interpreted within a
+regulatory or clinical context.
+
+---
+
+## Example Decision Threshold
+
+For illustration, consider a regulatory decision threshold of:
+
+\[
+GMR = 2
+\]
+
+Such thresholds are commonly used when discussing DDI risk and exposure
+changes.
+
+However, it is important to recognise that no single threshold is
+appropriate for all compounds or all decisions.
+
+The framework described in this book is not restricted to a threshold of
+2 and may be applied using any clinically relevant decision criterion.
+
+---
+
+## Example Interpretation Framework
+
+| Interval Position | Interpretation |
+|-------------------|----------------|
+| Entirely below threshold | Low concern |
+| Entirely above threshold | High concern |
+| Crosses threshold | Decision uncertainty remains |
+
+The interpretation of uncertainty intervals should always be linked to the
+specific context of use.
+
+---
+
+## Exposure–Response Perspective
+
+The ultimate objective of uncertainty quantification is not to determine
+whether a prediction exceeds an arbitrary threshold.
+
+Instead, the objective is to quantify confidence in predictions that
+inform clinical decision-making.
+
+Whenever possible, uncertainty intervals should therefore be interpreted
+alongside exposure–response information for the victim drug.
+
+Important considerations may include:
+
+- Therapeutic window
+- Safety margins
+- Exposure–response relationships
+- Clinical relevance
+- Regulatory requirements
+
+For some compounds, exposure changes substantially smaller than two-fold
+may be clinically important.
+
+Conversely, other compounds may tolerate considerably larger exposure
+changes without meaningful safety or efficacy concerns.
+
+Consequently, interpretation of uncertainty intervals should always be
+guided by the decision context and the available clinical evidence.
+
+---
+
+## Why Qualification Uncertainty Matters
+
+A common assumption is that parameter uncertainty represents the dominant
+source of uncertainty in model predictions.
+
+However, qualification exercises performed during development of the
+CONFIRMS framework demonstrated that uncertainty associated with historical
+model performance may contribute substantially to overall uncertainty.
+
+This observation highlights the importance of evaluating not only:
+
+- How uncertain model parameters are;
+- But also how well the modelling platform has performed historically.
+
+A model may have highly precise parameter estimates while still exhibiting
+considerable variability in predictive performance across qualification
+datasets.
+
+For this reason, qualification uncertainty should not be ignored when
+interpreting future predictions.
+
+---
+
+## Key Insights from the CONFIRMS Framework
+
+Several general observations emerged from the development and application
+of the uncertainty quantification framework.
+
+### Qualification Data Matter
+
+The quality of uncertainty estimates depends directly on the quality and
+breadth of the qualification dataset.
+
+Larger and more diverse datasets provide:
+
+- More robust estimates of bias;
+- Better estimates of predictive variability;
+- More reliable uncertainty intervals.
+
+### Prior Influence Decreases with Increasing Data
+
+Simulation studies consistently demonstrated that prior assumptions become
+less influential as the number of qualification studies increases.
+
+This highlights the value of maintaining and expanding qualification
+datasets over time.
+
+### Predictive Performance and Parameter Uncertainty Are Different
+
+BHMA and PSA describe different aspects of uncertainty.
+
+BHMA focuses on:
+
+- Historical predictive performance;
+- Bias;
+- Between-study variability.
+
+PSA focuses on:
+
+- Parameter uncertainty;
+- Input uncertainty;
+- Model sensitivity.
+
+Neither approach alone provides a complete description of uncertainty.
+
+### Combined Uncertainty Is Typically Larger
+
+When BHMA and PSA uncertainty are combined, uncertainty intervals often
+become wider.
+
+Although this may initially appear undesirable, it reflects a more
+realistic assessment of predictive confidence.
+
+The objective of uncertainty quantification is not to minimise uncertainty,
+but to characterise it honestly and transparently.
+
+---
+
+## Summary of the Workflow
+
+The workflow presented in this book consists of:
+
+1. Defining a context of use;
+2. Assembling qualification datasets;
+3. Planning and evaluating simulation studies;
+4. Fitting BHMA models;
+5. Evaluating model diagnostics;
+6. Performing posterior predictive checks;
+7. Conducting probabilistic sensitivity analyses;
+8. Combining multiple sources of uncertainty;
+9. Interpreting uncertainty intervals for decision-making.
+
+Together, these components provide a practical framework for uncertainty
+quantification in model-informed drug development.
+
+---
+
+## Final Conclusions
+
+The Bayesian Hierarchical Meta-Analysis framework developed in the
+CONFIRMS project provides a structured approach for quantifying predictive
+performance uncertainty in mechanistic models.
+
+Combined with probabilistic sensitivity analysis, the framework allows
+uncertainty to be propagated from both:
+
+- model inputs; and
+- historical model performance.
+
+The resulting uncertainty estimates provide a transparent and reproducible
+basis for interpreting model predictions and supporting model-informed
+decision-making.
+
+While this book focuses on drug-drug interaction prediction, the general
+principles are applicable to a much broader range of modelling
+applications, including PBPK, QSP, and other model-informed drug
+development contexts.
+
+The methods presented here are intended to support more transparent,
+better justified, and more reproducible use of model predictions in both
+scientific and regulatory settings.
+
+---
+
+## What This Book Covered
+
+This book presented:
+
+- Qualification dataset development;
+- Context of use considerations;
+- Simulation-study planning;
+- Bayesian hierarchical meta-analysis;
+- Frequentist and Bayesian model qualification approaches;
+- Posterior predictive checks;
+- Probabilistic sensitivity analysis;
+- Combination of multiple uncertainty sources;
+- Interpretation of uncertainty intervals;
+- Regulatory and decision-making considerations.
+
+Together, these components form a practical uncertainty quantification
+toolkit for model-informed drug development.
+
+---
+
+## Reproducibility
+
+```{r}
+sessionInfo()
+```

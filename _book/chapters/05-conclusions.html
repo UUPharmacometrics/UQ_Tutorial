@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>4&nbsp; Probabilistic Sensitivity Analysis (PSA) – Uncertainty Quantification for Complex Models</title>
+<title>5&nbsp; Conclusions – Tutorial: Uncertainty Quantification for Complex Models</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -68,8 +68,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/13-plots.html" rel="next">
-<link href="../chapters/11-bhma.html" rel="prev">
+<link href="../chapters/04-psa.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -108,35 +107,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -149,7 +119,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/12-psa.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Probabilistic Sensitivity Analysis (PSA)</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-conclusions.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Conclusions</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -164,7 +134,7 @@ window.Quarto = {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Uncertainty Quantification for Complex Models</a> 
+      <a href="../">Tutorial: Uncertainty Quantification for Complex Models</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -177,37 +147,31 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Uncertainty Quantification Book</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  <a href="../chapters/02-data-management.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Qualification Data and Simulation Study Planning</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/11-bhma.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/03-bhma.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bayesian Hierarchical Meta-Analysis (BHMA)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12-psa.html" class="sidebar-item-text sidebar-link active">
+  <a href="../chapters/04-psa.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Probabilistic Sensitivity Analysis (PSA)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/13-plots.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Visualization of Uncertainty</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/30-tutorial-ddi.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tutorial: Drug–Drug Interaction (DDI) Case Study</span></span></a>
+  <a href="../chapters/05-conclusions.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Conclusions</span></span></a>
   </div>
 </li>
     </ul>
@@ -220,16 +184,22 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">4.1</span> Overview</a></li>
-  <li><a href="#theory" id="toc-theory" class="nav-link" data-scroll-target="#theory"><span class="header-section-number">4.2</span> Theory</a></li>
-  <li><a href="#psa" id="toc-psa" class="nav-link" data-scroll-target="#psa"><span class="header-section-number">4.3</span> PSA</a></li>
-  <li><a href="#interpretation-of-results" id="toc-interpretation-of-results" class="nav-link" data-scroll-target="#interpretation-of-results"><span class="header-section-number">4.4</span> Interpretation of results</a>
+  <li><a href="#regulatory-interpretation" id="toc-regulatory-interpretation" class="nav-link active" data-scroll-target="#regulatory-interpretation"><span class="header-section-number">5.1</span> Regulatory Interpretation</a></li>
+  <li><a href="#example-decision-threshold" id="toc-example-decision-threshold" class="nav-link" data-scroll-target="#example-decision-threshold"><span class="header-section-number">5.2</span> Example Decision Threshold</a></li>
+  <li><a href="#example-interpretation-framework" id="toc-example-interpretation-framework" class="nav-link" data-scroll-target="#example-interpretation-framework"><span class="header-section-number">5.3</span> Example Interpretation Framework</a></li>
+  <li><a href="#exposureresponse-perspective" id="toc-exposureresponse-perspective" class="nav-link" data-scroll-target="#exposureresponse-perspective"><span class="header-section-number">5.4</span> Exposure–Response Perspective</a></li>
+  <li><a href="#why-qualification-uncertainty-matters" id="toc-why-qualification-uncertainty-matters" class="nav-link" data-scroll-target="#why-qualification-uncertainty-matters"><span class="header-section-number">5.5</span> Why Qualification Uncertainty Matters</a></li>
+  <li><a href="#key-insights-from-the-confirms-framework" id="toc-key-insights-from-the-confirms-framework" class="nav-link" data-scroll-target="#key-insights-from-the-confirms-framework"><span class="header-section-number">5.6</span> Key Insights from the CONFIRMS Framework</a>
   <ul class="collapse">
-  <li><a href="#bias-beta_gmr" id="toc-bias-beta_gmr" class="nav-link" data-scroll-target="#bias-beta_gmr"><span class="header-section-number">4.4.1</span> Bias (<span class="math inline">\(\beta_{GMR}\)</span>)</a></li>
-  <li><a href="#between-study-variability-sigma_stu" id="toc-between-study-variability-sigma_stu" class="nav-link" data-scroll-target="#between-study-variability-sigma_stu"><span class="header-section-number">4.4.2</span> Between-study variability (<span class="math inline">\(\sigma_{stu}\)</span>)</a></li>
-  <li><a href="#practical-implication" id="toc-practical-implication" class="nav-link" data-scroll-target="#practical-implication"><span class="header-section-number">4.4.3</span> Practical implication</a></li>
-  <li><a href="#regulatory-relevance" id="toc-regulatory-relevance" class="nav-link" data-scroll-target="#regulatory-relevance"><span class="header-section-number">4.4.4</span> Regulatory relevance</a></li>
+  <li><a href="#qualification-data-matter" id="toc-qualification-data-matter" class="nav-link" data-scroll-target="#qualification-data-matter"><span class="header-section-number">5.6.1</span> Qualification Data Matter</a></li>
+  <li><a href="#prior-influence-decreases-with-increasing-data" id="toc-prior-influence-decreases-with-increasing-data" class="nav-link" data-scroll-target="#prior-influence-decreases-with-increasing-data"><span class="header-section-number">5.6.2</span> Prior Influence Decreases with Increasing Data</a></li>
+  <li><a href="#predictive-performance-and-parameter-uncertainty-are-different" id="toc-predictive-performance-and-parameter-uncertainty-are-different" class="nav-link" data-scroll-target="#predictive-performance-and-parameter-uncertainty-are-different"><span class="header-section-number">5.6.3</span> Predictive Performance and Parameter Uncertainty Are Different</a></li>
+  <li><a href="#combined-uncertainty-is-typically-larger" id="toc-combined-uncertainty-is-typically-larger" class="nav-link" data-scroll-target="#combined-uncertainty-is-typically-larger"><span class="header-section-number">5.6.4</span> Combined Uncertainty Is Typically Larger</a></li>
   </ul></li>
+  <li><a href="#summary-of-the-workflow" id="toc-summary-of-the-workflow" class="nav-link" data-scroll-target="#summary-of-the-workflow"><span class="header-section-number">5.7</span> Summary of the Workflow</a></li>
+  <li><a href="#final-conclusions" id="toc-final-conclusions" class="nav-link" data-scroll-target="#final-conclusions"><span class="header-section-number">5.8</span> Final Conclusions</a></li>
+  <li><a href="#what-this-book-covered" id="toc-what-this-book-covered" class="nav-link" data-scroll-target="#what-this-book-covered"><span class="header-section-number">5.9</span> What This Book Covered</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility"><span class="header-section-number">5.10</span> Reproducibility</a></li>
   </ul>
 </nav>
     </div>
@@ -238,7 +208,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Probabilistic Sensitivity Analysis (PSA)</span></h1>
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Conclusions</span></h1>
 </div>
 
 
@@ -255,88 +225,205 @@ window.Quarto = {
 </header>
 
 
-<section id="overview" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">4.1</span> Overview</h2>
-<p>PSA quantifies uncertainty arising from input parameters by sampling from their distributions and propagating them through the model.</p>
-</section>
-<section id="theory" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="theory"><span class="header-section-number">4.2</span> Theory</h2>
-<p>Let <span class="math inline">\(\theta\)</span> be uncertain parameters.</p>
-<p>We define: <span class="math inline">\(\theta \sim p(\theta)\)</span></p>
-<p>Model output: <span class="math inline">\(Y = f(\theta)\)</span></p>
-<p>PSA approximates the distribution of <span class="math inline">\(Y\)</span> by sampling:</p>
-<ol type="1">
-<li>Draw <span class="math inline">\(\theta^{(k)}\)</span> from <span class="math inline">\(p(\theta)\)</span><br>
-</li>
-<li>Compute <span class="math inline">\(Y^{(k)} = f(\theta^{(k)})\)</span><br>
-</li>
-<li>Repeat</li>
-</ol>
+<section id="regulatory-interpretation" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="regulatory-interpretation"><span class="header-section-number">5.1</span> Regulatory Interpretation</h2>
+<p>The ultimate objective of uncertainty quantification is not simply to estimate uncertainty, but to support informed decision-making.</p>
+<p>Throughout this book, BHMA and PSA have been used to quantify uncertainty associated with DDI predictions and to provide a transparent description of the confidence that may be placed in those predictions.</p>
+<p>The resulting uncertainty intervals can then be interpreted within a regulatory or clinical context.</p>
 <hr>
 </section>
-<section id="psa" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="psa"><span class="header-section-number">4.3</span> PSA</h2>
+<section id="example-decision-threshold" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="example-decision-threshold"><span class="header-section-number">5.2</span> Example Decision Threshold</h2>
+<p>For illustration, consider a regulatory decision threshold of:</p>
+<p>[ GMR = 2 ]</p>
+<p>Such thresholds are commonly used when discussing DDI risk and exposure changes.</p>
+<p>However, it is important to recognise that no single threshold is appropriate for all compounds or all decisions.</p>
+<p>The framework described in this book is not restricted to a threshold of 2 and may be applied using any clinically relevant decision criterion.</p>
+<hr>
+</section>
+<section id="example-interpretation-framework" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="example-interpretation-framework"><span class="header-section-number">5.3</span> Example Interpretation Framework</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Interval Position</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Entirely below threshold</td>
+<td>Low concern</td>
+</tr>
+<tr class="even">
+<td>Entirely above threshold</td>
+<td>High concern</td>
+</tr>
+<tr class="odd">
+<td>Crosses threshold</td>
+<td>Decision uncertainty remains</td>
+</tr>
+</tbody>
+</table>
+<p>The interpretation of uncertainty intervals should always be linked to the specific context of use.</p>
+<hr>
+</section>
+<section id="exposureresponse-perspective" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="exposureresponse-perspective"><span class="header-section-number">5.4</span> Exposure–Response Perspective</h2>
+<p>The ultimate objective of uncertainty quantification is not to determine whether a prediction exceeds an arbitrary threshold.</p>
+<p>Instead, the objective is to quantify confidence in predictions that inform clinical decision-making.</p>
+<p>Whenever possible, uncertainty intervals should therefore be interpreted alongside exposure–response information for the victim drug.</p>
+<p>Important considerations may include:</p>
+<ul>
+<li>Therapeutic window</li>
+<li>Safety margins</li>
+<li>Exposure–response relationships</li>
+<li>Clinical relevance</li>
+<li>Regulatory requirements</li>
+</ul>
+<p>For some compounds, exposure changes substantially smaller than two-fold may be clinically important.</p>
+<p>Conversely, other compounds may tolerate considerably larger exposure changes without meaningful safety or efficacy concerns.</p>
+<p>Consequently, interpretation of uncertainty intervals should always be guided by the decision context and the available clinical evidence.</p>
+<hr>
+</section>
+<section id="why-qualification-uncertainty-matters" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="why-qualification-uncertainty-matters"><span class="header-section-number">5.5</span> Why Qualification Uncertainty Matters</h2>
+<p>A common assumption is that parameter uncertainty represents the dominant source of uncertainty in model predictions.</p>
+<p>However, qualification exercises performed during development of the CONFIRMS framework demonstrated that uncertainty associated with historical model performance may contribute substantially to overall uncertainty.</p>
+<p>This observation highlights the importance of evaluating not only:</p>
+<ul>
+<li>How uncertain model parameters are;</li>
+<li>But also how well the modelling platform has performed historically.</li>
+</ul>
+<p>A model may have highly precise parameter estimates while still exhibiting considerable variability in predictive performance across qualification datasets.</p>
+<p>For this reason, qualification uncertainty should not be ignored when interpreting future predictions.</p>
+<hr>
+</section>
+<section id="key-insights-from-the-confirms-framework" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="key-insights-from-the-confirms-framework"><span class="header-section-number">5.6</span> Key Insights from the CONFIRMS Framework</h2>
+<p>Several general observations emerged from the development and application of the uncertainty quantification framework.</p>
+<section id="qualification-data-matter" class="level3" data-number="5.6.1">
+<h3 data-number="5.6.1" class="anchored" data-anchor-id="qualification-data-matter"><span class="header-section-number">5.6.1</span> Qualification Data Matter</h3>
+<p>The quality of uncertainty estimates depends directly on the quality and breadth of the qualification dataset.</p>
+<p>Larger and more diverse datasets provide:</p>
+<ul>
+<li>More robust estimates of bias;</li>
+<li>Better estimates of predictive variability;</li>
+<li>More reliable uncertainty intervals.</li>
+</ul>
+</section>
+<section id="prior-influence-decreases-with-increasing-data" class="level3" data-number="5.6.2">
+<h3 data-number="5.6.2" class="anchored" data-anchor-id="prior-influence-decreases-with-increasing-data"><span class="header-section-number">5.6.2</span> Prior Influence Decreases with Increasing Data</h3>
+<p>Simulation studies consistently demonstrated that prior assumptions become less influential as the number of qualification studies increases.</p>
+<p>This highlights the value of maintaining and expanding qualification datasets over time.</p>
+</section>
+<section id="predictive-performance-and-parameter-uncertainty-are-different" class="level3" data-number="5.6.3">
+<h3 data-number="5.6.3" class="anchored" data-anchor-id="predictive-performance-and-parameter-uncertainty-are-different"><span class="header-section-number">5.6.3</span> Predictive Performance and Parameter Uncertainty Are Different</h3>
+<p>BHMA and PSA describe different aspects of uncertainty.</p>
+<p>BHMA focuses on:</p>
+<ul>
+<li>Historical predictive performance;</li>
+<li>Bias;</li>
+<li>Between-study variability.</li>
+</ul>
+<p>PSA focuses on:</p>
+<ul>
+<li>Parameter uncertainty;</li>
+<li>Input uncertainty;</li>
+<li>Model sensitivity.</li>
+</ul>
+<p>Neither approach alone provides a complete description of uncertainty.</p>
+</section>
+<section id="combined-uncertainty-is-typically-larger" class="level3" data-number="5.6.4">
+<h3 data-number="5.6.4" class="anchored" data-anchor-id="combined-uncertainty-is-typically-larger"><span class="header-section-number">5.6.4</span> Combined Uncertainty Is Typically Larger</h3>
+<p>When BHMA and PSA uncertainty are combined, uncertainty intervals often become wider.</p>
+<p>Although this may initially appear undesirable, it reflects a more realistic assessment of predictive confidence.</p>
+<p>The objective of uncertainty quantification is not to minimise uncertainty, but to characterise it honestly and transparently.</p>
+<hr>
+</section>
+</section>
+<section id="summary-of-the-workflow" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="summary-of-the-workflow"><span class="header-section-number">5.7</span> Summary of the Workflow</h2>
+<p>The workflow presented in this book consists of:</p>
+<ol type="1">
+<li>Defining a context of use;</li>
+<li>Assembling qualification datasets;</li>
+<li>Planning and evaluating simulation studies;</li>
+<li>Fitting BHMA models;</li>
+<li>Evaluating model diagnostics;</li>
+<li>Performing posterior predictive checks;</li>
+<li>Conducting probabilistic sensitivity analyses;</li>
+<li>Combining multiple sources of uncertainty;</li>
+<li>Interpreting uncertainty intervals for decision-making.</li>
+</ol>
+<p>Together, these components provide a practical framework for uncertainty quantification in model-informed drug development.</p>
+<hr>
+</section>
+<section id="final-conclusions" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="final-conclusions"><span class="header-section-number">5.8</span> Final Conclusions</h2>
+<p>The Bayesian Hierarchical Meta-Analysis framework developed in the CONFIRMS project provides a structured approach for quantifying predictive performance uncertainty in mechanistic models.</p>
+<p>Combined with probabilistic sensitivity analysis, the framework allows uncertainty to be propagated from both:</p>
+<ul>
+<li>model inputs; and</li>
+<li>historical model performance.</li>
+</ul>
+<p>The resulting uncertainty estimates provide a transparent and reproducible basis for interpreting model predictions and supporting model-informed decision-making.</p>
+<p>While this book focuses on drug-drug interaction prediction, the general principles are applicable to a much broader range of modelling applications, including PBPK, QSP, and other model-informed drug development contexts.</p>
+<p>The methods presented here are intended to support more transparent, better justified, and more reproducible use of model predictions in both scientific and regulatory settings.</p>
+<hr>
+</section>
+<section id="what-this-book-covered" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="what-this-book-covered"><span class="header-section-number">5.9</span> What This Book Covered</h2>
+<p>This book presented:</p>
+<ul>
+<li>Qualification dataset development;</li>
+<li>Context of use considerations;</li>
+<li>Simulation-study planning;</li>
+<li>Bayesian hierarchical meta-analysis;</li>
+<li>Frequentist and Bayesian model qualification approaches;</li>
+<li>Posterior predictive checks;</li>
+<li>Probabilistic sensitivity analysis;</li>
+<li>Combination of multiple uncertainty sources;</li>
+<li>Interpretation of uncertainty intervals;</li>
+<li>Regulatory and decision-making considerations.</li>
+</ul>
+<p>Together, these components form a practical uncertainty quantification toolkit for model-informed drug development.</p>
+<hr>
+</section>
+<section id="reproducibility" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="reproducibility"><span class="header-section-number">5.10</span> Reproducibility</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../code/psa/psa_sampling.R"</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../code/psa/psa_model.R"</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>params <span class="ot">&lt;-</span> <span class="fu">sample_psa_parameters</span>(<span class="dv">1000</span>,<span class="fl">10.9</span>,<span class="fl">0.36</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>gmr <span class="ot">&lt;-</span> <span class="fu">predict_ddi_gmr</span>(params<span class="sc">$</span>kcat)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(gmr,<span class="at">xlab=</span><span class="st">"GMR"</span>,<span class="at">main=</span><span class="st">"Histogram of GMR"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="12-psa_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
+<div class="cell-output cell-output-stdout">
+<pre><code>R version 4.5.3 (2026-03-11)
+Platform: aarch64-apple-darwin20
+Running under: macOS Tahoe 26.5.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: Europe/Stockholm
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+ [1] htmlwidgets_1.6.4 compiler_4.5.3    fastmap_1.2.0     cli_3.6.6        
+ [5] tools_4.5.3       htmltools_0.5.9   otel_0.2.0        rstudioapi_0.18.0
+ [9] rmarkdown_2.31    knitr_1.51        jsonlite_2.0.0    xfun_0.57        
+[13] digest_0.6.39     rlang_1.2.0       evaluate_1.0.5   </code></pre>
 </div>
 </div>
-</div>
-</section>
-<section id="interpretation-of-results" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="interpretation-of-results"><span class="header-section-number">4.4</span> Interpretation of results</h2>
-<p>The BHMA model provides two key outputs: the bias parameter (<span class="math inline">\(\beta_{GMR}\)</span>) and the between-study variability (<span class="math inline">\(\sigma_{stu}\)</span>). These quantities directly inform how reliable model predictions are across different scenarios.</p>
-<section id="bias-beta_gmr" class="level3" data-number="4.4.1">
-<h3 data-number="4.4.1" class="anchored" data-anchor-id="bias-beta_gmr"><span class="header-section-number">4.4.1</span> Bias (<span class="math inline">\(\beta_{GMR}\)</span>)</h3>
-<ul>
-<li>If <span class="math inline">\(\beta_{GMR}\)</span> ≈ 0: → predictions are unbiased on average<br>
-</li>
-<li>If <span class="math inline">\(\beta_{GMR}\)</span> &gt; 0: → model tends to overpredict DDI magnitude<br>
-</li>
-<li>If <span class="math inline">\(\beta_{GMR}\)</span> &lt; 0: → model tends to underpredict</li>
-</ul>
-<p>A large bias indicates systematic model misspecification and may require model refinement.</p>
-<hr>
-</section>
-<section id="between-study-variability-sigma_stu" class="level3" data-number="4.4.2">
-<h3 data-number="4.4.2" class="anchored" data-anchor-id="between-study-variability-sigma_stu"><span class="header-section-number">4.4.2</span> Between-study variability (<span class="math inline">\(\sigma_{stu}\)</span>)</h3>
-<p>This parameter reflects heterogeneity across studies:</p>
-<ul>
-<li>Small <span class="math inline">\(\sigma_{stu}\)</span>: → consistent model performance<br>
-</li>
-<li>Large <span class="math inline">\(\sigma_{stu}\)</span>: → predictions vary substantially across contexts</li>
-</ul>
-<p>This is particularly important for regulatory applications, where robustness across studies is essential.</p>
-<hr>
-</section>
-<section id="practical-implication" class="level3" data-number="4.4.3">
-<h3 data-number="4.4.3" class="anchored" data-anchor-id="practical-implication"><span class="header-section-number">4.4.3</span> Practical implication</h3>
-<p>Even if bias is small, a large <span class="math inline">\(\sigma_{stu}\)</span> can result in wide predictive intervals. This implies that the model may not be reliable for decision-making without further refinement or additional evidence.</p>
-<hr>
-</section>
-<section id="regulatory-relevance" class="level3" data-number="4.4.4">
-<h3 data-number="4.4.4" class="anchored" data-anchor-id="regulatory-relevance"><span class="header-section-number">4.4.4</span> Regulatory relevance</h3>
-<p>Regulators are typically concerned with:</p>
-<ul>
-<li><p>whether uncertainty intervals cross critical thresholds</p></li>
-<li><p>whether predictions are robust across populations</p></li>
-</ul>
-<p>BHMA directly addresses these questions by quantifying platform-level uncertainty.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -742,14 +829,11 @@ window.Quarto = {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/11-bhma.html" class="pagination-link" aria-label="Bayesian Hierarchical Meta-Analysis (BHMA)">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bayesian Hierarchical Meta-Analysis (BHMA)</span></span>
+      <a href="../chapters/04-psa.html" class="pagination-link" aria-label="Probabilistic Sensitivity Analysis (PSA)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Probabilistic Sensitivity Analysis (PSA)</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/13-plots.html" class="pagination-link" aria-label="Visualization of Uncertainty">
-        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Visualization of Uncertainty</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
   </div>
 </nav>
 </div> <!-- /content -->

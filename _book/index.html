@@ -6,9 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Gustaf Wellhagen, Niels Hendrickx, Robin Svensson, Xiaomei Chen &amp; Andrew Hooker for the CONFIRMS Consortium">
 
-<title>Uncertainty Quantification for Complex Models</title>
+<title>Tutorial: Uncertainty Quantification for Complex Models</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -34,7 +33,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./chapters/01-introduction.html" rel="next">
+<link href="./chapters/02-data-management.html" rel="next">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -85,7 +84,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Uncertainty Quantification Book</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -100,7 +99,7 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Uncertainty Quantification for Complex Models</a> 
+      <a href="./">Tutorial: Uncertainty Quantification for Complex Models</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -113,37 +112,31 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Uncertainty Quantification Book</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  <a href="./chapters/02-data-management.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Qualification Data and Simulation Study Planning</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./chapters/11-bhma.html" class="sidebar-item-text sidebar-link">
+  <a href="./chapters/03-bhma.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bayesian Hierarchical Meta-Analysis (BHMA)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./chapters/12-psa.html" class="sidebar-item-text sidebar-link">
+  <a href="./chapters/04-psa.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Probabilistic Sensitivity Analysis (PSA)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./chapters/13-plots.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Visualization of Uncertainty</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./chapters/30-tutorial-ddi.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tutorial: Drug–Drug Interaction (DDI) Case Study</span></span></a>
+  <a href="./chapters/05-conclusions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Conclusions</span></span></a>
   </div>
 </li>
     </ul>
@@ -156,7 +149,31 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#uncertainty-quantification-book" id="toc-uncertainty-quantification-book" class="nav-link active" data-scroll-target="#uncertainty-quantification-book"><span class="header-section-number">1</span> Uncertainty Quantification Book</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a>
+  <ul class="collapse">
+  <li><a href="#authors" id="toc-authors" class="nav-link" data-scroll-target="#authors"><span class="header-section-number">1.1</span> Authors</a></li>
+  <li><a href="#how-to-use-this-tutorial" id="toc-how-to-use-this-tutorial" class="nav-link" data-scroll-target="#how-to-use-this-tutorial"><span class="header-section-number">1.2</span> How to Use This Tutorial</a>
+  <ul class="collapse">
+  <li><a href="#relationship-to-the-deliverable" id="toc-relationship-to-the-deliverable" class="nav-link" data-scroll-target="#relationship-to-the-deliverable"><span class="header-section-number">1.2.1</span> Relationship to the Deliverable</a></li>
+  <li><a href="#repository-structure" id="toc-repository-structure" class="nav-link" data-scroll-target="#repository-structure"><span class="header-section-number">1.2.2</span> Repository Structure</a></li>
+  </ul></li>
+  <li><a href="#background" id="toc-background" class="nav-link" data-scroll-target="#background"><span class="header-section-number">1.3</span> Background</a></li>
+  <li><a href="#model-development-and-qualification" id="toc-model-development-and-qualification" class="nav-link" data-scroll-target="#model-development-and-qualification"><span class="header-section-number">1.4</span> Model Development and Qualification</a></li>
+  <li><a href="#uncertainty-quantification" id="toc-uncertainty-quantification" class="nav-link" data-scroll-target="#uncertainty-quantification"><span class="header-section-number">1.5</span> Uncertainty Quantification</a>
+  <ul class="collapse">
+  <li><a href="#predictive-performance-uncertainty-bhma" id="toc-predictive-performance-uncertainty-bhma" class="nav-link" data-scroll-target="#predictive-performance-uncertainty-bhma"><span class="header-section-number">1.5.1</span> Predictive Performance Uncertainty (BHMA)</a></li>
+  <li><a href="#parameter-uncertainty-psa" id="toc-parameter-uncertainty-psa" class="nav-link" data-scroll-target="#parameter-uncertainty-psa"><span class="header-section-number">1.5.2</span> Parameter Uncertainty (PSA)</a></li>
+  </ul></li>
+  <li><a href="#combining-uncertainty-sources" id="toc-combining-uncertainty-sources" class="nav-link" data-scroll-target="#combining-uncertainty-sources"><span class="header-section-number">1.6</span> Combining Uncertainty Sources</a></li>
+  <li><a href="#aim-of-this-book" id="toc-aim-of-this-book" class="nav-link" data-scroll-target="#aim-of-this-book"><span class="header-section-number">1.7</span> Aim of This Book</a></li>
+  <li><a href="#structure-of-the-book" id="toc-structure-of-the-book" class="nav-link" data-scroll-target="#structure-of-the-book"><span class="header-section-number">1.8</span> Structure of the Book</a>
+  <ul class="collapse">
+  <li><a href="#chapter-2-data-management-and-simulation-study-planning" id="toc-chapter-2-data-management-and-simulation-study-planning" class="nav-link" data-scroll-target="#chapter-2-data-management-and-simulation-study-planning"><span class="header-section-number">1.8.1</span> Chapter 2: Data Management and Simulation Study Planning</a></li>
+  <li><a href="#chapter-3-bayesian-hierarchical-meta-analysis" id="toc-chapter-3-bayesian-hierarchical-meta-analysis" class="nav-link" data-scroll-target="#chapter-3-bayesian-hierarchical-meta-analysis"><span class="header-section-number">1.8.2</span> Chapter 3: Bayesian Hierarchical Meta-Analysis</a></li>
+  <li><a href="#chapter-4-probabilistic-sensitivity-analysis" id="toc-chapter-4-probabilistic-sensitivity-analysis" class="nav-link" data-scroll-target="#chapter-4-probabilistic-sensitivity-analysis"><span class="header-section-number">1.8.3</span> Chapter 4: Probabilistic Sensitivity Analysis</a></li>
+  <li><a href="#chapter-5-conclusions" id="toc-chapter-5-conclusions" class="nav-link" data-scroll-target="#chapter-5-conclusions"><span class="header-section-number">1.8.4</span> Chapter 5: Conclusions</a></li>
+  </ul></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -165,19 +182,13 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Uncertainty Quantification for Complex Models</h1>
+<h1 class="title">Tutorial: Uncertainty Quantification for Complex Models</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Gustaf Wellhagen, Niels Hendrickx, Robin Svensson, Xiaomei Chen &amp; Andrew Hooker for the CONFIRMS Consortium </p>
-          </div>
-  </div>
     
   
     
@@ -190,13 +201,227 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
-<p><a href="https://github.com/UUPharmacometrics/UQ_Tutorial"><img src="uu-logo-red.svg" class="img-fluid quarto-figure quarto-figure-left figure-img" width="50"></a></p>
+<p><a href="https://github.com/UUPharmacometrics/UQ_Tutorial"><img src="githublogo.png" class="img-fluid quarto-figure quarto-figure-left figure-img" width="500"></a></p>
 </figure>
 </div>
-<section id="uncertainty-quantification-book" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Uncertainty Quantification Book</h1>
+<section id="introduction" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
+<section id="authors" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="authors"><span class="header-section-number">1.1</span> Authors</h2>
+<p>This tutorial and accompanying toolkit were developed as part of the CONFIRMS project.</p>
+<p><sup>1</sup>Gustaf Wellhagen, <sup>1</sup>Niels Hendrickx, <sup>2</sup>Robin Svensson, <sup>1</sup>Xiaomei Chen &amp; <sup>1</sup>Andrew Hooker for the CONFIRMS Consortium</p>
+<p><sup>1</sup>Department of Pharmacy, Uppsala University, Uppsala, Sweden</p>
+<p><sup>2</sup>Swedish Medical Products Agency, Uppsala, Sweden</p>
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<p><a href="https://www.uu.se/en/department/pharmacy/research/pharmacometrics"><img src="uu-logo-red.svg" class="img-fluid quarto-figure quarto-figure-left figure-img" width="50"></a></p>
+</figure>
+</div>
+<hr>
+</section>
+<section id="how-to-use-this-tutorial" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="how-to-use-this-tutorial"><span class="header-section-number">1.2</span> How to Use This Tutorial</h2>
+<p>This book is intended to support practical implementation of uncertainty quantification (UQ) methods in model-informed drug development (MIDD).</p>
+<p>The material is organised such that readers may either:</p>
+<ul>
+<li>read the book sequentially from beginning to end;</li>
+<li>focus on individual chapters relevant to a specific application;</li>
+<li>use the tutorial sections as worked examples of the proposed methods.</li>
+</ul>
+<p>Readers who are primarily interested in the theoretical foundations of the methods are encouraged to focus on the Bayesian Hierarchical Meta-Analysis (BHMA) and Probabilistic Sensitivity Analysis (PSA) chapters.</p>
+<p>Readers interested in reproducing the analyses may use the accompanying Quarto (<code>.qmd</code>) files and supporting code directly.</p>
+<section id="relationship-to-the-deliverable" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="relationship-to-the-deliverable"><span class="header-section-number">1.2.1</span> Relationship to the Deliverable</h3>
+<p>This book is intended to be read alongside Deliverable 4 and should not be considered a replacement for the full report.</p>
+<p>The Deliverable describes:</p>
+<ul>
+<li>the methodological development process;</li>
+<li>simulation studies;</li>
+<li>model comparison exercises;</li>
+<li>qualification analyses;</li>
+<li>justification for selecting the final BHMA model.</li>
+</ul>
+<p>In contrast, this book focuses on implementation and reproducibility.</p>
+<p>Specifically, it demonstrates:</p>
+<ul>
+<li>how qualification datasets are assembled;</li>
+<li>how frequentist and Bayesian models are fitted;</li>
+<li>how uncertainty estimates are generated;</li>
+<li>how BHMA and PSA uncertainty are combined;</li>
+<li>how uncertainty intervals can be interpreted for decision-making.</li>
+</ul>
+<p>Readers interested primarily in the scientific rationale and model selection process are encouraged to consult Deliverable 4, while readers seeking to reproduce the methodology may use this book as a practical guide.</p>
+</section>
+<section id="repository-structure" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="repository-structure"><span class="header-section-number">1.2.2</span> Repository Structure</h3>
+<p>The accompanying repository contains:</p>
+<ul>
+<li>Quarto source files;</li>
+<li>R functions;</li>
+<li>Stan models;</li>
+<li>example datasets;</li>
+<li>reproducible workflows.</li>
+</ul>
+<p>Links to relevant scripts are provided throughout the book.</p>
+<hr>
+</section>
+</section>
+<section id="background" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="background"><span class="header-section-number">1.3</span> Background</h2>
+<p>Model-informed drug development (MIDD) plays an increasingly important role in modern regulatory decision-making. Mechanistic models, including physiologically based pharmacokinetic (PBPK) and quantitative systems pharmacology (QSP) models, are routinely used to predict drug exposure, drug-drug interactions (DDIs), and dosing strategies in special populations.</p>
+<p>However, these models are inherently complex and rely on numerous assumptions, experimental measurements, and model parameters. Uncertainty arises from multiple sources, including:</p>
+<ul>
+<li>parameter uncertainty;</li>
+<li>model structure assumptions;</li>
+<li>variability in experimental measurements;</li>
+<li>variability across compounds, studies, and populations.</li>
+</ul>
+<p>A key challenge is that these uncertainties are often not fully characterised or communicated, potentially limiting confidence in model-based decisions.</p>
+<p>The objective of uncertainty quantification (UQ) is therefore not only to estimate uncertainty associated with a prediction, but also to identify and understand the underlying sources of uncertainty and their implications for decision-making.</p>
+<hr>
+</section>
+<section id="model-development-and-qualification" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="model-development-and-qualification"><span class="header-section-number">1.4</span> Model Development and Qualification</h2>
+<p>Before uncertainty can be quantified, a model must first be developed, qualified, and evaluated against relevant data.</p>
+<p>Uncertainty quantification methods such as Bayesian hierarchical meta-analysis (BHMA) and probabilistic sensitivity analysis (PSA) are not intended to replace model development. Rather, they characterise the uncertainty that remains after a model has been established.</p>
+<p>In the context of DDI prediction, model development typically begins with the construction of a mechanistic PBPK model informed by:</p>
+<ul>
+<li>physicochemical properties;</li>
+<li>in vitro metabolism data;</li>
+<li>transporter information;</li>
+<li>clinical pharmacokinetic observations;</li>
+<li>literature-derived information.</li>
+</ul>
+<p>Once developed, the model must be evaluated against a qualification dataset. Such datasets contain studies for which both observed and predicted DDI outcomes are available and serve as the basis for assessing predictive performance.</p>
+<p>The quality of the uncertainty assessment depends directly on the quality and diversity of the qualification dataset. If only a limited number of studies are available, estimates of bias and between-study variability may be highly uncertain. Conversely, large and diverse qualification datasets allow more robust estimation of uncertainty and improve confidence in future predictions.</p>
+<hr>
+</section>
+<section id="uncertainty-quantification" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="uncertainty-quantification"><span class="header-section-number">1.5</span> Uncertainty Quantification</h2>
+<p>Uncertainty quantification provides a structured framework to:</p>
+<ul>
+<li>characterise uncertainty in model inputs and outputs;</li>
+<li>propagate uncertainty through models;</li>
+<li>evaluate predictive reliability;</li>
+<li>support transparent decision-making.</li>
+</ul>
+<p>Two complementary approaches form the foundation of this book.</p>
+<section id="predictive-performance-uncertainty-bhma" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="predictive-performance-uncertainty-bhma"><span class="header-section-number">1.5.1</span> Predictive Performance Uncertainty (BHMA)</h3>
+<p>Bayesian hierarchical meta-analysis (BHMA) quantifies how well model predictions reproduce observed outcomes across multiple qualification studies.</p>
+<p>BHMA captures:</p>
+<ul>
+<li>systematic prediction bias;</li>
+<li>between-study variability;</li>
+<li>predictive uncertainty;</li>
+<li>performance across qualification datasets.</li>
+</ul>
+<p>The resulting uncertainty estimates provide a measure of confidence in future predictions generated using a modelling platform.</p>
+</section>
+<section id="parameter-uncertainty-psa" class="level3" data-number="1.5.2">
+<h3 data-number="1.5.2" class="anchored" data-anchor-id="parameter-uncertainty-psa"><span class="header-section-number">1.5.2</span> Parameter Uncertainty (PSA)</h3>
+<p>Probabilistic sensitivity analysis (PSA) quantifies uncertainty arising from uncertain model inputs.</p>
+<p>Examples include:</p>
+<ul>
+<li>enzyme kinetic parameters;</li>
+<li>binding parameters;</li>
+<li>physiological variables;</li>
+<li>experimental measurements.</li>
+</ul>
+<p>Parameter uncertainty is propagated through a model by repeatedly sampling from parameter distributions and evaluating the resulting predictions.</p>
+<p>PSA therefore provides a complementary perspective on uncertainty by focusing on uncertainty in model inputs rather than uncertainty in model performance.</p>
+<hr>
+</section>
+</section>
+<section id="combining-uncertainty-sources" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="combining-uncertainty-sources"><span class="header-section-number">1.6</span> Combining Uncertainty Sources</h2>
+<p>BHMA and PSA address different components of uncertainty.</p>
+<p>BHMA primarily captures:</p>
+<ul>
+<li>predictive performance uncertainty;</li>
+<li>between-study variability;</li>
+<li>platform-level uncertainty.</li>
+</ul>
+<p>PSA primarily captures:</p>
+<ul>
+<li>parameter uncertainty;</li>
+<li>drug-specific uncertainty.</li>
+</ul>
+<p>Neither approach alone provides a complete picture.</p>
+<p>Combining both sources of uncertainty allows uncertainty estimates to reflect both parameter variability and historical model performance, resulting in a more realistic assessment of predictive confidence.</p>
+<p>The combined use of BHMA and PSA forms the central theme of the workflows presented throughout this book.</p>
+<hr>
+</section>
+<section id="aim-of-this-book" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="aim-of-this-book"><span class="header-section-number">1.7</span> Aim of This Book</h2>
+<p>This book provides:</p>
+<ul>
+<li>an introduction to uncertainty quantification for complex models;</li>
+<li>guidance on qualification dataset development;</li>
+<li>guidance on simulation-study planning;</li>
+<li>practical implementation of BHMA methods;</li>
+<li>practical implementation of PSA methods;</li>
+<li>approaches for combining uncertainty sources;</li>
+<li>recommendations for uncertainty interpretation;</li>
+<li>guidance for regulatory decision-making.</li>
+</ul>
+<p>A strong emphasis is placed on reproducibility, transparency, and practical application in model-informed drug development.</p>
+<hr>
+</section>
+<section id="structure-of-the-book" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="structure-of-the-book"><span class="header-section-number">1.8</span> Structure of the Book</h2>
+<p>The book is organised into four methodological chapters followed by a concluding chapter.</p>
+<section id="chapter-2-data-management-and-simulation-study-planning" class="level3" data-number="1.8.1">
+<h3 data-number="1.8.1" class="anchored" data-anchor-id="chapter-2-data-management-and-simulation-study-planning"><span class="header-section-number">1.8.1</span> Chapter 2: Data Management and Simulation Study Planning</h3>
+<p>This chapter describes:</p>
+<ul>
+<li>qualification datasets;</li>
+<li>context of use;</li>
+<li>inhibitor classifications;</li>
+<li>candidate covariates;</li>
+<li>simulation-study planning;</li>
+<li>validation dataset generation.</li>
+</ul>
+</section>
+<section id="chapter-3-bayesian-hierarchical-meta-analysis" class="level3" data-number="1.8.2">
+<h3 data-number="1.8.2" class="anchored" data-anchor-id="chapter-3-bayesian-hierarchical-meta-analysis"><span class="header-section-number">1.8.2</span> Chapter 3: Bayesian Hierarchical Meta-Analysis</h3>
+<p>This chapter introduces:</p>
+<ul>
+<li>BHMA theory;</li>
+<li>prior specification;</li>
+<li>model development;</li>
+<li>frequentist and Bayesian implementations;</li>
+<li>diagnostics;</li>
+<li>parameter interpretation;</li>
+<li>posterior predictive checks.</li>
+</ul>
+</section>
+<section id="chapter-4-probabilistic-sensitivity-analysis" class="level3" data-number="1.8.3">
+<h3 data-number="1.8.3" class="anchored" data-anchor-id="chapter-4-probabilistic-sensitivity-analysis"><span class="header-section-number">1.8.3</span> Chapter 4: Probabilistic Sensitivity Analysis</h3>
+<p>This chapter introduces:</p>
+<ul>
+<li>PSA theory;</li>
+<li>parameter-distribution selection;</li>
+<li>PSA implementation;</li>
+<li>uncertainty propagation;</li>
+<li>combining PSA and BHMA uncertainty;</li>
+<li>uncertainty interval comparisons.</li>
+</ul>
+</section>
+<section id="chapter-5-conclusions" class="level3" data-number="1.8.4">
+<h3 data-number="1.8.4" class="anchored" data-anchor-id="chapter-5-conclusions"><span class="header-section-number">1.8.4</span> Chapter 5: Conclusions</h3>
+<p>The final chapter discusses:</p>
+<ul>
+<li>interpretation of uncertainty intervals;</li>
+<li>exposure-response considerations;</li>
+<li>regulatory decision-making;</li>
+<li>key lessons learned from the CONFIRMS framework.</li>
+</ul>
+<p>Together, these chapters provide a practical framework for assessing, communicating, and applying uncertainty in model-informed drug development.</p>
 
 
+</section>
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -604,8 +829,8 @@ ul.task-list li input[type="checkbox"] {
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./chapters/01-introduction.html" class="pagination-link" aria-label="Introduction">
-        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./chapters/02-data-management.html" class="pagination-link" aria-label="Qualification Data and Simulation Study Planning">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Qualification Data and Simulation Study Planning</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

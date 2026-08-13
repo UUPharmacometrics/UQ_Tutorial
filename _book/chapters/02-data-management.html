@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2&nbsp; Introduction – Uncertainty Quantification for Complex Models</title>
+<title>2&nbsp; Qualification Data and Simulation Study Planning – Tutorial: Uncertainty Quantification for Complex Models</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -33,7 +33,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/11-bhma.html" rel="next">
+<link href="../chapters/03-bhma.html" rel="next">
 <link href="../index.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -85,7 +85,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-introduction.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/02-data-management.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Qualification Data and Simulation Study Planning</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -100,7 +100,7 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Uncertainty Quantification for Complex Models</a> 
+      <a href="../">Tutorial: Uncertainty Quantification for Complex Models</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -113,37 +113,31 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Uncertainty Quantification Book</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  <a href="../chapters/02-data-management.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Qualification Data and Simulation Study Planning</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/11-bhma.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/03-bhma.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bayesian Hierarchical Meta-Analysis (BHMA)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12-psa.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/04-psa.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Probabilistic Sensitivity Analysis (PSA)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/13-plots.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Visualization of Uncertainty</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/30-tutorial-ddi.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tutorial: Drug–Drug Interaction (DDI) Case Study</span></span></a>
+  <a href="../chapters/05-conclusions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Conclusions</span></span></a>
   </div>
 </li>
     </ul>
@@ -156,20 +150,23 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background"><span class="header-section-number">2.1</span> Background</a></li>
-  <li><a href="#model-development-and-qualification" id="toc-model-development-and-qualification" class="nav-link" data-scroll-target="#model-development-and-qualification"><span class="header-section-number">2.2</span> Model development and qualification</a></li>
-  <li><a href="#qualification-datasets" id="toc-qualification-datasets" class="nav-link" data-scroll-target="#qualification-datasets"><span class="header-section-number">2.3</span> Qualification datasets</a></li>
-  <li><a href="#inhibitor-strength" id="toc-inhibitor-strength" class="nav-link" data-scroll-target="#inhibitor-strength"><span class="header-section-number">2.4</span> Inhibitor strength</a></li>
-  <li><a href="#mechanism-of-inhibition" id="toc-mechanism-of-inhibition" class="nav-link" data-scroll-target="#mechanism-of-inhibition"><span class="header-section-number">2.5</span> Mechanism of inhibition</a></li>
-  <li><a href="#study-characteristics-and-potential-covariates" id="toc-study-characteristics-and-potential-covariates" class="nav-link" data-scroll-target="#study-characteristics-and-potential-covariates"><span class="header-section-number">2.6</span> Study characteristics and potential covariates</a></li>
-  <li><a href="#uncertainty-quantification" id="toc-uncertainty-quantification" class="nav-link" data-scroll-target="#uncertainty-quantification"><span class="header-section-number">2.7</span> Uncertainty quantification</a>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">2.1</span> Overview</a></li>
+  <li><a href="#qualification-datasets" id="toc-qualification-datasets" class="nav-link" data-scroll-target="#qualification-datasets"><span class="header-section-number">2.2</span> Qualification Datasets</a></li>
+  <li><a href="#context-of-use" id="toc-context-of-use" class="nav-link" data-scroll-target="#context-of-use"><span class="header-section-number">2.3</span> Context of Use</a></li>
+  <li><a href="#inhibitor-strength" id="toc-inhibitor-strength" class="nav-link" data-scroll-target="#inhibitor-strength"><span class="header-section-number">2.4</span> Inhibitor Strength</a>
   <ul class="collapse">
-  <li><a href="#predictive-performance-uncertainty-bhma" id="toc-predictive-performance-uncertainty-bhma" class="nav-link" data-scroll-target="#predictive-performance-uncertainty-bhma"><span class="header-section-number">2.7.1</span> Predictive performance uncertainty (BHMA)</a></li>
-  <li><a href="#parameter-uncertainty-psa" id="toc-parameter-uncertainty-psa" class="nav-link" data-scroll-target="#parameter-uncertainty-psa"><span class="header-section-number">2.7.2</span> Parameter uncertainty (PSA)</a></li>
+  <li><a href="#type-of-inhibitor-tin" id="toc-type-of-inhibitor-tin" class="nav-link" data-scroll-target="#type-of-inhibitor-tin"><span class="header-section-number">2.4.1</span> Type of Inhibitor (TIN)</a></li>
   </ul></li>
-  <li><a href="#combining-uncertainty-sources" id="toc-combining-uncertainty-sources" class="nav-link" data-scroll-target="#combining-uncertainty-sources"><span class="header-section-number">2.8</span> Combining uncertainty sources</a></li>
-  <li><a href="#aim-of-this-book" id="toc-aim-of-this-book" class="nav-link" data-scroll-target="#aim-of-this-book"><span class="header-section-number">2.9</span> Aim of this book</a></li>
-  <li><a href="#structure-of-the-book" id="toc-structure-of-the-book" class="nav-link" data-scroll-target="#structure-of-the-book"><span class="header-section-number">2.10</span> Structure of the book</a></li>
+  <li><a href="#mechanism-of-inhibition" id="toc-mechanism-of-inhibition" class="nav-link" data-scroll-target="#mechanism-of-inhibition"><span class="header-section-number">2.5</span> Mechanism of Inhibition</a></li>
+  <li><a href="#study-characteristics-and-potential-covariates" id="toc-study-characteristics-and-potential-covariates" class="nav-link" data-scroll-target="#study-characteristics-and-potential-covariates"><span class="header-section-number">2.6</span> Study Characteristics and Potential Covariates</a></li>
+  <li><a href="#simulation-studies" id="toc-simulation-studies" class="nav-link" data-scroll-target="#simulation-studies"><span class="header-section-number">2.7</span> Simulation Studies</a>
+  <ul class="collapse">
+  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings"><span class="header-section-number">2.7.1</span> Key Findings</a></li>
+  </ul></li>
+  <li><a href="#validation-datasets" id="toc-validation-datasets" class="nav-link" data-scroll-target="#validation-datasets"><span class="header-section-number">2.8</span> Validation Datasets</a>
+  <ul class="collapse">
+  <li><a href="#example-qualification-dataset" id="toc-example-qualification-dataset" class="nav-link" data-scroll-target="#example-qualification-dataset"><span class="header-section-number">2.8.1</span> Example Qualification Dataset</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -178,7 +175,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></h1>
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Qualification Data and Simulation Study Planning</span></h1>
 </div>
 
 
@@ -195,37 +192,22 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="background" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="background"><span class="header-section-number">2.1</span> Background</h2>
-<p>Model-informed drug development (MIDD) plays an increasingly important role in modern regulatory decision-making. Mechanistic models, including physiologically based pharmacokinetic (PBPK) and quantitative systems pharmacology (QSP) models, are routinely used to predict drug exposure, drug–drug interactions (DDIs), and dosing strategies in special populations.</p>
-<p>However, these models are complex and rely on numerous assumptions, experimental measurements, and model parameters. Uncertainty arises from multiple sources, including:</p>
+<section id="overview" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">2.1</span> Overview</h2>
+<p>Before uncertainty can be quantified, an appropriate qualification dataset must be assembled and the context of use clearly defined.</p>
+<p>The objective of this chapter is to describe:</p>
 <ul>
-<li>Parameter uncertainty (e.g.&nbsp;enzyme kinetic parameters)</li>
-<li>Model structure assumptions</li>
-<li>Variability in experimental measurements</li>
-<li>Variability across compounds, studies, and populations</li>
+<li>qualification datasets;</li>
+<li>context of use;</li>
+<li>candidate covariates;</li>
+<li>simulation-study planning;</li>
+<li>validation dataset generation.</li>
 </ul>
-<p>A key challenge is that these uncertainties are often not fully characterised or communicated, potentially limiting confidence in model-based decisions.</p>
-<p>The objective of uncertainty quantification (UQ) is therefore not only to estimate the uncertainty associated with a prediction, but also to identify and understand the underlying sources of uncertainty and their implications for decision-making.</p>
+<p>These components form the foundation for the Bayesian hierarchical meta-analysis (BHMA) and probabilistic sensitivity analysis (PSA) approaches presented in subsequent chapters.</p>
 <hr>
 </section>
-<section id="model-development-and-qualification" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="model-development-and-qualification"><span class="header-section-number">2.2</span> Model development and qualification</h2>
-<p>Before uncertainty can be quantified, a model must first be developed, qualified, and evaluated against relevant data. Uncertainty quantification methods such as Bayesian hierarchical meta-analysis (BHMA) and probabilistic sensitivity analysis (PSA) are not intended to replace model development; rather, they characterise the uncertainty that remains after a model has been established.</p>
-<p>In the context of DDI prediction, model development typically begins with the construction of a mechanistic PBPK model informed by:</p>
-<ul>
-<li>Physicochemical properties</li>
-<li>In vitro metabolism data</li>
-<li>Transporter information</li>
-<li>Clinical pharmacokinetic observations</li>
-<li>Literature-derived information</li>
-</ul>
-<p>Once developed, the model must be evaluated against a qualification dataset. Such datasets contain studies for which both observed and predicted DDI outcomes are available and serve as the basis for assessing predictive performance.</p>
-<p>The quality of the uncertainty assessment depends directly on the quality and diversity of the qualification dataset. If only a limited number of studies are available, estimates of bias and between-study variability may be highly uncertain. Conversely, large and diverse qualification datasets allow more robust estimation of uncertainty and improve confidence in future predictions.</p>
-<hr>
-</section>
-<section id="qualification-datasets" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="qualification-datasets"><span class="header-section-number">2.3</span> Qualification datasets</h2>
+<section id="qualification-datasets" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="qualification-datasets"><span class="header-section-number">2.2</span> Qualification Datasets</h2>
 <p>Qualification datasets form the foundation of the uncertainty assessment workflow described in this book.</p>
 <p>For each study, relevant information may include:</p>
 <ul>
@@ -244,8 +226,17 @@ ul.task-list li input[type="checkbox"] {
 <p>The workflow adopted throughout this book therefore begins by defining and evaluating the qualification dataset before applying formal uncertainty quantification methods.</p>
 <hr>
 </section>
+<section id="context-of-use" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="context-of-use"><span class="header-section-number">2.3</span> Context of Use</h2>
+<p>The context of use (CoU) defines the scientific question that the model is intended to address.</p>
+<p>In this tutorial, the primary objective is to predict changes in exposure of the victim drug following co-administration with an inhibitor.</p>
+<p>Consequently, qualification focuses on the ability of the modelling platform to predict victim-drug exposure changes across a range of inhibitor strengths and inhibition mechanisms.</p>
+<p>The resulting uncertainty intervals should therefore be interpreted in the context of predictions for the victim drug rather than the inhibitor itself.</p>
+<p>As always, the appropriate context of use must be defined before model qualification and uncertainty quantification are performed.</p>
+<hr>
+</section>
 <section id="inhibitor-strength" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="inhibitor-strength"><span class="header-section-number">2.4</span> Inhibitor strength</h2>
+<h2 data-number="2.4" class="anchored" data-anchor-id="inhibitor-strength"><span class="header-section-number">2.4</span> Inhibitor Strength</h2>
 <p>A particularly important characteristic in DDI prediction is inhibitor strength.</p>
 <p>Regulatory guidance commonly distinguishes:</p>
 <ul>
@@ -254,13 +245,37 @@ ul.task-list li input[type="checkbox"] {
 <li>Weak inhibitors</li>
 </ul>
 <p>These categories reflect the expected magnitude of enzyme inhibition and are associated with differing clinical risks.</p>
-<p>From a modelling perspective, predictive performance may vary across inhibitor strength categories. For example, a modelling platform may predict weak interactions accurately while exhibiting larger uncertainty for strong inhibitors.</p>
+<p>From a modelling perspective, predictive performance may vary across inhibitor strength categories.</p>
 <p>For this reason, qualification datasets should ideally include studies covering a broad range of inhibitor strengths.</p>
-<p>Exploring uncertainty separately for strong, moderate, and weak inhibitors may also help identify situations where model predictions are more or less reliable.</p>
+<section id="type-of-inhibitor-tin" class="level3" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="type-of-inhibitor-tin"><span class="header-section-number">2.4.1</span> Type of Inhibitor (TIN)</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>TIN</th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Strong inhibitor</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Moderate inhibitor</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Weak inhibitor</td>
+</tr>
+</tbody>
+</table>
 <hr>
 </section>
+</section>
 <section id="mechanism-of-inhibition" class="level2" data-number="2.5">
-<h2 data-number="2.5" class="anchored" data-anchor-id="mechanism-of-inhibition"><span class="header-section-number">2.5</span> Mechanism of inhibition</h2>
+<h2 data-number="2.5" class="anchored" data-anchor-id="mechanism-of-inhibition"><span class="header-section-number">2.5</span> Mechanism of Inhibition</h2>
 <p>The mechanism through which an inhibitor acts may also influence model performance and uncertainty.</p>
 <p>Common mechanisms include:</p>
 <ul>
@@ -269,14 +284,16 @@ ul.task-list li input[type="checkbox"] {
 <li>Mixed inhibition</li>
 <li>Mechanism-based inhibition (MBI)</li>
 </ul>
-<p>Competitive inhibition is typically characterised by reversible competition between substrate and inhibitor molecules. In contrast, mechanism-based inhibition often results in time-dependent inactivation of enzymes and may produce larger or more persistent DDIs.</p>
+<p>Competitive inhibition is typically characterised by reversible competition between substrate and inhibitor molecules.</p>
+<p>In contrast, mechanism-based inhibition often results in time-dependent inactivation of enzymes and may produce larger or more persistent DDIs.</p>
 <p>Because these mechanisms can differ substantially in both biology and model complexity, inhibition mechanism represents a potentially important source of variability in predictive performance.</p>
 <p>Consequently, inhibition mechanism may be considered as a candidate covariate when exploring sources of uncertainty using BHMA.</p>
 <hr>
 </section>
 <section id="study-characteristics-and-potential-covariates" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="study-characteristics-and-potential-covariates"><span class="header-section-number">2.6</span> Study characteristics and potential covariates</h2>
-<p>Model performance may depend on a range of study-level and compound-level characteristics. These variables may explain part of the variability observed between studies and thus represent potential covariates in BHMA models.</p>
+<h2 data-number="2.6" class="anchored" data-anchor-id="study-characteristics-and-potential-covariates"><span class="header-section-number">2.6</span> Study Characteristics and Potential Covariates</h2>
+<p>Model performance may depend on a range of study-level and compound-level characteristics.</p>
+<p>These variables may explain part of the variability observed between studies and thus represent potential covariates in BHMA models.</p>
 <p>Examples include:</p>
 <ul>
 <li>Inhibitor strength</li>
@@ -296,105 +313,53 @@ ul.task-list li input[type="checkbox"] {
 <li>Number of available studies</li>
 <li>Intended model complexity</li>
 </ul>
-<p>When validation datasets are limited, overly complex models may increase uncertainty rather than reduce it. For this reason, the tutorial in this book focuses primarily on a baseline BHMA model without covariates, while highlighting opportunities for future extensions.</p>
+<p>When validation datasets are limited, overly complex models may increase uncertainty rather than reduce it.</p>
 <hr>
 </section>
-<section id="uncertainty-quantification" class="level2" data-number="2.7">
-<h2 data-number="2.7" class="anchored" data-anchor-id="uncertainty-quantification"><span class="header-section-number">2.7</span> Uncertainty quantification</h2>
-<p>Uncertainty quantification (UQ) provides a structured framework to:</p>
+<section id="simulation-studies" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="simulation-studies"><span class="header-section-number">2.7</span> Simulation Studies</h2>
+<p>Simulation studies were used during development of the uncertainty quantification framework to evaluate:</p>
 <ul>
-<li>Characterise uncertainty in model inputs and outputs</li>
-<li>Propagate uncertainty through models</li>
-<li>Evaluate predictive reliability</li>
-<li>Support transparent decision-making</li>
+<li>Bias</li>
+<li>Precision</li>
+<li>Coverage</li>
+<li>Prior sensitivity</li>
+<li>Impact of qualification dataset size</li>
 </ul>
-<p>Two complementary approaches form the foundation of this book.</p>
-<section id="predictive-performance-uncertainty-bhma" class="level3" data-number="2.7.1">
-<h3 data-number="2.7.1" class="anchored" data-anchor-id="predictive-performance-uncertainty-bhma"><span class="header-section-number">2.7.1</span> Predictive performance uncertainty (BHMA)</h3>
-<p>Bayesian hierarchical meta-analysis (BHMA) quantifies how well model predictions reproduce observed outcomes across multiple studies.</p>
-<p>BHMA captures:</p>
+<p>Simulation studies provide a controlled environment in which the true parameter values are known and statistical properties of candidate methods can be evaluated.</p>
+<section id="key-findings" class="level3" data-number="2.7.1">
+<h3 data-number="2.7.1" class="anchored" data-anchor-id="key-findings"><span class="header-section-number">2.7.1</span> Key Findings</h3>
+<p>The simulation studies demonstrated that:</p>
 <ul>
-<li>Systematic bias</li>
-<li>Between-study variability</li>
-<li>Predictive uncertainty</li>
-<li>Performance across qualification datasets</li>
+<li>Prior influence decreases as the number of validation studies increases.</li>
+<li>Variability estimates are more sensitive to prior assumptions than bias estimates.</li>
+<li>Predictive intervals become more stable as qualification datasets grow.</li>
+<li>Larger qualification datasets result in more robust uncertainty estimates.</li>
 </ul>
-<p>The resulting uncertainty estimates provide a measure of confidence in future predictions generated using the modelling platform.</p>
-</section>
-<section id="parameter-uncertainty-psa" class="level3" data-number="2.7.2">
-<h3 data-number="2.7.2" class="anchored" data-anchor-id="parameter-uncertainty-psa"><span class="header-section-number">2.7.2</span> Parameter uncertainty (PSA)</h3>
-<p>Probabilistic sensitivity analysis (PSA) quantifies uncertainty arising from uncertain model inputs.</p>
-<p>Examples include:</p>
-<ul>
-<li>Enzyme kinetic parameters</li>
-<li>Binding parameters</li>
-<li>Physiological variables</li>
-<li>Experimental measurements</li>
-</ul>
-<p>Parameter uncertainty is propagated through the model by repeatedly sampling input parameter distributions and evaluating resulting predictions.</p>
-<p>PSA therefore provides a complementary view of uncertainty by focusing on parameter variability rather than predictive performance.</p>
+<p>These findings informed both model development and selection of the final BHMA framework.</p>
+<p>Detailed simulation results are reported in Deliverable 4.</p>
 <hr>
 </section>
 </section>
-<section id="combining-uncertainty-sources" class="level2" data-number="2.8">
-<h2 data-number="2.8" class="anchored" data-anchor-id="combining-uncertainty-sources"><span class="header-section-number">2.8</span> Combining uncertainty sources</h2>
-<p>BHMA and PSA address different components of uncertainty.</p>
-<p>BHMA primarily captures:</p>
+<section id="validation-datasets" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="validation-datasets"><span class="header-section-number">2.8</span> Validation Datasets</h2>
+<p>In practice, qualification datasets originate from:</p>
 <ul>
-<li>Predictive performance uncertainty</li>
-<li>Between-study variability</li>
-<li>Platform-level uncertainty</li>
+<li>Clinical DDI studies</li>
+<li>SimCYP simulations</li>
 </ul>
-<p>PSA primarily captures:</p>
-<ul>
-<li>Parameter uncertainty</li>
-<li>Drug-specific uncertainty</li>
-</ul>
-<p>Neither approach alone provides a complete picture.</p>
-<p>Combining both sources of uncertainty allows uncertainty estimates to reflect both parameter variability and historical model performance, resulting in a more realistic assessment of predictive confidence.</p>
-<p>This combined framework forms the central theme of the tutorial presented in this book.</p>
-<hr>
-</section>
-<section id="aim-of-this-book" class="level2" data-number="2.9">
-<h2 data-number="2.9" class="anchored" data-anchor-id="aim-of-this-book"><span class="header-section-number">2.9</span> Aim of this book</h2>
-<p>This book provides:</p>
-<ul>
-<li>An introduction to uncertainty quantification for complex models</li>
-<li>Guidance on model development and qualification</li>
-<li>Reproducible workflows in R and Stan</li>
-<li>Practical implementation of BHMA and PSA methods</li>
-<li>A complete DDI-focused tutorial</li>
-<li>Recommendations for uncertainty interpretation</li>
-<li>Guidance for regulatory decision-making</li>
-</ul>
-<p>The tutorial component demonstrates a complete workflow beginning with the construction of a qualification dataset and continuing through model evaluation, uncertainty quantification, uncertainty propagation, and regulatory interpretation.</p>
-<hr>
-</section>
-<section id="structure-of-the-book" class="level2" data-number="2.10">
-<h2 data-number="2.10" class="anchored" data-anchor-id="structure-of-the-book"><span class="header-section-number">2.10</span> Structure of the book</h2>
-<p>The book is organised into three major components:</p>
-<ol type="1">
-<li><strong>Concepts and methodology</strong>
-<ul>
-<li>Model qualification</li>
-<li>Bayesian hierarchical meta-analysis</li>
-<li>Probabilistic sensitivity analysis</li>
-</ul></li>
-<li><strong>Practical tutorials</strong>
-<ul>
-<li>DDI case study</li>
-<li>End-to-end uncertainty workflows</li>
-</ul></li>
-<li><strong>Toolkit implementation</strong>
-<ul>
-<li>R package functions</li>
-<li>Stan models</li>
-<li>Reproducible examples</li>
-</ul></li>
-</ol>
-<p>Together, these components provide a complete framework for assessing and communicating uncertainty in model-informed drug development applications.</p>
+<p>A qualification exercise requires both observed and predicted outcomes so that predictive performance may be evaluated.</p>
+<p>For demonstration purposes, the remainder of this book uses simulated validation datasets.</p>
+<section id="example-qualification-dataset" class="level3" data-number="2.8.1">
+<h3 data-number="2.8.1" class="anchored" data-anchor-id="example-qualification-dataset"><span class="header-section-number">2.8.1</span> Example Qualification Dataset</h3>
+<p>library(tidyverse)</p>
+<p>source( “../code/simulation/generate_validation_data_model_F.R” )</p>
+<p>set.seed(123)</p>
+<p>data &lt;- generate_validation_data_model_F( n_studies = 50, n_sub = 15 )</p>
+<p>head(data)</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -800,12 +765,12 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../index.html" class="pagination-link" aria-label="Uncertainty Quantification Book">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Uncertainty Quantification Book</span></span>
+      <a href="../index.html" class="pagination-link" aria-label="Introduction">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/11-bhma.html" class="pagination-link" aria-label="Bayesian Hierarchical Meta-Analysis (BHMA)">
+      <a href="../chapters/03-bhma.html" class="pagination-link" aria-label="Bayesian Hierarchical Meta-Analysis (BHMA)">
         <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bayesian Hierarchical Meta-Analysis (BHMA)</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>

@@ -1,45 +1,124 @@
+[![](githublogo.png){fig-align="left"
+width="500"}](https://github.com/UUPharmacometrics/UQ_Tutorial)
+
 # Introduction
+
+## Authors
+
+This tutorial and accompanying toolkit were developed as part of the CONFIRMS project.
+
+^1^Gustaf Wellhagen, ^1^Niels Hendrickx, ^2^Robin Svensson, ^1^Xiaomei Chen & ^1^Andrew Hooker for
+the CONFIRMS Consortium
+
+^1^Department of Pharmacy, Uppsala University, Uppsala, Sweden
+
+^2^Swedish Medical Products Agency, Uppsala, Sweden
+
+[![](uu-logo-red.svg){fig-align="left"
+width="50"}](https://www.uu.se/en/department/pharmacy/research/pharmacometrics)
+
+----------------------------------------------------------------------------------------------------
+
+## How to Use This Tutorial
+
+This book is intended to support practical implementation of uncertainty quantification (UQ) methods
+in model-informed drug development (MIDD).
+
+The material is organised such that readers may either:
+
+-   read the book sequentially from beginning to end;
+-   focus on individual chapters relevant to a specific application;
+-   use the tutorial sections as worked examples of the proposed methods.
+
+Readers who are primarily interested in the theoretical foundations of the methods are encouraged to
+focus on the Bayesian Hierarchical Meta-Analysis (BHMA) and Probabilistic Sensitivity Analysis (PSA)
+chapters.
+
+Readers interested in reproducing the analyses may use the accompanying Quarto (`.qmd`) files and
+supporting code directly.
+
+### Relationship to the Deliverable
+
+This book is intended to be read alongside Deliverable 4 and should not be considered a replacement
+for the full report.
+
+The Deliverable describes:
+
+-   the methodological development process;
+-   simulation studies;
+-   model comparison exercises;
+-   qualification analyses;
+-   justification for selecting the final BHMA model.
+
+In contrast, this book focuses on implementation and reproducibility.
+
+Specifically, it demonstrates:
+
+-   how qualification datasets are assembled;
+-   how frequentist and Bayesian models are fitted;
+-   how uncertainty estimates are generated;
+-   how BHMA and PSA uncertainty are combined;
+-   how uncertainty intervals can be interpreted for decision-making.
+
+Readers interested primarily in the scientific rationale and model selection process are encouraged
+to consult Deliverable 4, while readers seeking to reproduce the methodology may use this book as a
+practical guide.
+
+### Repository Structure
+
+The accompanying repository contains:
+
+-   Quarto source files;
+-   R functions;
+-   Stan models;
+-   example datasets;
+-   reproducible workflows.
+
+Links to relevant scripts are provided throughout the book.
+
+----------------------------------------------------------------------------------------------------
 
 ## Background
 
 Model-informed drug development (MIDD) plays an increasingly important role in modern regulatory
 decision-making. Mechanistic models, including physiologically based pharmacokinetic (PBPK) and
 quantitative systems pharmacology (QSP) models, are routinely used to predict drug exposure,
-drug–drug interactions (DDIs), and dosing strategies in special populations.
+drug-drug interactions (DDIs), and dosing strategies in special populations.
 
-However, these models are complex and rely on numerous assumptions, experimental measurements, and
-model parameters. Uncertainty arises from multiple sources, including:
+However, these models are inherently complex and rely on numerous assumptions, experimental
+measurements, and model parameters. Uncertainty arises from multiple sources, including:
 
--   Parameter uncertainty (e.g. enzyme kinetic parameters)
--   Model structure assumptions
--   Variability in experimental measurements
--   Variability across compounds, studies, and populations
+-   parameter uncertainty;
+-   model structure assumptions;
+-   variability in experimental measurements;
+-   variability across compounds, studies, and populations.
 
 A key challenge is that these uncertainties are often not fully characterised or communicated,
 potentially limiting confidence in model-based decisions.
 
-The objective of uncertainty quantification (UQ) is therefore not only to estimate the uncertainty
+The objective of uncertainty quantification (UQ) is therefore not only to estimate uncertainty
 associated with a prediction, but also to identify and understand the underlying sources of
 uncertainty and their implications for decision-making.
 
 ----------------------------------------------------------------------------------------------------
 
-## Model development and qualification
+## Model Development and Qualification
 
 Before uncertainty can be quantified, a model must first be developed, qualified, and evaluated
-against relevant data. Uncertainty quantification methods such as Bayesian hierarchical
-meta-analysis (BHMA) and probabilistic sensitivity analysis (PSA) are not intended to replace model
-development; rather, they characterise the uncertainty that remains after a model has been
-established.
+against relevant data.
+
+Uncertainty quantification methods such as Bayesian hierarchical meta-analysis (BHMA) and
+probabilistic sensitivity analysis (PSA) are not intended to replace model development. Rather, they
+characterise the uncertainty that remains after a model has been established.
 
 In the context of DDI prediction, model development typically begins with the construction of a
 mechanistic PBPK model informed by:
 
--   Physicochemical properties
--   In vitro metabolism data
--   Transporter information
--   Clinical pharmacokinetic observations
--   Literature-derived information
+-   physicochemical properties;
+-   in vitro metabolism data;
+-   transporter information;
+-   clinical pharmacokinetic observations;
+-   literature-derived information.
 
 Once developed, the model must be evaluated against a qualification dataset. Such datasets contain
 studies for which both observed and predicted DDI outcomes are available and serve as the basis for
@@ -52,170 +131,65 @@ datasets allow more robust estimation of uncertainty and improve confidence in f
 
 ----------------------------------------------------------------------------------------------------
 
-## Qualification datasets
+## Uncertainty Quantification
 
-Qualification datasets form the foundation of the uncertainty assessment workflow described in this
-book.
+Uncertainty quantification provides a structured framework to:
 
-For each study, relevant information may include:
-
--   Study identifier
--   Victim drug
--   Perpetrator drug
--   Observed GMR
--   Predicted GMR
--   Number of study participants
--   Dosing regimen
--   Population characteristics
--   Mechanism of inhibition
--   Inhibitor strength category
-
-These data provide the basis for estimating model bias and predictive variability using Bayesian
-hierarchical approaches.
-
-The workflow adopted throughout this book therefore begins by defining and evaluating the
-qualification dataset before applying formal uncertainty quantification methods.
-
-----------------------------------------------------------------------------------------------------
-
-## Inhibitor strength
-
-A particularly important characteristic in DDI prediction is inhibitor strength.
-
-Regulatory guidance commonly distinguishes:
-
--   Strong inhibitors
--   Moderate inhibitors
--   Weak inhibitors
-
-These categories reflect the expected magnitude of enzyme inhibition and are associated with
-differing clinical risks.
-
-From a modelling perspective, predictive performance may vary across inhibitor strength categories.
-For example, a modelling platform may predict weak interactions accurately while exhibiting larger
-uncertainty for strong inhibitors.
-
-For this reason, qualification datasets should ideally include studies covering a broad range of
-inhibitor strengths.
-
-Exploring uncertainty separately for strong, moderate, and weak inhibitors may also help identify
-situations where model predictions are more or less reliable.
-
-----------------------------------------------------------------------------------------------------
-
-## Mechanism of inhibition
-
-The mechanism through which an inhibitor acts may also influence model performance and uncertainty.
-
-Common mechanisms include:
-
--   Competitive inhibition
--   Non-competitive inhibition
--   Mixed inhibition
--   Mechanism-based inhibition (MBI)
-
-Competitive inhibition is typically characterised by reversible competition between substrate and
-inhibitor molecules. In contrast, mechanism-based inhibition often results in time-dependent
-inactivation of enzymes and may produce larger or more persistent DDIs.
-
-Because these mechanisms can differ substantially in both biology and model complexity, inhibition
-mechanism represents a potentially important source of variability in predictive performance.
-
-Consequently, inhibition mechanism may be considered as a candidate covariate when exploring sources
-of uncertainty using BHMA.
-
-----------------------------------------------------------------------------------------------------
-
-## Study characteristics and potential covariates
-
-Model performance may depend on a range of study-level and compound-level characteristics. These
-variables may explain part of the variability observed between studies and thus represent potential
-covariates in BHMA models.
-
-Examples include:
-
--   Inhibitor strength
--   Inhibition mechanism
--   CYP enzyme involved
--   Victim drug characteristics
--   Perpetrator drug characteristics
--   Dosing regimen
--   Study design
--   Population characteristics
--   DDI magnitude
-
-The inclusion of covariates should be guided by:
-
--   Biological plausibility
--   Availability of data
--   Number of available studies
--   Intended model complexity
-
-When validation datasets are limited, overly complex models may increase uncertainty rather than
-reduce it. For this reason, the tutorial in this book focuses primarily on a baseline BHMA model
-without covariates, while highlighting opportunities for future extensions.
-
-----------------------------------------------------------------------------------------------------
-
-## Uncertainty quantification
-
-Uncertainty quantification (UQ) provides a structured framework to:
-
--   Characterise uncertainty in model inputs and outputs
--   Propagate uncertainty through models
--   Evaluate predictive reliability
--   Support transparent decision-making
+-   characterise uncertainty in model inputs and outputs;
+-   propagate uncertainty through models;
+-   evaluate predictive reliability;
+-   support transparent decision-making.
 
 Two complementary approaches form the foundation of this book.
 
-### Predictive performance uncertainty (BHMA)
+### Predictive Performance Uncertainty (BHMA)
 
 Bayesian hierarchical meta-analysis (BHMA) quantifies how well model predictions reproduce observed
-outcomes across multiple studies.
+outcomes across multiple qualification studies.
 
 BHMA captures:
 
--   Systematic bias
--   Between-study variability
--   Predictive uncertainty
--   Performance across qualification datasets
+-   systematic prediction bias;
+-   between-study variability;
+-   predictive uncertainty;
+-   performance across qualification datasets.
 
 The resulting uncertainty estimates provide a measure of confidence in future predictions generated
-using the modelling platform.
+using a modelling platform.
 
-### Parameter uncertainty (PSA)
+### Parameter Uncertainty (PSA)
 
 Probabilistic sensitivity analysis (PSA) quantifies uncertainty arising from uncertain model inputs.
 
 Examples include:
 
--   Enzyme kinetic parameters
--   Binding parameters
--   Physiological variables
--   Experimental measurements
+-   enzyme kinetic parameters;
+-   binding parameters;
+-   physiological variables;
+-   experimental measurements.
 
-Parameter uncertainty is propagated through the model by repeatedly sampling input parameter
-distributions and evaluating resulting predictions.
+Parameter uncertainty is propagated through a model by repeatedly sampling from parameter
+distributions and evaluating the resulting predictions.
 
-PSA therefore provides a complementary view of uncertainty by focusing on parameter variability
-rather than predictive performance.
+PSA therefore provides a complementary perspective on uncertainty by focusing on uncertainty in
+model inputs rather than uncertainty in model performance.
 
 ----------------------------------------------------------------------------------------------------
 
-## Combining uncertainty sources
+## Combining Uncertainty Sources
 
 BHMA and PSA address different components of uncertainty.
 
 BHMA primarily captures:
 
--   Predictive performance uncertainty
--   Between-study variability
--   Platform-level uncertainty
+-   predictive performance uncertainty;
+-   between-study variability;
+-   platform-level uncertainty.
 
 PSA primarily captures:
 
--   Parameter uncertainty
--   Drug-specific uncertainty
+-   parameter uncertainty;
+-   drug-specific uncertainty.
 
 Neither approach alone provides a complete picture.
 
@@ -223,43 +197,75 @@ Combining both sources of uncertainty allows uncertainty estimates to reflect bo
 variability and historical model performance, resulting in a more realistic assessment of predictive
 confidence.
 
-This combined framework forms the central theme of the tutorial presented in this book.
+The combined use of BHMA and PSA forms the central theme of the workflows presented throughout this
+book.
 
 ----------------------------------------------------------------------------------------------------
 
-## Aim of this book
+## Aim of This Book
 
 This book provides:
 
--   An introduction to uncertainty quantification for complex models
--   Guidance on model development and qualification
--   Reproducible workflows in R and Stan
--   Practical implementation of BHMA and PSA methods
--   A complete DDI-focused tutorial
--   Recommendations for uncertainty interpretation
--   Guidance for regulatory decision-making
+-   an introduction to uncertainty quantification for complex models;
+-   guidance on qualification dataset development;
+-   guidance on simulation-study planning;
+-   practical implementation of BHMA methods;
+-   practical implementation of PSA methods;
+-   approaches for combining uncertainty sources;
+-   recommendations for uncertainty interpretation;
+-   guidance for regulatory decision-making.
 
-The tutorial component demonstrates a complete workflow beginning with the construction of a
-qualification dataset and continuing through model evaluation, uncertainty quantification,
-uncertainty propagation, and regulatory interpretation.
+A strong emphasis is placed on reproducibility, transparency, and practical application in
+model-informed drug development.
 
 ----------------------------------------------------------------------------------------------------
 
-## Structure of the book
+## Structure of the Book
 
-The book is organised into three major components:
+The book is organised into four methodological chapters followed by a concluding chapter.
 
-1.  **Concepts and methodology**
-    -   Model qualification
-    -   Bayesian hierarchical meta-analysis
-    -   Probabilistic sensitivity analysis
-2.  **Practical tutorials**
-    -   DDI case study
-    -   End-to-end uncertainty workflows
-3.  **Toolkit implementation**
-    -   R package functions
-    -   Stan models
-    -   Reproducible examples
+### Chapter 2: Data Management and Simulation Study Planning
 
-Together, these components provide a complete framework for assessing and communicating uncertainty
-in model-informed drug development applications.
+This chapter describes:
+
+-   qualification datasets;
+-   context of use;
+-   inhibitor classifications;
+-   candidate covariates;
+-   simulation-study planning;
+-   validation dataset generation.
+
+### Chapter 3: Bayesian Hierarchical Meta-Analysis
+
+This chapter introduces:
+
+-   BHMA theory;
+-   prior specification;
+-   model development;
+-   frequentist and Bayesian implementations;
+-   diagnostics;
+-   parameter interpretation;
+-   posterior predictive checks.
+
+### Chapter 4: Probabilistic Sensitivity Analysis
+
+This chapter introduces:
+
+-   PSA theory;
+-   parameter-distribution selection;
+-   PSA implementation;
+-   uncertainty propagation;
+-   combining PSA and BHMA uncertainty;
+-   uncertainty interval comparisons.
+
+### Chapter 5: Conclusions
+
+The final chapter discusses:
+
+-   interpretation of uncertainty intervals;
+-   exposure-response considerations;
+-   regulatory decision-making;
+-   key lessons learned from the CONFIRMS framework.
+
+Together, these chapters provide a practical framework for assessing, communicating, and applying
+uncertainty in model-informed drug development.

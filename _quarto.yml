@@ -2,15 +2,15 @@ project:
   type: book
 
 book:
-  title: "Uncertainty Quantification for Complex Models"
-  author: "Gustaf Wellhagen, Niels Hendrickx, Robin Svensson, Xiaomei Chen & Andrew Hooker for the CONFIRMS Consortium"
+  title: "Tutorial: Uncertainty Quantification for Complex Models"
+#  author: "Gustaf Wellhagen, Niels Hendrickx, Robin Svensson, Xiaomei Chen & Andrew Hooker for the CONFIRMS Consortium"
   chapters:
     - index.qmd
-    - chapters/01-introduction.qmd
-    - chapters/11-bhma.qmd
-    - chapters/12-psa.qmd
-    - chapters/13-plots.qmd
-    - chapters/30-tutorial-ddi.qmd
+#    - chapters/01-introduction.qmd
+    - chapters/02-data-management.qmd
+    - chapters/03-bhma.qmd
+    - chapters/04-psa.qmd
+    - chapters/05-conclusions.qmd
 
 format:
   html:
