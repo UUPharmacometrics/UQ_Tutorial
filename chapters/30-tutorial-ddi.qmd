@@ -801,6 +801,110 @@ params <- sample_psa_parameters(
 psa <- predict_ddi_gmr(params$kcat)
 ```
 
+### Choosing parameter distributions
+
+A key step in PSA is selecting an appropriate probability distribution for
+each uncertain parameter.
+
+The chosen distribution should reflect the available knowledge regarding the
+parameter and should be consistent with biological and experimental
+constraints.
+
+Common choices include:
+
+- Normal distributions for parameters with approximately symmetric
+  uncertainty;
+- Log-normal distributions for positive parameters that may vary over
+  orders of magnitude;
+- Uniform distributions when only plausible bounds are known;
+- Triangular distributions when a most likely value and plausible range are
+  available.
+
+The choice of distribution should be justified using available data,
+experimental measurements, literature information, or expert judgement.
+
+Because PSA results depend directly on the assumed parameter distributions,
+these assumptions should always be documented and evaluated critically.
+
+```{r}
+library(tidyverse)
+
+x <- seq(0, 20, length.out = 1000)
+
+dist_df <- bind_rows(
+  tibble(
+    x = x,
+    density = dunif(x, 5, 15),
+    distribution = "Uniform"
+  ),
+  tibble(
+    x = x,
+    density = dnorm(x, 10, 2),
+    distribution = "Normal"
+  ),
+  tibble(
+    x = x,
+    density = triangle::dtriangle(
+      x,
+      a = 5,
+      b = 15,
+      c = 10
+    ),
+    distribution = "Triangular"
+  )
+)
+
+ggplot(
+  dist_df,
+  aes(
+    x = x,
+    y = density,
+    colour = distribution
+  )
+) +
+  geom_line(linewidth = 1) +
+  theme_classic() +
+  labs(
+    x = "Parameter value",
+    y = "Probability density"
+  )+
+  ggtitle("Example probability distributions used in PSA")
+```
+
+### Interpretation
+
+Different distributions encode different assumptions regarding parameter
+uncertainty.
+
+The uniform distribution assumes that all values within a specified range
+are equally plausible.
+
+The triangular distribution assumes that one value is most likely but that
+uncertainty decreases linearly away from this value.
+
+The normal distribution assumes a symmetric uncertainty distribution centred
+around the most likely value.
+
+Consequently, two PSA exercises using the same parameter mean but different
+distributional assumptions may produce different uncertainty estimates.
+
+Selection of parameter distributions should therefore be guided by
+available evidence rather than convenience.
+
+### Example with Kcat
+
+In this tutorial, uncertainty in the parameter \(k_{cat}\) is represented
+using a normal distribution defined by the estimated mean and standard
+error.
+
+This choice reflects the assumption that uncertainty around the estimated
+parameter value is approximately symmetric and that values close to the
+estimate are more likely than values farther away.
+
+For illustration, only a single uncertain parameter is considered. In
+practical PBPK applications, multiple parameters may be sampled
+simultaneously using distributions appropriate for each parameter.
+
 ```{r}
 hist(
   psa,
