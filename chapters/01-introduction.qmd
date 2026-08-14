@@ -1,5 +1,8 @@
 [![](githublogo.png){fig-align="left"
-width="500"}](https://github.com/UUPharmacometrics/UQ_Tutorial)
+width="250"}](https://github.com/UUPharmacometrics/UQ_Tutorial)
+
+[![](uu-logo-red.svg){fig-align="left"
+width="200"}](https://www.uu.se/en/department/pharmacy/research/pharmacometrics)
 
 # Introduction
 
@@ -13,9 +16,6 @@ the CONFIRMS Consortium
 ^1^Department of Pharmacy, Uppsala University, Uppsala, Sweden
 
 ^2^Swedish Medical Products Agency, Uppsala, Sweden
-
-[![](uu-logo-red.svg){fig-align="left"
-width="50"}](https://www.uu.se/en/department/pharmacy/research/pharmacometrics)
 
 ----------------------------------------------------------------------------------------------------
 
