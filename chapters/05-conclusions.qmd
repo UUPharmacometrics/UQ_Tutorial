@@ -18,9 +18,7 @@ regulatory or clinical context.
 
 For illustration, consider a regulatory decision threshold of:
 
-\[
-GMR = 2
-\]
+$GMR = 2$
 
 Such thresholds are commonly used when discussing DDI risk and exposure
 changes.

@@ -1,8 +1,8 @@
-[![](githublogo.png){fig-align="left"
-width="250"}](https://github.com/UUPharmacometrics/UQ_Tutorial)
+::: {layout-ncol=2}
+[![Research Group](uu-logo-red.svg){fig-align="left" height=150}](https://www.uu.se/en/department/pharmacy/research/pharmacometrics)
 
-[![](uu-logo-red.svg){fig-align="left"
-width="250"}](https://www.uu.se/en/department/pharmacy/research/pharmacometrics)
+[![Code](githublogo.png){fig-align="left" height=150}](https://github.com/UUPharmacometrics/UQ_Tutorial)
+:::
 
 # Introduction
 
@@ -35,7 +35,7 @@ focus on the Bayesian Hierarchical Meta-Analysis (BHMA) and Probabilistic Sensit
 chapters.
 
 Readers interested in reproducing the analyses may use the accompanying Quarto (`.qmd`) files and
-supporting code directly.
+supporting code directly (https://github.com/UUPharmacometrics/UQ_Tutorial).
 
 ### Relationship to the Deliverable
 

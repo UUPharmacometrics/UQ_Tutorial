@@ -46,21 +46,20 @@ or clinical decisions.
 
 Let:
 
--   (GMR\_{obs,i}) denote the observed geometric mean ratio (GMR) in study (i)
--   (GMR\_{pred,i}) denote the predicted GMR
+-   $GMR\_{obs,i}$ denote the observed geometric mean ratio (GMR) in study (i)
+-   $GMR\_{pred,i}$ denote the predicted GMR
 
 We model the log-transformed GMR:
 
-\[ \log(GMR\_{obs,i}) \sim Normal \Big( \log(GMR\_{pred,i}) + \beta\_{GMR},
-\sqrt{\sigma_{obs,i}^{2}+\sigma_{stu}^{2}} \Big) \]
+$\log(GMR\_{obs,i}) \sim Normal \Big( \log(GMR\_{pred,i}) + \beta\_{GMR},\sqrt{\sigma_{obs,i}^{2}+\sigma_{stu}^{2}} \Big)$
 
 where:
 
--   (\beta\_{GMR}) = systematic bias
--   (\sigma\_{obs}) = within-study uncertainty
--   (\sigma\_{stu}) = between-study variability
+-   $\beta_{GMR}$ = systematic bias
+-   $\sigma_{obs}$ = within-study uncertainty
+-   $\sigma_{stu}$ = between-study variability
 
-The parameter (\beta*{GMR}) captures systematic over- or underprediction, while (*\sigma{stu})
+The parameter $\beta_{GMR}$ captures systematic over- or underprediction, while $\sigma{stu}$
 quantifies variability in predictive performance across studies.
 
 ----------------------------------------------------------------------------------------------------
@@ -73,14 +72,14 @@ Priors represent information available before analysing the qualification datase
 
 In this tutorial, weakly informative priors are used:
 
-\[ \beta\_{GMR} \sim \mathcal{N}(0,1) \]
+$\beta_{GMR} \sim \mathcal{N}(0,1)$
 
-\[ \sigma\_{stu} \sim HalfCauchy(0,1) \]
+$\sigma_{stu} \sim HalfCauchy(0,1)$
 
-The prior for (\beta\_{GMR}) reflects an expectation that model predictions are approximately
+The prior for ($\beta_{GMR}$) reflects an expectation that model predictions are approximately
 unbiased while allowing substantial deviations if supported by the data.
 
-The prior for (\sigma\_{stu}) favours smaller values of variability while allowing larger
+The prior for $\sigma_{stu}$ favours smaller values of variability while allowing larger
 uncertainty when supported by the validation dataset.
 
 ### Sources of Prior Information
@@ -104,7 +103,7 @@ only a small number of validation studies are available.
 
 Bayesian inference combines prior information and observed data:
 
-\[ Posterior \propto Likelihood \times Prior \]
+$Posterior \propto Likelihood \times Prior$
 
 ### Small Qualification Datasets
 
@@ -135,11 +134,11 @@ A standard Bayesian practice is to assess the sensitivity of conclusions to prio
 
 This can be achieved by repeating the analysis using several plausible prior specifications.
 
-| Scenario         | Prior for (\beta\_{GMR}) | Prior for (\sigma\_{stu}) |
+| Scenario         | Prior for $\beta_{GMR}$  | Prior for  $\sigma_{stu}$ |
 |------------------|--------------------------|---------------------------|
-| Baseline         | (N(0,1))                 | HalfCauchy(0,1)           |
-| More informative | (N(0,0.5))               | HalfCauchy(0,0.5)         |
-| Less informative | (N(0,2))                 | HalfCauchy(0,2)           |
+| Baseline         |  $\mathcal{N}(0,1)$      | HalfCauchy(0,1)           |
+| More informative |  $\mathcal{N}(0,0.5)$    | HalfCauchy(0,0.5)         |
+| Less informative |  $\mathcal{N}(0,2)$      | HalfCauchy(0,2)           |
 
 If posterior estimates remain stable across prior specifications, conclusions can be considered
 robust.
@@ -196,7 +195,7 @@ Exploratory analyses indicated that predictive performance differed between thes
 
 Consequently, a single global bias parameter was replaced with inhibitor-specific parameters:
 
-\[ \beta\_{GMR,TIN} \]
+$\beta_{GMR,TIN}$
 
 allowing different corrections to be applied depending on inhibitor type.
 
@@ -207,7 +206,7 @@ in predicted variability.
 
 The parameter
 
-\[ \beta\_{BSV} \]
+$\beta_{BSV}$
 
 was therefore introduced to quantify systematic differences between observed and simulated
 between-subject variability.
@@ -218,7 +217,7 @@ Even after correcting GMR and variability predictions, substantial residual unce
 
 To account for this, inhibitor-specific residual variance parameters
 
-\[ \sigma\_{stu,TIN} \]
+$\sigma_{stu,TIN}$
 
 were introduced.
 
@@ -266,10 +265,10 @@ model was implemented in NONMEM.
 
 The model estimated:
 
--   (β\_{GMR})
--   (β\_{BSV})
--   (σ\_{stu})
--   (ω\_{BSV})
+-   $β_{GMR}$
+-   $β_{BSV}$
+-   $σ_{stu}$
+-   $ω_{BSV}$
 
 ### NONMEM Model
 
@@ -357,9 +356,9 @@ Final Predictive Distribution
 
 ### Final Model Structure
 
-\[ \log(GMR\_{true,n}) = \log(GMR\_{pred,n}) + \beta\_{GMR,TIN} \]
+$\log(GMR_{true,n}) = \log(GMR_{pred,n}) + \beta_{GMR,TIN}$
 
-\[ BSV\_{true,n} = BSV\_{pred,n} \times \exp(\beta\_{BSV,n}) \]
+$BSV_{true,n} = BSV_{pred,n} \times \exp(\beta_{BSV,n})$
 
 An inhibitor-specific variance component is added to account for unexplained uncertainty.
 

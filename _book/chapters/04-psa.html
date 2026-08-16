@@ -108,6 +108,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -252,13 +281,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="theory" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="theory"><span class="header-section-number">4.2</span> Theory</h2>
-<p>Let () represent one or more uncertain model parameters.</p>
+<p>Let <span class="math inline">\(\theta\)</span> represent one or more uncertain model parameters.</p>
 <p>We define:</p>
-<p>[ p() ]</p>
+<p><span class="math inline">\(\theta \sim p(\theta)\)</span></p>
 <p>and model output:</p>
-<p>[ Y = f() ]</p>
+<p><span class="math inline">\(Y = f(\theta)\)</span></p>
 <p>where (f) represents the prediction model.</p>
-<p>The objective of PSA is to estimate the distribution of (Y) induced by uncertainty in ().</p>
+<p>The objective of PSA is to estimate the distribution of <span class="math inline">\(Y\)</span> induced by uncertainty in <span class="math inline">\(\theta\)</span>.</p>
 <p>This is achieved by repeatedly:</p>
 <ol type="1">
 <li>Sampling parameters from their distributions.</li>
@@ -368,10 +397,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="example-uncertainty-in-kcat" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="example-uncertainty-in-kcat"><span class="header-section-number">4.5</span> Example: Uncertainty in kcat</h2>
-<p>For illustration, uncertainty is propagated through a single parameter, (k_{cat}).</p>
+<p>For illustration, uncertainty is propagated through a single parameter, <span class="math inline">\(k_{cat}\)</span>.</p>
 <p>Although simplified, this example demonstrates the general principles of PSA.</p>
 <p>In practical PBPK applications, uncertainty may be propagated through many parameters simultaneously.</p>
-<p>In this example, uncertainty in (k_{cat}) is represented using a normal distribution defined by the estimated mean and standard error.</p>
+<p>In this example, uncertainty in <span class="math inline">\(k_{cat}\)</span> is represented using a normal distribution defined by the estimated mean and standard error.</p>
 <p>This reflects the assumption that uncertainty around the parameter estimate is approximately symmetric.</p>
 <hr>
 </section>
@@ -419,14 +448,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="interpretation-1" class="level3" data-number="4.7.1">
 <h3 data-number="4.7.1" class="anchored" data-anchor-id="interpretation-1"><span class="header-section-number">4.7.1</span> Interpretation</h3>
 <p>The PSA distribution represents the range of outcomes that may occur due to uncertainty in model input parameters.</p>
-<p>In this example, uncertainty arises from the parameter (k_{cat}).</p>
+<p>In this example, uncertainty arises from the parameter <span class="math inline">\(k_{cat}\)</span>.</p>
 <p>Each sample in the PSA distribution corresponds to:</p>
 <ol type="1">
-<li>Sampling a plausible value of (k_{cat}).</li>
+<li>Sampling a plausible value of <span class="math inline">\(k_{cat}\)</span>.</li>
 <li>Running the DDI prediction model.</li>
 <li>Recording the predicted GMR.</li>
 </ol>
-<p>The resulting distribution therefore reflects uncertainty associated with estimation of (k_{cat}).</p>
+<p>The resulting distribution therefore reflects uncertainty associated with estimation of <span class="math inline">\(k_{cat}\)</span>.</p>
 <hr>
 </section>
 </section>
@@ -549,14 +578,14 @@ Chain 2 Iteration:  300 / 2000 [ 15%]  (Warmup) </code></pre>
 Chain 3 Iteration:  100 / 2000 [  5%]  (Warmup) 
 Chain 3 Iteration:  200 / 2000 [ 10%]  (Warmup) 
 Chain 3 Iteration:  300 / 2000 [ 15%]  (Warmup) 
-Chain 3 Iteration:  400 / 2000 [ 20%]  (Warmup) 
-Chain 3 Iteration:  500 / 2000 [ 25%]  (Warmup) </code></pre>
+Chain 3 Iteration:  400 / 2000 [ 20%]  (Warmup) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Chain 4 Iteration:    1 / 2000 [  0%]  (Warmup) 
 Chain 4 Iteration:  100 / 2000 [  5%]  (Warmup) 
 Chain 4 Iteration:  200 / 2000 [ 10%]  (Warmup) 
-Chain 4 Iteration:  300 / 2000 [ 15%]  (Warmup) </code></pre>
+Chain 4 Iteration:  300 / 2000 [ 15%]  (Warmup) 
+Chain 4 Iteration:  400 / 2000 [ 20%]  (Warmup) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Chain 1 Iteration:  300 / 2000 [ 15%]  (Warmup) 
@@ -579,19 +608,17 @@ Chain 2 Iteration:  900 / 2000 [ 45%]  (Warmup)
 Chain 2 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
 Chain 2 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
 Chain 2 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
-Chain 2 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
+Chain 3 Iteration:  500 / 2000 [ 25%]  (Warmup) 
 Chain 3 Iteration:  600 / 2000 [ 30%]  (Warmup) 
 Chain 3 Iteration:  700 / 2000 [ 35%]  (Warmup) 
 Chain 3 Iteration:  800 / 2000 [ 40%]  (Warmup) 
 Chain 3 Iteration:  900 / 2000 [ 45%]  (Warmup) 
 Chain 3 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
 Chain 3 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
-Chain 3 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
-Chain 3 Iteration: 1200 / 2000 [ 60%]  (Sampling) </code></pre>
+Chain 3 Iteration: 1100 / 2000 [ 55%]  (Sampling) </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Chain 4 Iteration:  400 / 2000 [ 20%]  (Warmup) 
-Chain 4 Iteration:  500 / 2000 [ 25%]  (Warmup) 
+<pre><code>Chain 4 Iteration:  500 / 2000 [ 25%]  (Warmup) 
 Chain 4 Iteration:  600 / 2000 [ 30%]  (Warmup) 
 Chain 4 Iteration:  700 / 2000 [ 35%]  (Warmup) 
 Chain 4 Iteration:  800 / 2000 [ 40%]  (Warmup) 
@@ -602,15 +629,18 @@ Chain 4 Iteration: 1100 / 2000 [ 55%]  (Sampling)
 Chain 1 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
 Chain 1 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
 Chain 1 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
+Chain 2 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
 Chain 2 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
 Chain 2 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
 Chain 2 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
+Chain 3 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
 Chain 3 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
 Chain 3 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
 Chain 3 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
 Chain 4 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
 Chain 4 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
 Chain 4 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
+Chain 4 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
 Chain 1 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 1 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
 Chain 1 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
@@ -622,7 +652,6 @@ Chain 2 Iteration: 1900 / 2000 [ 95%]  (Sampling)
 Chain 3 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 3 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
 Chain 3 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
-Chain 4 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
 Chain 4 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
 Chain 4 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
 Chain 4 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
@@ -639,7 +668,7 @@ Chain 4 finished in 0.5 seconds.
 
 All 4 chains finished successfully.
 Mean chain execution time: 0.5 seconds.
-Total execution time: 0.7 seconds.</code></pre>
+Total execution time: 0.6 seconds.</code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>

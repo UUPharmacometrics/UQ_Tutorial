@@ -107,6 +107,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -235,7 +264,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="example-decision-threshold" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="example-decision-threshold"><span class="header-section-number">5.2</span> Example Decision Threshold</h2>
 <p>For illustration, consider a regulatory decision threshold of:</p>
-<p>[ GMR = 2 ]</p>
+<p><span class="math inline">\(GMR = 2\)</span></p>
 <p>Such thresholds are commonly used when discussing DDI risk and exposure changes.</p>
 <p>However, it is important to recognise that no single threshold is appropriate for all compounds or all decisions.</p>
 <p>The framework described in this book is not restricted to a threshold of 2 and may be applied using any clinically relevant decision criterion.</p>
