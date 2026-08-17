@@ -1,23 +1,29 @@
+---
+editor: 
+  markdown: 
+    wrap: 72
+---
+
 # Qualification Data and Simulation Study Planning
 
 ## Overview
 
-Before uncertainty can be quantified, an appropriate qualification dataset
-must be assembled and the context of use clearly defined.
+Before uncertainty can be quantified, an appropriate qualification
+dataset must be assembled and the context of use clearly defined.
 
 The objective of this chapter is to describe:
 
-- qualification datasets;
-- context of use;
-- candidate covariates;
-- simulation-study planning;
-- validation dataset generation.
+-   qualification datasets;
+-   context of use;
+-   candidate covariates;
+-   simulation-study planning;
+-   validation dataset generation.
 
 These components form the foundation for the Bayesian hierarchical
 meta-analysis (BHMA) and probabilistic sensitivity analysis (PSA)
 approaches presented in subsequent chapters.
 
----
+------------------------------------------------------------------------
 
 ## Qualification Datasets
 
@@ -26,45 +32,47 @@ workflow described in this book.
 
 For each study, relevant information may include:
 
-- Study identifier
-- Victim drug
-- Perpetrator drug
-- Observed GMR
-- Predicted GMR
-- Number of study participants
-- Dosing regimen
-- Population characteristics
-- Mechanism of inhibition
-- Inhibitor strength category
+-   Study identifier
+-   Victim drug
+-   Perpetrator drug
+-   Observed GMR
+-   Predicted GMR
+-   Number of study participants
+-   Dosing regimen
+-   Population characteristics
+-   Mechanism of inhibition
+-   Inhibitor strength category
 
 These data provide the basis for estimating model bias and predictive
 variability using Bayesian hierarchical approaches.
 
-The workflow adopted throughout this book therefore begins by defining and
-evaluating the qualification dataset before applying formal uncertainty
-quantification methods.
+The workflow adopted throughout this book therefore begins by defining
+and evaluating the qualification dataset before applying formal
+uncertainty quantification methods.
 
----
+------------------------------------------------------------------------
 
 ## Context of Use
 
-The context of use (CoU) defines the scientific question that the model is
-intended to address.
+The context of use (CoU) defines the scientific question that the model
+is intended to address.
 
-In this tutorial, the primary objective is to predict changes in exposure of
-the victim drug following co-administration with an inhibitor.
+In this tutorial, the primary objective is to predict changes in
+exposure of the victim drug following co-administration with an
+inhibitor.
 
-Consequently, qualification focuses on the ability of the modelling platform
-to predict victim-drug exposure changes across a range of inhibitor
-strengths and inhibition mechanisms.
+Consequently, qualification focuses on the ability of the modelling
+platform to predict victim-drug exposure changes across a range of
+inhibitor strengths and inhibition mechanisms.
 
-The resulting uncertainty intervals should therefore be interpreted in the
-context of predictions for the victim drug rather than the inhibitor itself.
+The resulting uncertainty intervals should therefore be interpreted in
+the context of predictions for the victim drug rather than the inhibitor
+itself.
 
 As always, the appropriate context of use must be defined before model
 qualification and uncertainty quantification are performed.
 
----
+------------------------------------------------------------------------
 
 ## Inhibitor Strength
 
@@ -73,9 +81,9 @@ strength.
 
 Regulatory guidance commonly distinguishes:
 
-- Strong inhibitors
-- Moderate inhibitors
-- Weak inhibitors
+-   Strong inhibitors
+-   Moderate inhibitors
+-   Weak inhibitors
 
 These categories reflect the expected magnitude of enzyme inhibition and
 are associated with differing clinical risks.
@@ -88,13 +96,13 @@ covering a broad range of inhibitor strengths.
 
 ### Type of Inhibitor (TIN)
 
-| TIN | Category |
-|------|----------|
-| 1 | Strong inhibitor |
-| 2 | Moderate inhibitor |
-| 3 | Weak inhibitor |
+| TIN | Category           |
+|-----|--------------------|
+| 1   | Strong inhibitor   |
+| 2   | Moderate inhibitor |
+| 3   | Weak inhibitor     |
 
----
+------------------------------------------------------------------------
 
 ## Mechanism of Inhibition
 
@@ -103,10 +111,10 @@ performance and uncertainty.
 
 Common mechanisms include:
 
-- Competitive inhibition
-- Non-competitive inhibition
-- Mixed inhibition
-- Mechanism-based inhibition (MBI)
+-   Competitive inhibition
+-   Non-competitive inhibition
+-   Mixed inhibition
+-   Mechanism-based inhibition (MBI)
 
 Competitive inhibition is typically characterised by reversible
 competition between substrate and inhibitor molecules.
@@ -114,89 +122,91 @@ competition between substrate and inhibitor molecules.
 In contrast, mechanism-based inhibition often results in time-dependent
 inactivation of enzymes and may produce larger or more persistent DDIs.
 
-Because these mechanisms can differ substantially in both biology and model
-complexity, inhibition mechanism represents a potentially important source
-of variability in predictive performance.
+Because these mechanisms can differ substantially in both biology and
+model complexity, inhibition mechanism represents a potentially
+important source of variability in predictive performance.
 
 Consequently, inhibition mechanism may be considered as a candidate
 covariate when exploring sources of uncertainty using BHMA.
 
----
+------------------------------------------------------------------------
 
 ## Study Characteristics and Potential Covariates
 
-Model performance may depend on a range of study-level and compound-level
-characteristics.
+Model performance may depend on a range of study-level and
+compound-level characteristics.
 
 These variables may explain part of the variability observed between
 studies and thus represent potential covariates in BHMA models.
 
 Examples include:
 
-- Inhibitor strength
-- Inhibition mechanism
-- CYP enzyme involved
-- Victim drug characteristics
-- Perpetrator drug characteristics
-- Dosing regimen
-- Study design
-- Population characteristics
-- DDI magnitude
+-   Inhibitor strength
+-   Inhibition mechanism
+-   CYP enzyme involved
+-   Victim drug characteristics
+-   Perpetrator drug characteristics
+-   Dosing regimen
+-   Study design
+-   Population characteristics
+-   DDI magnitude
 
 The inclusion of covariates should be guided by:
 
-- Biological plausibility
-- Availability of data
-- Number of available studies
-- Intended model complexity
+-   Biological plausibility
+-   Availability of data
+-   Number of available studies
+-   Intended model complexity
 
 When validation datasets are limited, overly complex models may increase
 uncertainty rather than reduce it.
 
----
+------------------------------------------------------------------------
 
 ## Simulation Studies
 
 Simulation studies were used during development of the uncertainty
 quantification framework to evaluate:
 
-- Bias
-- Precision
-- Coverage
-- Prior sensitivity
-- Impact of qualification dataset size
+-   Bias
+-   Precision
+-   Coverage
+-   Prior sensitivity
+-   Impact of qualification dataset size
 
 Simulation studies provide a controlled environment in which the true
-parameter values are known and statistical properties of candidate methods
-can be evaluated.
+parameter values are known and statistical properties of candidate
+methods can be evaluated.
 
 ### Key Findings
 
 The simulation studies demonstrated that:
 
-- Prior influence decreases as the number of validation studies increases.
-- Variability estimates are more sensitive to prior assumptions than bias
-  estimates.
-- Predictive intervals become more stable as qualification datasets grow.
-- Larger qualification datasets result in more robust uncertainty
-  estimates.
+-   Prior influence decreases as the number of validation studies
+    increases.
+-   Variability estimates are more sensitive to prior assumptions than
+    bias estimates.
+-   Predictive intervals become more stable as qualification datasets
+    grow.
+-   Larger qualification datasets result in more robust uncertainty
+    estimates.
 
-These findings informed both model development and selection of the final
-BHMA framework.
+These findings informed both model development and selection of the
+final BHMA framework.
 
 Detailed simulation results are reported in Deliverable 4.
 
----
+------------------------------------------------------------------------
 
 ## Validation Datasets
 
 In practice, qualification datasets originate from:
 
-- Clinical DDI studies
-- SimCYP simulations
+-   Clinical DDI studies
+-   SimCYP simulations
 
-A qualification exercise requires both observed and predicted outcomes so
-that predictive performance may be evaluated.
+A qualification exercise requires both observed and predicted outcomes
+so that predictive performance may be evaluated.
 
 For demonstration purposes, the remainder of this book uses simulated
 validation datasets.

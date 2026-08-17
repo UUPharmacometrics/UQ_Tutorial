@@ -1,15 +1,22 @@
+---
+editor: 
+  markdown: 
+    wrap: 72
+---
+
 # Bayesian Hierarchical Meta-Analysis (BHMA)
 
 ## Overview
 
-Bayesian hierarchical meta-analysis (BHMA) is used to quantify uncertainty in model predictions
-across multiple validation studies.
+Bayesian hierarchical meta-analysis (BHMA) is used to quantify
+uncertainty in model predictions across multiple validation studies.
 
-For model-informed drug development applications, qualification datasets often contain observed and
-predicted outcomes from a collection of studies. Although a model may perform well on average,
-predictive performance is rarely identical across all studies. Consequently, uncertainty associated
-with model performance must be quantified before predictions can be used confidently for
-decision-making.
+For model-informed drug development applications, qualification datasets
+often contain observed and predicted outcomes from a collection of
+studies. Although a model may perform well on average, predictive
+performance is rarely identical across all studies. Consequently,
+uncertainty associated with model performance must be quantified before
+predictions can be used confidently for decision-making.
 
 BHMA addresses this problem by estimating:
 
@@ -17,18 +24,19 @@ BHMA addresses this problem by estimating:
 -   Between-study variability in model performance
 -   Uncertainty in future predictions
 
-In the context of DDI assessment, BHMA provides a quantitative framework for evaluating how reliably
-a modelling platform predicts observed drug-drug interactions across a range of compounds and study
-conditions.
+In the context of DDI assessment, BHMA provides a quantitative framework
+for evaluating how reliably a modelling platform predicts observed
+drug-drug interactions across a range of compounds and study conditions.
 
-----------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------
 
 ## Why Use BHMA?
 
-Traditional model qualification often relies on visual predictive checks or summary statistics.
+Traditional model qualification often relies on visual predictive checks
+or summary statistics.
 
-While useful, these approaches typically do not provide a rigorous estimate of prediction
-uncertainty.
+While useful, these approaches typically do not provide a rigorous
+estimate of prediction uncertainty.
 
 BHMA provides several advantages:
 
@@ -37,21 +45,22 @@ BHMA provides several advantages:
 -   Probabilistic prediction intervals
 -   Direct incorporation of uncertainty into future predictions
 
-These features make BHMA particularly useful when model predictions are used to support regulatory
-or clinical decisions.
+These features make BHMA particularly useful when model predictions are
+used to support regulatory or clinical decisions.
 
-----------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------
 
 ## Model Formulation
 
 Let:
 
--   $GMR\_{obs,i}$ denote the observed geometric mean ratio (GMR) in study (i)
--   $GMR\_{pred,i}$ denote the predicted GMR
+-   $GMR_{obs,i}$ denote the observed geometric mean ratio (GMR) in
+    study (i)
+-   $GMR_{pred,i}$ denote the predicted GMR in study (i)
 
 We model the log-transformed GMR:
 
-$\log(GMR\_{obs,i}) \sim Normal \Big( \log(GMR\_{pred,i}) + \beta\_{GMR},\sqrt{\sigma_{obs,i}^{2}+\sigma_{stu}^{2}} \Big)$
+$\log(GMR_{obs,i}) \sim \mathcal{N}\Big( \log(GMR_{pred,i}) + \beta_{GMR},\sqrt{\sigma_{obs,i}^{2}+\sigma_{stu}^{2}} \Big)$
 
 where:
 
@@ -59,16 +68,18 @@ where:
 -   $\sigma_{obs}$ = within-study uncertainty
 -   $\sigma_{stu}$ = between-study variability
 
-The parameter $\beta_{GMR}$ captures systematic over- or underprediction, while $\sigma{stu}$
-quantifies variability in predictive performance across studies.
+The parameter $\beta_{GMR}$ captures systematic over- or
+underprediction, while $\sigma_{stu}$ quantifies variability in
+predictive performance across studies.
 
-----------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------
 
 ## Prior Specification
 
 As with any Bayesian analysis, prior distributions must be specified.
 
-Priors represent information available before analysing the qualification dataset.
+Priors represent information available before analysing the
+qualification dataset.
 
 In this tutorial, weakly informative priors are used:
 
@@ -76,11 +87,12 @@ $\beta_{GMR} \sim \mathcal{N}(0,1)$
 
 $\sigma_{stu} \sim HalfCauchy(0,1)$
 
-The prior for ($\beta_{GMR}$) reflects an expectation that model predictions are approximately
-unbiased while allowing substantial deviations if supported by the data.
+The prior for ($\beta_{GMR}$) reflects an expectation that model
+predictions are approximately unbiased while allowing substantial
+deviations if supported by the data.
 
-The prior for $\sigma_{stu}$ favours smaller values of variability while allowing larger
-uncertainty when supported by the validation dataset.
+The prior for $\sigma_{stu}$ favours smaller values of variability while
+allowing larger uncertainty when supported by the validation dataset.
 
 ### Sources of Prior Information
 
@@ -92,12 +104,14 @@ Prior distributions may be informed by:
 -   Expert knowledge
 -   Regulatory experience
 
-When prior information is limited, weakly informative priors are generally preferred.
+When prior information is limited, weakly informative priors are
+generally preferred.
 
-When substantial historical evidence exists, more informative priors may be used, particularly when
-only a small number of validation studies are available.
+When substantial historical evidence exists, more informative priors may
+be used, particularly when only a small number of validation studies are
+available.
 
-----------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------
 
 ## Influence of Priors and Validation Dataset Size
 
@@ -111,10 +125,11 @@ When only a limited number of validation studies are available:
 
 -   Posterior estimates may depend more strongly on prior assumptions
 -   Estimates of between-study variability may be unstable
--   Predictive intervals may differ across reasonable prior specifications
+-   Predictive intervals may differ across reasonable prior
+    specifications
 
-Consequently, prior selection becomes particularly important when fewer than approximately 10–20
-studies are available.
+Consequently, prior selection becomes particularly important when fewer
+than approximately 10–20 studies are available.
 
 ### Large Qualification Datasets
 
@@ -126,62 +141,68 @@ As the number of validation studies increases:
 
 In this setting, uncertainty estimates are typically more robust.
 
-----------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------
 
 ## Prior Sensitivity Analysis
 
-A standard Bayesian practice is to assess the sensitivity of conclusions to prior assumptions.
+A standard Bayesian practice is to assess the sensitivity of conclusions
+to prior assumptions.
 
-This can be achieved by repeating the analysis using several plausible prior specifications.
+This can be achieved by repeating the analysis using several plausible
+prior specifications.
 
-| Scenario         | Prior for $\beta_{GMR}$  | Prior for  $\sigma_{stu}$ |
-|------------------|--------------------------|---------------------------|
-| Baseline         |  $\mathcal{N}(0,1)$      | HalfCauchy(0,1)           |
-| More informative |  $\mathcal{N}(0,0.5)$    | HalfCauchy(0,0.5)         |
-| Less informative |  $\mathcal{N}(0,2)$      | HalfCauchy(0,2)           |
+| Scenario         | Prior for $\beta_{GMR}$ | Prior for $\sigma_{stu}$ |
+|------------------|-------------------------|--------------------------|
+| Baseline         | $\mathcal{N}(0,1)$      | HalfCauchy(0,1)          |
+| More informative | $\mathcal{N}(0,0.5)$    | HalfCauchy(0,0.5)        |
+| Less informative | $\mathcal{N}(0,2)$      | HalfCauchy(0,2)          |
 
-If posterior estimates remain stable across prior specifications, conclusions can be considered
-robust.
+If posterior estimates remain stable across prior specifications,
+conclusions can be considered robust.
 
-Conversely, substantial differences suggest that uncertainty estimates depend strongly on prior
-assumptions and should be interpreted cautiously.
+Conversely, substantial differences suggest that uncertainty estimates
+depend strongly on prior assumptions and should be interpreted
+cautiously.
 
-----------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------
 
 ## Insights from Simulation Studies
 
-Simulation studies performed during method development provide useful insight into prior influence.
+Simulation studies performed during method development provide useful
+insight into prior influence.
 
 Several general observations emerged:
 
--   Prior influence decreases as the number of validation studies increases.
--   Estimates of between-study variability are generally more sensitive to prior assumptions than
-    bias estimates.
--   Different priors tend to converge toward similar posterior estimates when validation datasets
-    become sufficiently large.
--   Predictive intervals are most sensitive to prior assumptions when only a small number of
-    validation studies are available.
+-   Prior influence decreases as the number of validation studies
+    increases.
+-   Estimates of between-study variability are generally more sensitive
+    to prior assumptions than bias estimates.
+-   Different priors tend to converge toward similar posterior estimates
+    when validation datasets become sufficiently large.
+-   Predictive intervals are most sensitive to prior assumptions when
+    only a small number of validation studies are available.
 
 These observations support a simple practical rule:
 
-> Prior sensitivity analyses should always be performed, particularly when qualification datasets
-> are small.
+> Prior sensitivity analyses should always be performed, particularly
+> when qualification datasets are small.
 
-----------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------
 
 ## Development of the Final BHMA Model
 
 ### Initial Model
 
-The initial Bayesian implementation was a direct translation of the frequentist NONMEM model and
-estimated:
+The initial Bayesian implementation was a direct translation of the
+frequentist NONMEM model and estimated:
 
 -   a single GMR bias term
 -   a single variability bias term
+-   a random effect on the variability bias term
 -   a single between-study variability parameter
 
-Although this model captured overall uncertainty, it assumed that all DDI scenarios behaved
-similarly.
+Although this model captured overall uncertainty, it assumed that all
+DDI scenarios behaved similarly.
 
 ### Introducing Inhibitor-Specific Effects
 
@@ -191,29 +212,33 @@ Qualification datasets contained:
 -   Moderate inhibitors
 -   Weak inhibitors
 
-Exploratory analyses indicated that predictive performance differed between these classes.
+Exploratory analyses indicated that predictive performance differed
+between these classes.
 
-Consequently, a single global bias parameter was replaced with inhibitor-specific parameters:
+Consequently, a single global bias parameter was replaced with
+inhibitor-specific parameters:
 
 $\beta_{GMR,TIN}$
 
-allowing different corrections to be applied depending on inhibitor type.
+allowing different corrections to be applied depending on inhibitor
+type.
 
 ### Introducing Variability Correction
 
-Further analyses demonstrated that discrepancies existed not only in predicted GMR values, but also
-in predicted variability.
+Further analyses demonstrated that discrepancies existed not only in
+predicted GMR values, but also in predicted variability.
 
 The parameter
 
 $\beta_{BSV}$
 
-was therefore introduced to quantify systematic differences between observed and simulated
-between-subject variability.
+was therefore introduced to quantify systematic differences between
+observed and simulated between-subject variability.
 
 ### Introducing Additional Uncertainty
 
-Even after correcting GMR and variability predictions, substantial residual uncertainty remained.
+Even after correcting GMR and variability predictions, substantial
+residual uncertainty remained.
 
 To account for this, inhibitor-specific residual variance parameters
 
@@ -254,14 +279,14 @@ The final model was selected because it:
 | Model 3 | Inhibitor-specific bias      | No       |
 | Model 4 | Full final model             | Yes      |
 
-----------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------
 
 ## Frequentist Hierarchical Meta-Analysis (FHMA)
 
 ### Motivation
 
-As a complement to the development of the Bayesian implementation, a frequentist likelihood-based
-model was implemented in NONMEM.
+As a complement to the development of the Bayesian implementation, a
+frequentist likelihood-based model was implemented in NONMEM.
 
 The model estimated:
 
@@ -319,7 +344,7 @@ The NONMEM model demonstrated:
 
 These observations motivated development of a Bayesian implementation.
 
-----------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------
 
 ## Final BHMA Implementation
 
@@ -360,7 +385,8 @@ $\log(GMR_{true,n}) = \log(GMR_{pred,n}) + \beta_{GMR,TIN}$
 
 $BSV_{true,n} = BSV_{pred,n} \times \exp(\beta_{BSV,n})$
 
-An inhibitor-specific variance component is added to account for unexplained uncertainty.
+An inhibitor-specific variance component is added to account for
+unexplained uncertainty.
 
 ### Stan Model
 
@@ -470,7 +496,7 @@ log_sd_BSV_bias ~ Cauchy(0,1)
 extra_var_TIN ~ Half-Cauchy(0,1)
 ```
 
-----------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------
 
 ## Diagnostics
 
@@ -521,22 +547,25 @@ Poor convergence may indicate:
 -   model misspecification
 -   overly influential priors
 
-----------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------
 
 ## Posterior Predictive Checks
 
-Posterior predictive checks (PPCs) assess whether the fitted BHMA model is capable of reproducing
-data that resemble the observed qualification datasets.
+Posterior predictive checks (PPCs) assess whether the fitted BHMA model
+is capable of reproducing data that resemble the observed qualification
+datasets.
 
-Unlike convergence diagnostics, which evaluate the behaviour of the Markov chains, PPCs evaluate the
-adequacy of the model itself.
+Unlike convergence diagnostics, which evaluate the behaviour of the
+Markov chains, PPCs evaluate the adequacy of the model itself.
 
-The objective is to determine whether observations from the qualification dataset appear plausible
-under the posterior predictive distributions generated by the fitted model.
+The objective is to determine whether observations from the
+qualification dataset appear plausible under the posterior predictive
+distributions generated by the fitted model.
 
 ### Generate Posterior Predictive Distributions
 
-The final BHMA model generates posterior predictive samples through the generated quantities block:
+The final BHMA model generates posterior predictive samples through the
+generated quantities block:
 
 ``` stan
 generated quantities {
@@ -548,12 +577,13 @@ generated quantities {
 }
 ```
 
-These samples represent future observations predicted by the fitted model.
+These samples represent future observations predicted by the fitted
+model.
 
 ### Example Posterior Predictive Check
 
-For illustration, a posterior predictive distribution may be generated for a single qualification
-study.
+For illustration, a posterior predictive distribution may be generated
+for a single qualification study.
 
 ```{r}
 pp <- fit$draws(
@@ -595,53 +625,61 @@ ggplot(
 
 ### Interpretation
 
-The density curve represents the posterior predictive distribution for a single qualification study.
+The density curve represents the posterior predictive distribution for a
+single qualification study.
 
 The red vertical line represents the observed GMR from that study.
 
-Posterior predictive checks evaluate whether the observed value appears plausible under the
-predictive distribution generated by the model.
+Posterior predictive checks evaluate whether the observed value appears
+plausible under the predictive distribution generated by the model.
 
-A good fit is indicated when the observed value falls within a region of substantial posterior
-predictive density.
+A good fit is indicated when the observed value falls within a region of
+substantial posterior predictive density.
 
 When evaluating PPCs, several features should be considered:
 
 -   Does the observed value fall within the predictive distribution?
--   Is the observed value located near the centre or tail of the distribution?
+-   Is the observed value located near the centre or tail of the
+    distribution?
 -   Are predictive distributions consistently too narrow?
 -   Are predictive distributions consistently too wide?
 
-If observations frequently fall outside the predictive distributions, this may indicate that the
-model is not adequately capturing one or more sources of uncertainty.
+If observations frequently fall outside the predictive distributions,
+this may indicate that the model is not adequately capturing one or more
+sources of uncertainty.
 
-Conversely, if observed values consistently appear plausible under the predictive distributions,
-confidence increases that the model adequately describes both prediction bias and uncertainty.
+Conversely, if observed values consistently appear plausible under the
+predictive distributions, confidence increases that the model adequately
+describes both prediction bias and uncertainty.
 
 ### Role of PPCs During Model Development
 
-Posterior predictive checks were one of the principal criteria used during development of the final
-BHMA model.
+Posterior predictive checks were one of the principal criteria used
+during development of the final BHMA model.
 
-Models that systematically underestimated uncertainty produced predictive distributions that were
-too narrow and resulted in inadequate coverage of the qualification datasets.
+Models that systematically underestimated uncertainty produced
+predictive distributions that were too narrow and resulted in inadequate
+coverage of the qualification datasets.
 
-The final BHMA model was selected, in part, because its posterior predictive distributions more
-consistently reproduced the observed DDI studies across inhibitor categories.
+The final BHMA model was selected, in part, because its posterior
+predictive distributions more consistently reproduced the observed DDI
+studies across inhibitor categories.
 
 Examples of these qualification analyses are provided in Deliverable 4.
 
 ### Relationship to Predictive Intervals
 
-Posterior predictive checks provide a direct visual link between historical qualification datasets
-and future predictions.
+Posterior predictive checks provide a direct visual link between
+historical qualification datasets and future predictions.
 
-If the model can reproduce observations from historical qualification datasets, greater confidence
-can be placed in predictive intervals generated for future DDI scenarios.
+If the model can reproduce observations from historical qualification
+datasets, greater confidence can be placed in predictive intervals
+generated for future DDI scenarios.
 
-For this reason, PPCs should be considered a routine component of any BHMA qualification workflow.
+For this reason, PPCs should be considered a routine component of any
+BHMA qualification workflow.
 
-----------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------
 
 ## Interpretation of BHMA Parameters
 
@@ -672,7 +710,8 @@ fit$summary(
 
 Interpretation:
 
-These parameters quantify differences between observed and simulated variability.
+These parameters quantify differences between observed and simulated
+variability.
 
 ### Additional Uncertainty
 
@@ -684,8 +723,8 @@ fit$summary(
 
 Interpretation:
 
-These parameters control predictive interval width and represent uncertainty not captured by
-simulated variability.
+These parameters control predictive interval width and represent
+uncertainty not captured by simulated variability.
 
 ### Posterior Parameter Visualization
 
@@ -705,18 +744,19 @@ mcmc_areas(
 
 ### Interpretation
 
-The posterior distribution for `mean_BSV_bias` quantifies the average correction applied to
-SimCYP-predicted variability.
+The posterior distribution for `mean_BSV_bias` quantifies the average
+correction applied to SimCYP-predicted variability.
 
-The width of the distribution reflects uncertainty regarding the magnitude of the correction, while
-the location reflects the most likely value supported by the qualification data.
+The width of the distribution reflects uncertainty regarding the
+magnitude of the correction, while the location reflects the most likely
+value supported by the qualification data.
 
-----------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------
 
 ## Posterior Predictive Checks
 
-Posterior predictive checks assess whether the fitted model can reproduce the observed qualification
-datasets.
+Posterior predictive checks assess whether the fitted model can
+reproduce the observed qualification datasets.
 
 ```{r}
 pp <- fit$draws(
@@ -761,10 +801,11 @@ ggplot(
 
 ### Interpretation
 
-Each panel shows the posterior predictive distribution for a qualification study generated by the
-final BHMA model.
+Each panel shows the posterior predictive distribution for a
+qualification study generated by the final BHMA model.
 
-Observed values should appear plausible under the predictive distributions generated by the model.
+Observed values should appear plausible under the predictive
+distributions generated by the model.
 
 When evaluating PPCs, consider:
 
@@ -772,16 +813,20 @@ When evaluating PPCs, consider:
 -   Whether distributions are systematically too narrow or too wide
 -   Whether systematic differences exist across inhibitor classes
 
-The objective is not to predict the exact observed GMR in every study, but to ensure that future
-observations are consistent with the predictive distribution generated by the model.
+The objective is not to predict the exact observed GMR in every study,
+but to ensure that future observations are consistent with the
+predictive distribution generated by the model.
 
-----------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------
 
 ## Key Takeaways
 
 -   BHMA quantifies predictive performance uncertainty.
--   The model estimates both systematic bias and between-study variability.
+-   The model estimates both systematic bias and between-study
+    variability.
 -   Priors are most influential when qualification datasets are small.
--   Posterior predictive checks are an essential component of model evaluation.
--   The final BHMA model extends the original FHMA implementation through inhibitor-specific
-    effects, variability correction, and additional uncertainty terms.
+-   Posterior predictive checks are an essential component of model
+    evaluation.
+-   The final BHMA model extends the original FHMA implementation
+    through inhibitor-specific effects, variability correction, and
+    additional uncertainty terms.
