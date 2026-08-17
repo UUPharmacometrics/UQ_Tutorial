@@ -224,45 +224,58 @@ type.
 
 ### Introducing Subgroup-Specific Effects
 
-Exploratory analyses often reveal that predictive performance differs systematically across subsets of studies. In such cases, assuming a single global bias parameter may result in underestimation of uncertainty and poorer predictive performance.
+Exploratory analyses often reveal that predictive performance differs
+systematically across subsets of studies. In such cases, assuming a
+single global bias parameter may result in underestimation of
+uncertainty and poorer predictive performance.
 
-To account for these differences, the model can be extended to include subgroup-specific effects. Rather than assuming that all studies share the same prediction bias, separate parameters are estimated for groups expected to have distinct predictive behaviour.
+To account for these differences, the model can be extended to include
+subgroup-specific effects. Rather than assuming that all studies share
+the same prediction bias, separate parameters are estimated for groups
+expected to have distinct predictive behaviour.
 
-Subgroups may be defined based on scientific or mechanistic considerations. Examples include:
+Subgroups may be defined based on scientific or mechanistic
+considerations. Examples include:
 
-- enzyme systems (e.g., CYP3A4, CYP2D6, CYP2C9);
-- interaction mechanisms (e.g., competitive inhibition, mechanism-based inhibition, induction);
-- compound classes;
-- study design characteristics; or
-- other covariates believed to influence model performance.
+-   enzyme systems (e.g., CYP3A4, CYP2D6, CYP2C9);
+-   interaction mechanisms (e.g., competitive inhibition,
+    mechanism-based inhibition, induction);
+-   compound classes;
+-   study design characteristics; or
+-   other covariates believed to influence model performance.
 
-For example, PBPK models may predict interactions involving CYP3A4 substrates more accurately than interactions involving CYP2D6 substrates. Likewise, predictive performance may differ between competitive inhibitors and mechanism-based inhibitors because the underlying biological processes and model assumptions differ.
+For example, PBPK models may predict interactions involving CYP3A4
+substrates more accurately than interactions involving CYP2D6
+substrates. Likewise, predictive performance may differ between
+competitive inhibitors and mechanism-based inhibitors because the
+underlying biological processes and model assumptions differ.
 
-These systematic differences can be incorporated through subgroup-specific bias parameters. Conceptually, the model changes from estimating a single global bias parameter,
+These systematic differences can be incorporated through
+subgroup-specific bias parameters. Conceptually, the model changes from
+estimating a single global bias parameter, $\beta$ to estimating
+subgroup-specific parameters, $\beta_j$, where $j$ represents the
+subgroup of interest.
 
-$\beta$
+This allows the model to learn whether predictions are consistently
+over- or under-predicted within particular categories while borrowing
+information across studies through the hierarchical structure.
+Consequently, uncertainty estimates become better aligned with the
+observed predictive performance of each subgroup.
 
-to estimating subgroup-specific parameters,
-
-$\beta_j$,
-
-where $j$ represents the subgroup of interest.
-
-This allows the model to learn whether predictions are consistently over- or under-predicted within particular categories while borrowing information across studies through the hierarchical structure. Consequently, uncertainty estimates become better aligned with the observed predictive performance of each subgroup.
-
-The choice of subgroup definitions should be guided by scientific knowledge, data availability, and exploratory analyses. Introducing unnecessary subgroup effects may increase model complexity without improving predictive performance, whereas appropriate subgrouping can substantially improve calibration of predictive intervals.
+The choice of subgroup definitions should be guided by scientific
+knowledge, data availability, and exploratory analyses. Introducing
+unnecessary subgroup effects may increase model complexity without
+improving predictive performance, whereas appropriate subgrouping can
+substantially improve calibration of predictive intervals.
 
 ### Introducing Variability Correction
 
 Further analyses demonstrated that discrepancies existed not only in
 predicted GMR values, but also in predicted variability.
 
-The parameter
-
-$\beta_{BSV}$
-
-was therefore introduced to quantify systematic differences between
-observed and simulated between-subject variability.
+The parameter $\beta_{BSV}$ was therefore introduced to quantify
+systematic differences between observed and simulated between-subject
+variability.
 
 ### Introducing Additional Uncertainty
 
@@ -270,10 +283,7 @@ Even after correcting GMR and variability predictions, substantial
 residual uncertainty remained.
 
 To account for this, inhibitor-specific residual variance parameters
-
-$\sigma_{stu,TIN}$
-
-were introduced.
+$\sigma_{stu,TIN}$ were introduced.
 
 These parameters capture uncertainty not explained by:
 
@@ -305,31 +315,42 @@ The final model was selected because it:
 
 ### Motivation
 
-As part of model development, a frequentist hierarchical meta-analysis (FHMA) model was implemented alongside the Bayesian approach.
+As part of model development, a frequentist hierarchical meta-analysis
+(FHMA) model was implemented alongside the Bayesian approach.
 
-Developing both frequentist and Bayesian implementations can provide several advantages:
+Developing both frequentist and Bayesian implementations can provide
+several advantages:
 
-- evaluation of the underlying model structure using different estimation frameworks;
-- comparison of parameter estimates and uncertainty measures;
-- assessment of robustness of model conclusions;
-- support for model qualification and diagnostic evaluation; and
-- increased confidence that results are driven by the data rather than the estimation method.
+-   evaluation of the underlying model structure using different
+    estimation frameworks;
+-   comparison of parameter estimates and uncertainty measures;
+-   assessment of robustness of model conclusions;
+-   support for model qualification and diagnostic evaluation; and
+-   increased confidence that results are driven by the data rather than
+    the estimation method.
 
-The frequentist implementation was therefore used as a complementary tool during model development and evaluation.
+The frequentist implementation was therefore used as a complementary
+tool during model development and evaluation.
 
 ### Model Structure
 
-The FHMA model was designed to characterise systematic prediction bias, variability prediction performance, and between-study heterogeneity across qualification datasets.
+The FHMA model was designed to characterise systematic prediction bias,
+variability prediction performance, and between-study heterogeneity
+across qualification datasets.
 
 The model includes components that:
 
-- quantify systematic differences between observed and predicted outcomes;
-- evaluate the accuracy of predicted variability measures;
-- account for unexplained uncertainty;
-- describe heterogeneity between studies; and
-- combine these sources of uncertainty within a hierarchical framework.
+-   quantify systematic differences between observed and predicted
+    outcomes;
+-   evaluate the accuracy of predicted variability measures;
+-   account for unexplained uncertainty;
+-   describe heterogeneity between studies; and
+-   combine these sources of uncertainty within a hierarchical
+    framework.
 
-The resulting likelihood simultaneously evaluates agreement between observed and predicted central tendencies and agreement between observed and predicted variability measures.
+The resulting likelihood simultaneously evaluates agreement between
+observed and predicted central tendencies and agreement between observed
+and predicted variability measures.
 
 ### NONMEM Implementation
 
@@ -372,32 +393,40 @@ $OMEGA  1.6615  ;      1 BSV
 
 ### Model Evaluation
 
-The FHMA model served as an important step in understanding model performance and identifying opportunities for refinement.
+The FHMA model served as an important step in understanding model
+performance and identifying opportunities for refinement.
 
 Model evaluation focused on:
 
-- overall prediction bias;
-- agreement between observed and predicted variability;
-- magnitude of between-study heterogeneity;
-- predictive performance across different study types;
-- parameter precision and identifiability; and
-- goodness-of-fit diagnostics.
+-   overall prediction bias;
+-   agreement between observed and predicted variability;
+-   magnitude of between-study heterogeneity;
+-   predictive performance across different study types;
+-   parameter precision and identifiability; and
+-   goodness-of-fit diagnostics.
 
-These assessments help determine whether the proposed model adequately captures both systematic trends and residual uncertainty within the qualification dataset.
+These assessments help determine whether the proposed model adequately
+captures both systematic trends and residual uncertainty within the
+qualification dataset.
 
 ### Role in the Overall Modelling Strategy
 
-The frequentist implementation should not be viewed as a competing approach to the Bayesian model, but rather as a complementary component of the model development process.
+The frequentist implementation should not be viewed as a competing
+approach to the Bayesian model, but rather as a complementary component
+of the model development process.
 
 Frequentist hierarchical models can be useful for:
 
-- rapid evaluation of alternative model structures;
-- initial estimation of key parameters;
-- comparison with Bayesian results;
-- verification of model assumptions; and
-- assessing the impact of different sources of uncertainty.
+-   rapid evaluation of alternative model structures;
+-   initial estimation of key parameters;
+-   comparison with Bayesian results;
+-   verification of model assumptions; and
+-   assessing the impact of different sources of uncertainty.
 
-Insights gained from the FHMA analysis can subsequently inform development of more flexible Bayesian models, including the introduction of subgroup-specific effects, additional uncertainty components, or alternative hierarchical structures.
+Insights gained from the FHMA analysis can subsequently inform
+development of more flexible Bayesian models, including the introduction
+of subgroup-specific effects, additional uncertainty components, or
+alternative hierarchical structures.
 
 ------------------------------------------------------------------------
 
@@ -592,7 +621,7 @@ mcmc_dens_overlay(
 
 Indicators of a well-behaved fit include:
 
--   R̂ values close to 1
+-   $\hat{R}$ values close to 1
 -   Large effective sample sizes
 -   Good mixing across chains
 
@@ -694,7 +723,7 @@ substantial posterior predictive density.
 When evaluating PPCs, several features should be considered:
 
 -   Does the observed value fall within the predictive distribution?
--   Is the observed value located near the centre or tail of the
+-   Is the observed value located near the center or tail of the
     distribution?
 -   Are predictive distributions consistently too narrow?
 -   Are predictive distributions consistently too wide?
