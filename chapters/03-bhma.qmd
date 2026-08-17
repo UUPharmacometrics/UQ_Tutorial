@@ -189,12 +189,11 @@ These observations support a simple practical rule:
 
 ------------------------------------------------------------------------
 
-## Development of the Final BHMA Model
+## Development of a BHMA Model
 
 ### Initial Model
 
-The initial Bayesian implementation was a direct translation of the
-frequentist NONMEM model and estimated:
+The initial Bayesian implementation estimated:
 
 -   a single GMR bias term
 -   a single variability bias term
@@ -222,6 +221,36 @@ $\beta_{GMR,TIN}$
 
 allowing different corrections to be applied depending on inhibitor
 type.
+
+### Introducing Subgroup-Specific Effects
+
+Exploratory analyses often reveal that predictive performance differs systematically across subsets of studies. In such cases, assuming a single global bias parameter may result in underestimation of uncertainty and poorer predictive performance.
+
+To account for these differences, the model can be extended to include subgroup-specific effects. Rather than assuming that all studies share the same prediction bias, separate parameters are estimated for groups expected to have distinct predictive behaviour.
+
+Subgroups may be defined based on scientific or mechanistic considerations. Examples include:
+
+- enzyme systems (e.g., CYP3A4, CYP2D6, CYP2C9);
+- interaction mechanisms (e.g., competitive inhibition, mechanism-based inhibition, induction);
+- compound classes;
+- study design characteristics; or
+- other covariates believed to influence model performance.
+
+For example, PBPK models may predict interactions involving CYP3A4 substrates more accurately than interactions involving CYP2D6 substrates. Likewise, predictive performance may differ between competitive inhibitors and mechanism-based inhibitors because the underlying biological processes and model assumptions differ.
+
+These systematic differences can be incorporated through subgroup-specific bias parameters. Conceptually, the model changes from estimating a single global bias parameter,
+
+$\beta$
+
+to estimating subgroup-specific parameters,
+
+$\beta_j$,
+
+where $j$ represents the subgroup of interest.
+
+This allows the model to learn whether predictions are consistently over- or under-predicted within particular categories while borrowing information across studies through the hierarchical structure. Consequently, uncertainty estimates become better aligned with the observed predictive performance of each subgroup.
+
+The choice of subgroup definitions should be guided by scientific knowledge, data availability, and exploratory analyses. Introducing unnecessary subgroup effects may increase model complexity without improving predictive performance, whereas appropriate subgrouping can substantially improve calibration of predictive intervals.
 
 ### Introducing Variability Correction
 
@@ -270,32 +299,39 @@ The final model was selected because it:
 -   reproduced observed variability
 -   demonstrated robust performance across simulation scenarios
 
-### Candidate Models Evaluated
-
-| Model   | Features                     | Selected |
-|---------|------------------------------|----------|
-| Model 1 | Global bias                  | No       |
-| Model 2 | Global bias + BSV correction | No       |
-| Model 3 | Inhibitor-specific bias      | No       |
-| Model 4 | Full final model             | Yes      |
-
 ------------------------------------------------------------------------
 
 ## Frequentist Hierarchical Meta-Analysis (FHMA)
 
 ### Motivation
 
-As a complement to the development of the Bayesian implementation, a
-frequentist likelihood-based model was implemented in NONMEM.
+As part of model development, a frequentist hierarchical meta-analysis (FHMA) model was implemented alongside the Bayesian approach.
 
-The model estimated:
+Developing both frequentist and Bayesian implementations can provide several advantages:
 
--   $β_{GMR}$
--   $β_{BSV}$
--   $σ_{stu}$
--   $ω_{BSV}$
+- evaluation of the underlying model structure using different estimation frameworks;
+- comparison of parameter estimates and uncertainty measures;
+- assessment of robustness of model conclusions;
+- support for model qualification and diagnostic evaluation; and
+- increased confidence that results are driven by the data rather than the estimation method.
 
-### NONMEM Model
+The frequentist implementation was therefore used as a complementary tool during model development and evaluation.
+
+### Model Structure
+
+The FHMA model was designed to characterise systematic prediction bias, variability prediction performance, and between-study heterogeneity across qualification datasets.
+
+The model includes components that:
+
+- quantify systematic differences between observed and predicted outcomes;
+- evaluate the accuracy of predicted variability measures;
+- account for unexplained uncertainty;
+- describe heterogeneity between studies; and
+- combine these sources of uncertainty within a hierarchical framework.
+
+The resulting likelihood simultaneously evaluates agreement between observed and predicted central tendencies and agreement between observed and predicted variability measures.
+
+### NONMEM Implementation
 
 ``` nonmem
 $PROBLEM FHMA Frequentist Model
@@ -334,19 +370,38 @@ $THETA  1.405 ; 3 Sigma_stu
 $OMEGA  1.6615  ;      1 BSV
 ```
 
-### Interpretation
+### Model Evaluation
 
-The NONMEM model demonstrated:
+The FHMA model served as an important step in understanding model performance and identifying opportunities for refinement.
 
--   Minimal overall prediction bias
--   Good agreement in variability predictions
--   Significant between-study variability
+Model evaluation focused on:
 
-These observations motivated development of a Bayesian implementation.
+- overall prediction bias;
+- agreement between observed and predicted variability;
+- magnitude of between-study heterogeneity;
+- predictive performance across different study types;
+- parameter precision and identifiability; and
+- goodness-of-fit diagnostics.
+
+These assessments help determine whether the proposed model adequately captures both systematic trends and residual uncertainty within the qualification dataset.
+
+### Role in the Overall Modelling Strategy
+
+The frequentist implementation should not be viewed as a competing approach to the Bayesian model, but rather as a complementary component of the model development process.
+
+Frequentist hierarchical models can be useful for:
+
+- rapid evaluation of alternative model structures;
+- initial estimation of key parameters;
+- comparison with Bayesian results;
+- verification of model assumptions; and
+- assessing the impact of different sources of uncertainty.
+
+Insights gained from the FHMA analysis can subsequently inform development of more flexible Bayesian models, including the introduction of subgroup-specific effects, additional uncertainty components, or alternative hierarchical structures.
 
 ------------------------------------------------------------------------
 
-## Final BHMA Implementation
+## BHMA Implementation
 
 ### Overview
 
@@ -456,7 +511,7 @@ generated quantities {
 }
 ```
 
-### Fit Final BHMA Model
+### Fit BHMA Model
 
 ```{r}
 library(cmdstanr)
@@ -739,7 +794,7 @@ mcmc_areas(
       )
     )
   )
-)
+)+ylab("Density")
 ```
 
 ### Interpretation
@@ -750,72 +805,6 @@ correction applied to SimCYP-predicted variability.
 The width of the distribution reflects uncertainty regarding the
 magnitude of the correction, while the location reflects the most likely
 value supported by the qualification data.
-
-------------------------------------------------------------------------
-
-## Posterior Predictive Checks
-
-Posterior predictive checks assess whether the fitted model can
-reproduce the observed qualification datasets.
-
-```{r}
-pp <- fit$draws(
-  variables = "predR",
-  format = "draws_matrix"
-) %>%
-  as.data.frame()
-
-colnames(pp) <- seq_len(nrow(data))
-
-pp_long <- pp %>%
-  pivot_longer(
-    everything(),
-    names_to = "study_id",
-    values_to = "pred"
-  )
-
-ggplot(
-  pp_long %>%
-    filter(as.numeric(study_id) <= 9)
-) +
-  geom_histogram(
-    aes(pred),
-    bins = 30,
-    fill = "white",
-    colour = "black"
-  ) +
-  facet_wrap(
-    ~study_id,
-    scales = "free"
-  ) +
-  geom_vline(
-    data = data %>%
-      filter(study_id <= 9),
-    aes(xintercept = Obs_ratio),
-    colour = "red"
-  ) +
-  theme_classic()+
-  ylab("Count")+
-  xlab("Predicted GMR (fold change)")
-```
-
-### Interpretation
-
-Each panel shows the posterior predictive distribution for a
-qualification study generated by the final BHMA model.
-
-Observed values should appear plausible under the predictive
-distributions generated by the model.
-
-When evaluating PPCs, consider:
-
--   Whether observations generally fall within predictive distributions
--   Whether distributions are systematically too narrow or too wide
--   Whether systematic differences exist across inhibitor classes
-
-The objective is not to predict the exact observed GMR in every study,
-but to ensure that future observations are consistent with the
-predictive distribution generated by the model.
 
 ------------------------------------------------------------------------
 
