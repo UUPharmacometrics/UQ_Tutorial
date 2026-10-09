@@ -1,0 +1,672 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Tutorial: Uncertainty Quantification for Complex Models",
+    "section": "",
+    "text": "Introduction",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#authors",
+    "href": "index.html#authors",
+    "title": "Tutorial: Uncertainty Quantification for Complex Models",
+    "section": "Authors",
+    "text": "Authors\nThis tutorial and accompanying toolkit were developed as part of the CONFIRMS project.\n1Gustaf Wellhagen, 1Niels Hendrickx, 2Robin Svensson, 1Xiaomei Chen & 1Andrew Hooker for the CONFIRMS Consortium\n1Department of Pharmacy, Uppsala University, Uppsala, Sweden\n2Swedish Medical Products Agency, Uppsala, Sweden",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#how-to-use-this-tutorial",
+    "href": "index.html#how-to-use-this-tutorial",
+    "title": "Tutorial: Uncertainty Quantification for Complex Models",
+    "section": "How to Use This Tutorial",
+    "text": "How to Use This Tutorial\nThis book is intended to support practical implementation of uncertainty quantification (UQ) methods in model-informed drug development (MIDD).\nThe material is organised such that readers may either:\n\nread the book sequentially from beginning to end;\nfocus on individual chapters relevant to a specific application;\nuse the tutorial sections as worked examples of the proposed methods.\n\nReaders who are primarily interested in the theoretical foundations of the methods are encouraged to focus on the Bayesian Hierarchical Meta-Analysis (BHMA) and Probabilistic Sensitivity Analysis (PSA) chapters.\nReaders interested in applying or reproducing the analyses should make use of the accompanying GitHub repository:\nGitHub repository: https://github.com/UUPharmacometrics/UQ_Tutorial\nThe repository contains the Quarto (.qmd) source files used to generate this book, together with all supporting code, functions, and example analyses. Readers may:\n\nrun the tutorial code step-by-step to reproduce the results presented in the book;\ninspect the workflow used for data preparation, model fitting, uncertainty quantification, and visualisation;\nadapt the provided scripts and functions to their own datasets by replacing the example inputs with study-specific data;\nuse the examples as templates for implementing BHMA, PSA, and uncertainty combination methods in other MIDD applications.\n\nFor readers wishing to apply the methods to their own work, a practical approach is to identify the tutorial that most closely matches their use case, reproduce the example analysis, and then progressively replace the example data, model specifications, and assumptions with those relevant to their application. In most cases, only the data inputs and model-specific settings need to be modified, while the overall workflow and uncertainty quantification framework remain unchanged.\n\nSimulation Study Report\nThis book is intended to be read alongside the simulation study report (CONFIRMS Deliverable 4) and should not be considered a replacement for the full report.\nThe Deliverable describes:\n\nthe methodological development process;\nsimulation studies;\nmodel comparison exercises;\nqualification analyses;\njustification for selecting the final BHMA model.\n\nIn contrast, this book focuses on implementation and reproducibility.\nSpecifically, it demonstrates:\n\nhow qualification datasets are assembled;\nhow frequentist and Bayesian models are fitted;\nhow uncertainty estimates are generated;\nhow BHMA and PSA uncertainty are combined;\nhow uncertainty intervals can be interpreted for decision-making.\n\nReaders interested primarily in the scientific rationale and model selection process are encouraged to consult Deliverable 4, while readers seeking to reproduce the methodology may use this book as a practical guide.\n\n\nRepository Structure\nThe accompanying repository contains:\n\nQuarto source files;\nR functions;\nStan models;\nexample datasets;\nreproducible workflows.\n\nLinks to relevant scripts are provided throughout the book.",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduction.html",
+    "href": "chapters/01-introduction.html",
+    "title": "1  Background",
+    "section": "",
+    "text": "1.1 Model Development and Qualification\nModel-informed drug development (MIDD) plays an increasingly important role in modern regulatory decision-making. Mechanistic models, including physiologically based pharmacokinetic (PBPK) and quantitative systems pharmacology (QSP) models, are routinely used to predict drug exposure, drug-drug interactions (DDIs), and dosing strategies in special populations.\nHowever, these models are inherently complex and rely on numerous assumptions, experimental measurements, and model parameters. Uncertainty arises from multiple sources, including:\nA key challenge is that these uncertainties are often not fully characterised or communicated, potentially limiting confidence in model-based decisions.\nThe objective of uncertainty quantification (UQ) is therefore not only to estimate uncertainty associated with a prediction, but also to identify and understand the underlying sources of uncertainty and their implications for decision-making.\nBefore uncertainty can be quantified, a model must first be developed, qualified, and evaluated against relevant data.\nUncertainty quantification methods such as Bayesian hierarchical meta-analysis (BHMA) and probabilistic sensitivity analysis (PSA) are not intended to replace model development. Rather, they characterise the uncertainty that remains after a model has been established.\nIn the context of DDI prediction, model development typically begins with the construction of a mechanistic PBPK model informed by:\nOnce developed, the model must be evaluated against a qualification dataset. Such datasets contain studies for which both observed and predicted DDI outcomes are available and serve as the basis for assessing predictive performance.\nThe quality of the uncertainty assessment depends directly on the quality and diversity of the qualification dataset. If only a limited number of studies are available, estimates of bias and between-study variability may be highly uncertain. Conversely, large and diverse qualification datasets allow more robust estimation of uncertainty and improve confidence in future predictions.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Background</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduction.html#model-development-and-qualification",
+    "href": "chapters/01-introduction.html#model-development-and-qualification",
+    "title": "1  Background",
+    "section": "",
+    "text": "physicochemical properties;\nin vitro metabolism data;\ntransporter information;\nclinical pharmacokinetic observations;\nliterature-derived information.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Background</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduction.html#uncertainty-quantification",
+    "href": "chapters/01-introduction.html#uncertainty-quantification",
+    "title": "1  Background",
+    "section": "1.2 Uncertainty Quantification",
+    "text": "1.2 Uncertainty Quantification\nUncertainty quantification provides a structured framework to:\n\ncharacterise uncertainty in model inputs and outputs;\npropagate uncertainty through models;\nevaluate predictive reliability;\nsupport transparent decision-making.\n\nTwo complementary approaches form the foundation of this book.\n\n1.2.1 Predictive Performance Uncertainty (BHMA)\nBayesian hierarchical meta-analysis (BHMA) quantifies how well model predictions reproduce observed outcomes across multiple qualification studies.\nBHMA captures:\n\nsystematic prediction bias;\nbetween-study variability;\npredictive uncertainty;\nperformance across qualification datasets.\n\nThe resulting uncertainty estimates provide a measure of confidence in future predictions generated using a modelling platform.\n\n\n1.2.2 Parameter Uncertainty (PSA)\nProbabilistic sensitivity analysis (PSA) quantifies uncertainty arising from uncertain model inputs.\nExamples include:\n\nenzyme kinetic parameters;\nbinding parameters;\nphysiological variables;\nexperimental measurements.\n\nParameter uncertainty is propagated through a model by repeatedly sampling from parameter distributions and evaluating the resulting predictions.\nPSA therefore provides a complementary perspective on uncertainty by focusing on uncertainty in model inputs rather than uncertainty in model performance.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Background</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduction.html#combining-uncertainty-sources",
+    "href": "chapters/01-introduction.html#combining-uncertainty-sources",
+    "title": "1  Background",
+    "section": "1.3 Combining Uncertainty Sources",
+    "text": "1.3 Combining Uncertainty Sources\nBHMA and PSA address different components of uncertainty.\nBHMA primarily captures:\n\npredictive performance uncertainty;\nbetween-study variability;\nplatform-level uncertainty.\n\nPSA primarily captures:\n\nparameter uncertainty;\ndrug-specific uncertainty.\n\nNeither approach alone provides a complete picture.\nCombining both sources of uncertainty allows uncertainty estimates to reflect both parameter variability and historical model performance, resulting in a more realistic assessment of predictive confidence.\nThe combined use of BHMA and PSA forms the central theme of the workflows presented throughout this book.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Background</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduction.html#aim-of-this-book",
+    "href": "chapters/01-introduction.html#aim-of-this-book",
+    "title": "1  Background",
+    "section": "1.4 Aim of This Book",
+    "text": "1.4 Aim of This Book\nThis book provides:\n\nan introduction to uncertainty quantification for complex models;\nguidance on qualification dataset development;\nguidance on simulation-study planning;\npractical implementation of BHMA methods;\npractical implementation of PSA methods;\napproaches for combining uncertainty sources;\nrecommendations for uncertainty interpretation;\nguidance for regulatory decision-making.\n\nA strong emphasis is placed on reproducibility, transparency, and practical application in model-informed drug development.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Background</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduction.html#structure-of-the-book",
+    "href": "chapters/01-introduction.html#structure-of-the-book",
+    "title": "1  Background",
+    "section": "1.5 Structure of the Book",
+    "text": "1.5 Structure of the Book\nThe book is organised into four methodological chapters followed by a concluding chapter.\n\n1.5.1 Chapter 2: Data Management and Simulation Study Planning\nThis chapter describes:\n\nqualification datasets;\ncontext of use;\ninhibitor classifications;\ncandidate covariates;\nsimulation-study planning;\nvalidation dataset generation.\n\n\n\n1.5.2 Chapter 3: Bayesian Hierarchical Meta-Analysis\nThis chapter introduces:\n\nBHMA theory;\nprior specification;\nmodel development;\nfrequentist and Bayesian implementations;\ndiagnostics;\nparameter interpretation;\nposterior predictive checks.\n\n\n\n1.5.3 Chapter 4: Probabilistic Sensitivity Analysis\nThis chapter introduces:\n\nPSA theory;\nparameter-distribution selection;\nPSA implementation;\nuncertainty propagation;\ncombining PSA and BHMA uncertainty;\nuncertainty interval comparisons.\n\n\n\n1.5.4 Chapter 5: Conclusions\nThe final chapter discusses:\n\ninterpretation of uncertainty intervals;\nexposure-response considerations;\nregulatory decision-making;\nkey lessons learned from the CONFIRMS framework.\n\nTogether, these chapters provide a practical framework for assessing, communicating, and applying uncertainty in model-informed drug development.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Background</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-data-management.html",
+    "href": "chapters/02-data-management.html",
+    "title": "2  Qualification Data and Simulation Study Planning",
+    "section": "",
+    "text": "2.1 Overview\nBefore uncertainty can be quantified, an appropriate qualification dataset must be assembled and the context of use clearly defined.\nThe objective of this chapter is to describe:\nThese components form the foundation for the Bayesian hierarchical meta-analysis (BHMA) and probabilistic sensitivity analysis (PSA) approaches presented in subsequent chapters.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Qualification Data and Simulation Study Planning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-data-management.html#overview",
+    "href": "chapters/02-data-management.html#overview",
+    "title": "2  Qualification Data and Simulation Study Planning",
+    "section": "",
+    "text": "qualification datasets;\ncontext of use;\ncandidate covariates;\nsimulation-study planning;\nvalidation dataset generation.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Qualification Data and Simulation Study Planning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-data-management.html#qualification-datasets",
+    "href": "chapters/02-data-management.html#qualification-datasets",
+    "title": "2  Qualification Data and Simulation Study Planning",
+    "section": "2.2 Qualification Datasets",
+    "text": "2.2 Qualification Datasets\nQualification datasets form the foundation of the uncertainty assessment workflow described in this book.\nFor each study, relevant information may include:\n\nStudy identifier\nVictim drug\nPerpetrator drug\nObserved GMR\nPredicted GMR\nNumber of study participants\nDosing regimen\nPopulation characteristics\nMechanism of inhibition\nInhibitor strength category\n\nThese data provide the basis for estimating model bias and predictive variability using Bayesian hierarchical approaches.\nThe workflow adopted throughout this book therefore begins by defining and evaluating the qualification dataset before applying formal uncertainty quantification methods.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Qualification Data and Simulation Study Planning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-data-management.html#context-of-use",
+    "href": "chapters/02-data-management.html#context-of-use",
+    "title": "2  Qualification Data and Simulation Study Planning",
+    "section": "2.3 Context of Use",
+    "text": "2.3 Context of Use\nThe context of use (CoU) defines the scientific question that the model is intended to address.\nIn this tutorial, the primary objective is to predict changes in exposure of the victim drug following co-administration with an inhibitor.\nConsequently, qualification focuses on the ability of the modelling platform to predict victim-drug exposure changes across a range of inhibitor strengths and inhibition mechanisms.\nThe resulting uncertainty intervals should therefore be interpreted in the context of predictions for the victim drug rather than the inhibitor itself.\nAs always, the appropriate context of use must be defined before model qualification and uncertainty quantification are performed.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Qualification Data and Simulation Study Planning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-data-management.html#inhibitor-strength",
+    "href": "chapters/02-data-management.html#inhibitor-strength",
+    "title": "2  Qualification Data and Simulation Study Planning",
+    "section": "2.4 Inhibitor Strength",
+    "text": "2.4 Inhibitor Strength\nA particularly important characteristic in DDI prediction is inhibitor strength.\nRegulatory guidance commonly distinguishes:\n\nStrong inhibitors\nModerate inhibitors\nWeak inhibitors\n\nThese categories reflect the expected magnitude of enzyme inhibition and are associated with differing clinical risks.\nFrom a modelling perspective, predictive performance may vary across inhibitor strength categories.\nFor this reason, qualification datasets should ideally include studies covering a broad range of inhibitor strengths.\n\n2.4.1 Type of Inhibitor (TIN)\n\n\n\nTIN\nCategory\n\n\n\n\n1\nStrong inhibitor\n\n\n2\nModerate inhibitor\n\n\n3\nWeak inhibitor",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Qualification Data and Simulation Study Planning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-data-management.html#mechanism-of-inhibition",
+    "href": "chapters/02-data-management.html#mechanism-of-inhibition",
+    "title": "2  Qualification Data and Simulation Study Planning",
+    "section": "2.5 Mechanism of Inhibition",
+    "text": "2.5 Mechanism of Inhibition\nThe mechanism through which an inhibitor acts may also influence model performance and uncertainty.\nCommon mechanisms include:\n\nCompetitive inhibition\nNon-competitive inhibition\nMixed inhibition\nMechanism-based inhibition (MBI)\n\nCompetitive inhibition is typically characterised by reversible competition between substrate and inhibitor molecules.\nIn contrast, mechanism-based inhibition often results in time-dependent inactivation of enzymes and may produce larger or more persistent DDIs.\nBecause these mechanisms can differ substantially in both biology and model complexity, inhibition mechanism represents a potentially important source of variability in predictive performance.\nConsequently, inhibition mechanism may be considered as a candidate covariate when exploring sources of uncertainty using BHMA.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Qualification Data and Simulation Study Planning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-data-management.html#study-characteristics-and-potential-covariates",
+    "href": "chapters/02-data-management.html#study-characteristics-and-potential-covariates",
+    "title": "2  Qualification Data and Simulation Study Planning",
+    "section": "2.6 Study Characteristics and Potential Covariates",
+    "text": "2.6 Study Characteristics and Potential Covariates\nModel performance may depend on a range of study-level and compound-level characteristics.\nThese variables may explain part of the variability observed between studies and thus represent potential covariates in BHMA models.\nExamples include:\n\nInhibitor strength\nInhibition mechanism\nCYP enzyme involved\nVictim drug characteristics\nPerpetrator drug characteristics\nDosing regimen\nStudy design\nPopulation characteristics\nDDI magnitude\n\nThe inclusion of covariates should be guided by:\n\nBiological plausibility\nAvailability of data\nNumber of available studies\nIntended model complexity\n\nWhen validation datasets are limited, overly complex models may increase uncertainty rather than reduce it.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Qualification Data and Simulation Study Planning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-data-management.html#simulation-studies",
+    "href": "chapters/02-data-management.html#simulation-studies",
+    "title": "2  Qualification Data and Simulation Study Planning",
+    "section": "2.7 Simulation Studies",
+    "text": "2.7 Simulation Studies\nSimulation studies were used during development of the uncertainty quantification framework to evaluate:\n\nBias\nPrecision\nCoverage\nPrior sensitivity\nImpact of qualification dataset size\n\nSimulation studies provide a controlled environment in which the true parameter values are known and statistical properties of candidate methods can be evaluated.\n\n2.7.1 Key Findings\nThe simulation studies demonstrated that:\n\nPrior influence decreases as the number of validation studies increases.\nVariability estimates are more sensitive to prior assumptions than bias estimates.\nPredictive intervals become more stable as qualification datasets grow.\nLarger qualification datasets result in more robust uncertainty estimates.\n\nThese findings informed both model development and selection of the final BHMA framework.\nDetailed simulation results are reported in Deliverable 4.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Qualification Data and Simulation Study Planning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-data-management.html#validation-datasets",
+    "href": "chapters/02-data-management.html#validation-datasets",
+    "title": "2  Qualification Data and Simulation Study Planning",
+    "section": "2.8 Validation Datasets",
+    "text": "2.8 Validation Datasets\nIn practice, qualification datasets originate from:\n\nClinical DDI studies\nSimCYP simulations\n\nA qualification exercise requires both observed and predicted outcomes so that predictive performance may be evaluated.\nFor demonstration purposes, the remainder of this book uses simulated validation datasets.\n\n2.8.1 Example Qualification Dataset\n\n\nCode\nlibrary(tidyverse)\n\nsource(\n  \"../code/simulation/generate_validation_data_model_F.R\"\n)\n\nset.seed(123)\n\ndata &lt;- generate_validation_data_model_F(\n  n_studies = 50,\n  n_sub = 15\n)\n\nhead(data)\n\n\n# A tibble: 6 × 8\n  study_id  NSub   CYP   TIN Obs_BSV_of_ratio Obs_ratio BSV_simcyp_pred\n     &lt;int&gt; &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;            &lt;dbl&gt;     &lt;dbl&gt;           &lt;dbl&gt;\n1        1    21     1     2           0.267       5.56           0.197\n2        2    10     3     1           0.246       2.86           0.177\n3        3    21     1     3           0.184       1.61           0.193\n4        4    14     3     1           0.394       2.69           0.343\n5        5    10     2     1           0.0930      2.09           0.157\n6        6    22     1     2           0.352       2.06           0.354\n# ℹ 1 more variable: simcyp_ratio &lt;dbl&gt;",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Qualification Data and Simulation Study Planning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-bhma.html",
+    "href": "chapters/03-bhma.html",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "",
+    "text": "3.1 Overview\nBayesian hierarchical meta-analysis (BHMA) is used to quantify uncertainty in model predictions across multiple validation studies.\nFor model-informed drug development applications, qualification datasets often contain observed and predicted outcomes from a collection of studies. Although a model may perform well on average, predictive performance is rarely identical across all studies. Consequently, uncertainty associated with model performance must be quantified before predictions can be used confidently for decision-making.\nBHMA addresses this problem by estimating:\nIn the context of DDI assessment, BHMA provides a quantitative framework for evaluating how reliably a modelling platform predicts observed drug-drug interactions across a range of compounds and study conditions.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-bhma.html#overview",
+    "href": "chapters/03-bhma.html#overview",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "",
+    "text": "Systematic bias between observed and predicted outcomes\nBetween-study variability in model performance\nUncertainty in future predictions",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-bhma.html#why-use-bhma",
+    "href": "chapters/03-bhma.html#why-use-bhma",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.2 Why Use BHMA?",
+    "text": "3.2 Why Use BHMA?\nTraditional model qualification often relies on visual predictive checks or summary statistics.\nWhile useful, these approaches typically do not provide a rigorous estimate of prediction uncertainty.\nBHMA provides several advantages:\n\nExplicit quantification of model bias\nEstimation of between-study variability\nProbabilistic prediction intervals\nDirect incorporation of uncertainty into future predictions\n\nThese features make BHMA particularly useful when model predictions are used to support regulatory or clinical decisions.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-bhma.html#model-formulation",
+    "href": "chapters/03-bhma.html#model-formulation",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.3 Model Formulation",
+    "text": "3.3 Model Formulation\nLet:\n\n\\(GMR_{obs,i}\\) denote the observed geometric mean ratio (GMR) in study (i)\n\\(GMR_{pred,i}\\) denote the predicted GMR in study (i)\n\nWe model the log-transformed GMR:\n\\(\\log(GMR_{obs,i}) \\sim \\mathcal{N}\\Big( \\log(GMR_{pred,i}) + \\beta_{GMR},\\sqrt{\\sigma_{obs,i}^{2}+\\sigma_{stu}^{2}} \\Big)\\)\nwhere:\n\n\\(\\beta_{GMR}\\) = systematic bias\n\\(\\sigma_{obs}\\) = within-study uncertainty\n\\(\\sigma_{stu}\\) = between-study variability\n\nThe parameter \\(\\beta_{GMR}\\) captures systematic over- or underprediction, while \\(\\sigma_{stu}\\) quantifies variability in predictive performance across studies.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-bhma.html#prior-specification",
+    "href": "chapters/03-bhma.html#prior-specification",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.4 Prior Specification",
+    "text": "3.4 Prior Specification\nAs with any Bayesian analysis, prior distributions must be specified.\nPriors represent information available before analysing the qualification dataset.\nIn this tutorial, weakly informative priors are used:\n\\(\\beta_{GMR} \\sim \\mathcal{N}(0,1)\\)\n\\(\\sigma_{stu} \\sim HalfCauchy(0,1)\\)\nThe prior for (\\(\\beta_{GMR}\\)) reflects an expectation that model predictions are approximately unbiased while allowing substantial deviations if supported by the data.\nThe prior for \\(\\sigma_{stu}\\) favours smaller values of variability while allowing larger uncertainty when supported by the validation dataset.\n\n3.4.1 Sources of Prior Information\nPrior distributions may be informed by:\n\nHistorical qualification datasets\nPrevious PBPK qualification studies\nPublished model evaluations\nExpert knowledge\nRegulatory experience\n\nWhen prior information is limited, weakly informative priors are generally preferred.\nWhen substantial historical evidence exists, more informative priors may be used, particularly when only a small number of validation studies are available.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-bhma.html#influence-of-priors-and-validation-dataset-size",
+    "href": "chapters/03-bhma.html#influence-of-priors-and-validation-dataset-size",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.5 Influence of Priors and Validation Dataset Size",
+    "text": "3.5 Influence of Priors and Validation Dataset Size\nBayesian inference combines prior information and observed data:\n\\(Posterior \\propto Likelihood \\times Prior\\)\n\n3.5.1 Small Qualification Datasets\nWhen only a limited number of validation studies are available:\n\nPosterior estimates may depend more strongly on prior assumptions\nEstimates of between-study variability may be unstable\nPredictive intervals may differ across reasonable prior specifications\n\nConsequently, prior selection becomes particularly important when fewer than approximately 10–20 studies are available.\n\n\n3.5.2 Large Qualification Datasets\nAs the number of validation studies increases:\n\nPosterior estimates become increasingly data-driven\nThe influence of priors decreases\nDifferent reasonable priors tend to produce similar results\n\nIn this setting, uncertainty estimates are typically more robust.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-bhma.html#prior-sensitivity-analysis",
+    "href": "chapters/03-bhma.html#prior-sensitivity-analysis",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.6 Prior Sensitivity Analysis",
+    "text": "3.6 Prior Sensitivity Analysis\nA standard Bayesian practice is to assess the sensitivity of conclusions to prior assumptions.\nThis can be achieved by repeating the analysis using several plausible prior specifications.\n\n\n\n\n\n\n\n\nScenario\nPrior for \\(\\beta_{GMR}\\)\nPrior for \\(\\sigma_{stu}\\)\n\n\n\n\nBaseline\n\\(\\mathcal{N}(0,1)\\)\nHalfCauchy(0,1)\n\n\nMore informative\n\\(\\mathcal{N}(0,0.5)\\)\nHalfCauchy(0,0.5)\n\n\nLess informative\n\\(\\mathcal{N}(0,2)\\)\nHalfCauchy(0,2)\n\n\n\nIf posterior estimates remain stable across prior specifications, conclusions can be considered robust.\nConversely, substantial differences suggest that uncertainty estimates depend strongly on prior assumptions and should be interpreted cautiously.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-bhma.html#insights-from-simulation-studies",
+    "href": "chapters/03-bhma.html#insights-from-simulation-studies",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.7 Insights from Simulation Studies",
+    "text": "3.7 Insights from Simulation Studies\nSimulation studies performed during method development provide useful insight into prior influence.\nSeveral general observations emerged:\n\nPrior influence decreases as the number of validation studies increases.\nEstimates of between-study variability are generally more sensitive to prior assumptions than bias estimates.\nDifferent priors tend to converge toward similar posterior estimates when validation datasets become sufficiently large.\nPredictive intervals are most sensitive to prior assumptions when only a small number of validation studies are available.\n\nThese observations support a simple practical rule:\n\nPrior sensitivity analyses should always be performed, particularly when qualification datasets are small.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-bhma.html#development-of-a-bhma-model",
+    "href": "chapters/03-bhma.html#development-of-a-bhma-model",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.8 Development of a BHMA Model",
+    "text": "3.8 Development of a BHMA Model\n\n3.8.1 Initial Model\nThe initial Bayesian implementation estimated:\n\na single GMR bias term\na single variability bias term\na random effect on the variability bias term\na single between-study variability parameter\n\nAlthough this model captured overall uncertainty, it assumed that all DDI scenarios behaved similarly.\n\n\n3.8.2 Introducing Inhibitor-Specific Effects\nQualification datasets contained:\n\nStrong inhibitors\nModerate inhibitors\nWeak inhibitors\n\nExploratory analyses indicated that predictive performance differed between these classes.\nConsequently, a single global bias parameter was replaced with inhibitor-specific parameters:\n\\(\\beta_{GMR,TIN}\\)\nallowing different corrections to be applied depending on inhibitor type.\n\n\n3.8.3 Introducing Subgroup-Specific Effects\nExploratory analyses often reveal that predictive performance differs systematically across subsets of studies. In such cases, assuming a single global bias parameter may result in underestimation of uncertainty and poorer predictive performance.\nTo account for these differences, the model can be extended to include subgroup-specific effects. Rather than assuming that all studies share the same prediction bias, separate parameters are estimated for groups expected to have distinct predictive behaviour.\nSubgroups may be defined based on scientific or mechanistic considerations. Examples include:\n\nenzyme systems (e.g., CYP3A4, CYP2D6, CYP2C9);\ninteraction mechanisms (e.g., competitive inhibition, mechanism-based inhibition, induction);\ncompound classes;\nstudy design characteristics; or\nother covariates believed to influence model performance.\n\nFor example, PBPK models may predict interactions involving CYP3A4 substrates more accurately than interactions involving CYP2D6 substrates. Likewise, predictive performance may differ between competitive inhibitors and mechanism-based inhibitors because the underlying biological processes and model assumptions differ.\nThese systematic differences can be incorporated through subgroup-specific bias parameters. Conceptually, the model changes from estimating a single global bias parameter, \\(\\beta\\) to estimating subgroup-specific parameters, \\(\\beta_j\\), where \\(j\\) represents the subgroup of interest.\nThis allows the model to learn whether predictions are consistently over- or under-predicted within particular categories while borrowing information across studies through the hierarchical structure. Consequently, uncertainty estimates become better aligned with the observed predictive performance of each subgroup.\nThe choice of subgroup definitions should be guided by scientific knowledge, data availability, and exploratory analyses. Introducing unnecessary subgroup effects may increase model complexity without improving predictive performance, whereas appropriate subgrouping can substantially improve calibration of predictive intervals.\n\n\n3.8.4 Introducing Variability Correction\nFurther analyses demonstrated that discrepancies existed not only in predicted GMR values, but also in predicted variability.\nThe parameter \\(\\beta_{BSV}\\) was therefore introduced to quantify systematic differences between observed and simulated between-subject variability.\n\n\n3.8.5 Introducing Additional Uncertainty\nEven after correcting GMR and variability predictions, substantial residual uncertainty remained.\nTo account for this, inhibitor-specific residual variance parameters \\(\\sigma_{stu,TIN}\\) were introduced.\nThese parameters capture uncertainty not explained by:\n\nsample size\npredicted variability\nsystematic bias corrections\n\nand contribute directly to predictive interval width.\n\n\n3.8.6 Selecting the Final Model\nSeveral candidate models were evaluated using:\n\nsimulation studies\npredictive interval coverage\nconvergence diagnostics\nposterior predictive checks\n\nThe final model was selected because it:\n\nproduced the most reliable predictive intervals\ncaptured inhibitor-specific behaviour\nreproduced observed variability\ndemonstrated robust performance across simulation scenarios",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-bhma.html#frequentist-hierarchical-meta-analysis-fhma",
+    "href": "chapters/03-bhma.html#frequentist-hierarchical-meta-analysis-fhma",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.9 Frequentist Hierarchical Meta-Analysis (FHMA)",
+    "text": "3.9 Frequentist Hierarchical Meta-Analysis (FHMA)\n\n3.9.1 Motivation\nAs part of model development, a frequentist hierarchical meta-analysis (FHMA) model was implemented alongside the Bayesian approach.\nDeveloping both frequentist and Bayesian implementations can provide several advantages:\n\nevaluation of the underlying model structure using different estimation frameworks;\ncomparison of parameter estimates and uncertainty measures;\nassessment of robustness of model conclusions;\nsupport for model qualification and diagnostic evaluation; and\nincreased confidence that results are driven by the data rather than the estimation method.\n\nThe frequentist implementation was therefore used as a complementary tool during model development and evaluation.\n\n\n3.9.2 Model Structure\nThe FHMA model was designed to characterise systematic prediction bias, variability prediction performance, and between-study heterogeneity across qualification datasets.\nThe model includes components that:\n\nquantify systematic differences between observed and predicted outcomes;\nevaluate the accuracy of predicted variability measures;\naccount for unexplained uncertainty;\ndescribe heterogeneity between studies; and\ncombine these sources of uncertainty within a hierarchical framework.\n\nThe resulting likelihood simultaneously evaluates agreement between observed and predicted central tendencies and agreement between observed and predicted variability measures.\n\n\n3.9.3 NONMEM Implementation\n$PROBLEM FHMA Frequentist Model\n\n$INPUT\nID ITYPE PGM PGSD NSUJ BSVBIA NSIM DVID DV REP\n\n$DATA data.dat IGNORE=@\n\nBETA_GMR = THETA(1)\nBETA_BSV = THETA(2) + ETA(1)\nSIGMA_STU = THETA(3)\n\nLOG_CORR_RATIO = LOG(PGM) + BETA_GMR\nTRUE_BSV = LOG(PGSD)**2 * EXP(BETA_BSV)\nSHAPE = NSUJ/2\nSCALE = TRUE_BSV/SHAPE\nRATE = 1/SCALE\nTOTAL_VAR_OF_RATIO = TRUE_BSV/NSUJ + SIGMA_STU\nTOTAL_SD_OF_VAR = SQRT(TOTAL_VAR_OF_RATIO)\n\n ; Log-Likelihood for observation DV\n ; Formula: (k-1)*ln(x) - (x/theta) - k*ln(theta) - ln(Gamma(k))\n\nIF(DVID.EQ.1) LOGL = -0.5 * LOG(2 * 3.14159 * TOTAL_VAR_OF_RATIO) - (LOG(DV)) - (LOG(DV) - LOG_CORR_RATIO)**2 / (2 * TOTAL_VAR_OF_RATIO)\nIF (DVID.EQ.2) LOGL = (SHAPE-1)*LOG(LOG(DV)**2) - (LOG(DV)**2/SCALE) - SHAPE*LOG(SCALE) - GAMLN(SHAPE)\nY = -2*LOGL ; Custom likelihood\n\n$ESTIMATION METHOD=1 -2LL LAPL\n$COVARIANCE UNCONDITIONAL PFCOND=1 PRECOND=1\n\n$THETA  -0.0568 ; 1 Beta_gmr\n$THETA  0.0321 ; 2 Beta_BSV\n$THETA  1.405 ; 3 Sigma_stu\n\n$OMEGA  1.6615  ;      1 BSV\n\n\n3.9.4 Model Evaluation\nThe FHMA model served as an important step in understanding model performance and identifying opportunities for refinement.\nModel evaluation focused on:\n\noverall prediction bias;\nagreement between observed and predicted variability;\nmagnitude of between-study heterogeneity;\npredictive performance across different study types;\nparameter precision and identifiability; and\ngoodness-of-fit diagnostics.\n\nThese assessments help determine whether the proposed model adequately captures both systematic trends and residual uncertainty within the qualification dataset.\n\n\n3.9.5 Role in the Overall Modelling Strategy\nThe frequentist implementation should not be viewed as a competing approach to the Bayesian model, but rather as a complementary component of the model development process.\nFrequentist hierarchical models can be useful for:\n\nrapid evaluation of alternative model structures;\ninitial estimation of key parameters;\ncomparison with Bayesian results;\nverification of model assumptions; and\nassessing the impact of different sources of uncertainty.\n\nInsights gained from the FHMA analysis can subsequently inform development of more flexible Bayesian models, including the introduction of subgroup-specific effects, additional uncertainty components, or alternative hierarchical structures.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-bhma.html#bhma-implementation",
+    "href": "chapters/03-bhma.html#bhma-implementation",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.10 BHMA Implementation",
+    "text": "3.10 BHMA Implementation\n\n3.10.1 Overview\nThe final model jointly models:\n\nDDI magnitude prediction bias\nVariability prediction bias\nAdditional unexplained uncertainty\nInhibitor-specific effects\n\n\n\n3.10.2 Conceptual Workflow\nSimCYP Prediction\n        ↓\nRatio Bias Correction\n        ↓\nCorrected GMR\n\nSimCYP BSV\n        ↓\nBSV Bias Correction\n        ↓\nCorrected BSV\n\nBoth streams\n        ↓\nAdditional Variability\n        ↓\nFinal Predictive Distribution\n\n\n3.10.3 Final Model Structure\n\\(\\log(GMR_{true,n}) = \\log(GMR_{pred,n}) + \\beta_{GMR,TIN}\\)\n\\(BSV_{true,n} = BSV_{pred,n} \\times \\exp(\\beta_{BSV,n})\\)\nAn inhibitor-specific variance component is added to account for unexplained uncertainty.\n\n\n3.10.4 Stan Model\ndata {\n  int&lt;lower=0&gt; N;\n  int&lt;lower=0&gt; K;\n  int&lt;lower=0&gt; L;\n  array[N] int NSub;\n  array[N] int CYP;\n  array[N] int TIN;\n  vector[N] Obs_BSV_of_ratio;\n  vector[N] Obs_ratio;\n  vector[N] BSV_simcyp_pred;\n  vector[N] simcyp_ratio;\n}\nparameters {\n  vector[L] ratio_bias_TIN;\n  real mean_BSV_bias;\n  real&lt;lower=0&gt; log_sd_BSV_bias;\n  vector&lt;lower=0&gt;[L] extra_var_TIN;\n  vector[N] BSV_bias_std; \n}\ntransformed parameters {\n  vector[N] mean_bias;\n  vector[N] log_corrected_ratio;\n  vector[N] BSV_bias;\n  vector[N] true_BSV_of_ratio;\n  vector[N] shape;\n  vector[N] scale;\n  vector[N] rate;\n  vector[N] extra_var_of_ratio;\n  vector[N] total_var_of_ratio;\n  vector[N] total_SD_of_ratio;\n\n  for (n in 1:N){\n    mean_bias[n] = ratio_bias_TIN[TIN[n]];\n    log_corrected_ratio[n] = log(simcyp_ratio[n]) + mean_bias[n];\n    BSV_bias[n] = mean_BSV_bias + BSV_bias_std[n] * log_sd_BSV_bias;\n    true_BSV_of_ratio[n] = exp(log(BSV_simcyp_pred[n]) + BSV_bias[n]);\n    shape[n] = NSub[n]/2.0; // alpha in STAN\n    scale[n] = true_BSV_of_ratio[n]/shape[n];\n    rate[n]  = 1/scale[n]; // beta in STAN\n    extra_var_of_ratio[n] = extra_var_TIN[TIN[n]];\n    total_var_of_ratio[n] = true_BSV_of_ratio[n]/NSub[n] + extra_var_of_ratio[n];\n    total_SD_of_ratio[n] = sqrt(total_var_of_ratio[n]);\n  }\n}\nmodel {\n  // adaptive priors (describing the random effects distributions)\n  BSV_bias_std ~ std_normal();\n  // hyper-priors (describing the priors for the parameters for the random effects distributions)\n  mean_BSV_bias ~ std_normal();\n  log_sd_BSV_bias ~ cauchy(0, 1);  \n  // regular priors\n  ratio_bias_TIN ~ std_normal();\n  extra_var_TIN ~ cauchy(0, 1);\n  // likelihood definition\n  Obs_BSV_of_ratio ~ gamma(shape, rate);\n  Obs_ratio ~ lognormal(log_corrected_ratio, total_SD_of_ratio);  \n}\ngenerated quantities {\n  array[N] real predBSV = gamma_rng(shape, rate);\n  array[N] real predR   = lognormal_rng(log_corrected_ratio, total_SD_of_ratio);\n  vector[N] log_lik;\n  for (n in 1:N) log_lik[n] = gamma_lpdf(Obs_BSV_of_ratio[n]|shape[n], rate[n]) + lognormal_lpdf(Obs_ratio[n]|log_corrected_ratio[n], total_SD_of_ratio[n]);\n}\n\n\n3.10.5 Fit BHMA Model\n\n\nCode\nlibrary(cmdstanr)\nlibrary(posterior)\nlibrary(bayesplot)\nlibrary(tidyverse)\n\nsource(\"../code/bhma/fit_bhma_final.R\")\nsource(\"../code/simulation/generate_validation_data_model_F.R\")\n\n\nset_cmdstan_path(\"../cmdstan-2.39.0/\")\n\ndata &lt;- generate_validation_data_model_F(\n  n_studies = 50,\n  n_sub=15\n)\n\nfit &lt;- fit_bhma_final(data)\n\n\nRunning MCMC with 4 parallel chains...\n\nChain 1 Iteration:    1 / 2000 [  0%]  (Warmup) \n\n\nChain 2 Iteration:    1 / 2000 [  0%]  (Warmup) \n\n\nChain 3 Iteration:    1 / 2000 [  0%]  (Warmup) \nChain 3 Iteration:  100 / 2000 [  5%]  (Warmup) \n\n\nChain 4 Iteration:    1 / 2000 [  0%]  (Warmup) \n\n\nChain 1 Iteration:  100 / 2000 [  5%]  (Warmup) \nChain 1 Iteration:  200 / 2000 [ 10%]  (Warmup) \nChain 1 Iteration:  300 / 2000 [ 15%]  (Warmup) \nChain 1 Iteration:  400 / 2000 [ 20%]  (Warmup) \nChain 1 Iteration:  500 / 2000 [ 25%]  (Warmup) \nChain 1 Iteration:  600 / 2000 [ 30%]  (Warmup) \nChain 1 Iteration:  700 / 2000 [ 35%]  (Warmup) \nChain 1 Iteration:  800 / 2000 [ 40%]  (Warmup) \nChain 1 Iteration:  900 / 2000 [ 45%]  (Warmup) \nChain 2 Iteration:  100 / 2000 [  5%]  (Warmup) \nChain 2 Iteration:  200 / 2000 [ 10%]  (Warmup) \nChain 2 Iteration:  300 / 2000 [ 15%]  (Warmup) \nChain 2 Iteration:  400 / 2000 [ 20%]  (Warmup) \nChain 2 Iteration:  500 / 2000 [ 25%]  (Warmup) \nChain 2 Iteration:  600 / 2000 [ 30%]  (Warmup) \nChain 2 Iteration:  700 / 2000 [ 35%]  (Warmup) \nChain 2 Iteration:  800 / 2000 [ 40%]  (Warmup) \n\n\nChain 3 Iteration:  200 / 2000 [ 10%]  (Warmup) \nChain 3 Iteration:  300 / 2000 [ 15%]  (Warmup) \nChain 3 Iteration:  400 / 2000 [ 20%]  (Warmup) \nChain 3 Iteration:  500 / 2000 [ 25%]  (Warmup) \nChain 3 Iteration:  600 / 2000 [ 30%]  (Warmup) \nChain 3 Iteration:  700 / 2000 [ 35%]  (Warmup) \nChain 3 Iteration:  800 / 2000 [ 40%]  (Warmup) \nChain 3 Iteration:  900 / 2000 [ 45%]  (Warmup) \n\n\nChain 4 Iteration:  100 / 2000 [  5%]  (Warmup) \nChain 4 Iteration:  200 / 2000 [ 10%]  (Warmup) \nChain 4 Iteration:  300 / 2000 [ 15%]  (Warmup) \nChain 4 Iteration:  400 / 2000 [ 20%]  (Warmup) \nChain 4 Iteration:  500 / 2000 [ 25%]  (Warmup) \nChain 1 Iteration: 1000 / 2000 [ 50%]  (Warmup) \nChain 1 Iteration: 1001 / 2000 [ 50%]  (Sampling) \nChain 1 Iteration: 1100 / 2000 [ 55%]  (Sampling) \nChain 1 Iteration: 1200 / 2000 [ 60%]  (Sampling) \nChain 2 Iteration:  900 / 2000 [ 45%]  (Warmup) \nChain 2 Iteration: 1000 / 2000 [ 50%]  (Warmup) \nChain 2 Iteration: 1001 / 2000 [ 50%]  (Sampling) \nChain 2 Iteration: 1100 / 2000 [ 55%]  (Sampling) \nChain 2 Iteration: 1200 / 2000 [ 60%]  (Sampling) \nChain 3 Iteration: 1000 / 2000 [ 50%]  (Warmup) \nChain 3 Iteration: 1001 / 2000 [ 50%]  (Sampling) \nChain 3 Iteration: 1100 / 2000 [ 55%]  (Sampling) \nChain 3 Iteration: 1200 / 2000 [ 60%]  (Sampling) \nChain 4 Iteration:  600 / 2000 [ 30%]  (Warmup) \nChain 4 Iteration:  700 / 2000 [ 35%]  (Warmup) \nChain 4 Iteration:  800 / 2000 [ 40%]  (Warmup) \nChain 4 Iteration:  900 / 2000 [ 45%]  (Warmup) \nChain 4 Iteration: 1000 / 2000 [ 50%]  (Warmup) \nChain 4 Iteration: 1001 / 2000 [ 50%]  (Sampling) \nChain 4 Iteration: 1100 / 2000 [ 55%]  (Sampling) \nChain 1 Iteration: 1300 / 2000 [ 65%]  (Sampling) \nChain 1 Iteration: 1400 / 2000 [ 70%]  (Sampling) \nChain 1 Iteration: 1500 / 2000 [ 75%]  (Sampling) \nChain 2 Iteration: 1300 / 2000 [ 65%]  (Sampling) \nChain 2 Iteration: 1400 / 2000 [ 70%]  (Sampling) \nChain 2 Iteration: 1500 / 2000 [ 75%]  (Sampling) \nChain 3 Iteration: 1300 / 2000 [ 65%]  (Sampling) \nChain 3 Iteration: 1400 / 2000 [ 70%]  (Sampling) \nChain 3 Iteration: 1500 / 2000 [ 75%]  (Sampling) \nChain 4 Iteration: 1200 / 2000 [ 60%]  (Sampling) \nChain 4 Iteration: 1300 / 2000 [ 65%]  (Sampling) \nChain 1 Iteration: 1600 / 2000 [ 80%]  (Sampling) \nChain 1 Iteration: 1700 / 2000 [ 85%]  (Sampling) \nChain 1 Iteration: 1800 / 2000 [ 90%]  (Sampling) \nChain 1 Iteration: 1900 / 2000 [ 95%]  (Sampling) \nChain 2 Iteration: 1600 / 2000 [ 80%]  (Sampling) \nChain 2 Iteration: 1700 / 2000 [ 85%]  (Sampling) \nChain 2 Iteration: 1800 / 2000 [ 90%]  (Sampling) \nChain 2 Iteration: 1900 / 2000 [ 95%]  (Sampling) \nChain 3 Iteration: 1600 / 2000 [ 80%]  (Sampling) \nChain 3 Iteration: 1700 / 2000 [ 85%]  (Sampling) \nChain 3 Iteration: 1800 / 2000 [ 90%]  (Sampling) \nChain 3 Iteration: 1900 / 2000 [ 95%]  (Sampling) \nChain 4 Iteration: 1400 / 2000 [ 70%]  (Sampling) \nChain 4 Iteration: 1500 / 2000 [ 75%]  (Sampling) \nChain 4 Iteration: 1600 / 2000 [ 80%]  (Sampling) \nChain 4 Iteration: 1700 / 2000 [ 85%]  (Sampling) \nChain 1 Iteration: 2000 / 2000 [100%]  (Sampling) \nChain 2 Iteration: 2000 / 2000 [100%]  (Sampling) \nChain 3 Iteration: 2000 / 2000 [100%]  (Sampling) \nChain 4 Iteration: 1800 / 2000 [ 90%]  (Sampling) \nChain 4 Iteration: 1900 / 2000 [ 95%]  (Sampling) \nChain 4 Iteration: 2000 / 2000 [100%]  (Sampling) \nChain 1 finished in 0.7 seconds.\nChain 2 finished in 0.7 seconds.\nChain 3 finished in 0.6 seconds.\nChain 4 finished in 0.7 seconds.\n\nAll 4 chains finished successfully.\nMean chain execution time: 0.6 seconds.\nTotal execution time: 0.9 seconds.\n\n\nCode\ndraws &lt;- fit$draws(\n  variables = c(\n    \"ratio_bias_TIN\",\n    \"mean_BSV_bias\",\n    \"log_sd_BSV_bias\",\n    \"extra_var_TIN\"\n  )\n)\n\n\n\n\n3.10.6 Priors\nratio_bias_TIN ~ Normal(0,1)\nmean_BSV_bias ~ Normal(0,1)\nlog_sd_BSV_bias ~ Cauchy(0,1)\nextra_var_TIN ~ Half-Cauchy(0,1)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-bhma.html#diagnostics",
+    "href": "chapters/03-bhma.html#diagnostics",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.11 Diagnostics",
+    "text": "3.11 Diagnostics\n\n3.11.1 Posterior Summaries\n\n\nCode\nfit$summary(\n  variables = c(\n    \"ratio_bias_TIN\",\n    \"mean_BSV_bias\",\n    \"log_sd_BSV_bias\",\n    \"extra_var_TIN\"\n  )\n)\n\n\n# A tibble: 8 × 10\n  variable    mean  median     sd    mad       q5    q95  rhat ess_bulk ess_tail\n  &lt;chr&gt;      &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;    &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;\n1 ratio_b… -0.0532 -0.0530 0.0701 0.0657 -0.167   0.0576  1.00    4315.    2470.\n2 ratio_b… -0.0157 -0.0147 0.0599 0.0568 -0.114   0.0833  1.00    5112.    2766.\n3 ratio_b…  0.0216  0.0218 0.0644 0.0615 -0.0821  0.126   1.00    4918.    2656.\n4 mean_BS…  0.0493  0.0492 0.0501 0.0500 -0.0319  0.132   1.00    7168.    2831.\n5 log_sd_…  0.0559  0.0472 0.0421 0.0430  0.00386 0.136   1.00    3019.    2353.\n6 extra_v…  0.0598  0.0510 0.0373 0.0265  0.0210  0.129   1.00    5842.    2550.\n7 extra_v…  0.0551  0.0488 0.0303 0.0226  0.0214  0.111   1.00    4988.    2666.\n8 extra_v…  0.0591  0.0518 0.0312 0.0229  0.0253  0.116   1.00    5178.    2345.\n\n\n\n\n3.11.2 Trace Plots\n\n\nCode\nmcmc_trace(\n  as_draws_array(draws),\n  pars = c(\"mean_BSV_bias\",\n    \"log_sd_BSV_bias\")\n)\n\n\n\n\n\n\n\n\n\n\n\n3.11.3 Posterior Densities\n\n\nCode\nmcmc_dens_overlay(\n  as_draws_array(draws),\n  pars = c(\"mean_BSV_bias\",\n    \"log_sd_BSV_bias\")\n)\n\n\n\n\n\n\n\n\n\n\n\n3.11.4 Interpretation\nIndicators of a well-behaved fit include:\n\n\\(\\hat{R}\\) values close to 1\nLarge effective sample sizes\nGood mixing across chains\n\nPoor convergence may indicate:\n\ninsufficient sampling\nmodel misspecification\noverly influential priors",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-bhma.html#posterior-predictive-checks",
+    "href": "chapters/03-bhma.html#posterior-predictive-checks",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.12 Posterior Predictive Checks",
+    "text": "3.12 Posterior Predictive Checks\nPosterior predictive checks (PPCs) assess whether the fitted BHMA model is capable of reproducing data that resemble the observed qualification datasets.\nUnlike convergence diagnostics, which evaluate the behaviour of the Markov chains, PPCs evaluate the adequacy of the model itself.\nThe objective is to determine whether observations from the qualification dataset appear plausible under the posterior predictive distributions generated by the fitted model.\n\n3.12.1 Generate Posterior Predictive Distributions\nThe final BHMA model generates posterior predictive samples through the generated quantities block:\ngenerated quantities {\n  array[N] real predR =\n    lognormal_rng(\n      log_corrected_ratio,\n      total_SD_of_ratio\n    );\n}\nThese samples represent future observations predicted by the fitted model.\n\n\n3.12.2 Example Posterior Predictive Check\nFor illustration, a posterior predictive distribution may be generated for a single qualification study.\n\n\nCode\npp &lt;- fit$draws(\n  variables = c(\"predR\"),\n  format = \"draws_matrix\"\n) %&gt;%\n  as.data.frame()\n\ncolnames(pp) &lt;- 1:50\n\nppc &lt;- pp %&gt;%\n  pivot_longer(\n    cols = everything(),\n    names_to = \"ID\",\n    values_to = \"value\"\n  )\n\nggplot(\n  ppc %&gt;%\n    mutate(ID = as.numeric(ID)) %&gt;%\n    filter(ID &lt; 10)\n) +\n  geom_histogram(\n    aes(x = value),\n    fill = \"white\",\n    colour = \"black\"\n  ) +\n  facet_wrap(~ID, scales = \"free\") +\n  geom_vline(\n    data = data %&gt;%\n      filter(study_id &lt; 10) %&gt;% mutate(ID=study_id),\n    aes(xintercept = Obs_ratio),\n    colour = \"red\"\n  ) +\n  theme_classic()+\n  xlab(\"Predicted GMR (fold change)\")+\n  ylab(\"Count\")\n\n\n\n\n\n\n\n\n\n\n\n3.12.3 Interpretation\nThe density curve represents the posterior predictive distribution for a single qualification study.\nThe red vertical line represents the observed GMR from that study.\nPosterior predictive checks evaluate whether the observed value appears plausible under the predictive distribution generated by the model.\nA good fit is indicated when the observed value falls within a region of substantial posterior predictive density.\nWhen evaluating PPCs, several features should be considered:\n\nDoes the observed value fall within the predictive distribution?\nIs the observed value located near the center or tail of the distribution?\nAre predictive distributions consistently too narrow?\nAre predictive distributions consistently too wide?\n\nIf observations frequently fall outside the predictive distributions, this may indicate that the model is not adequately capturing one or more sources of uncertainty.\nConversely, if observed values consistently appear plausible under the predictive distributions, confidence increases that the model adequately describes both prediction bias and uncertainty.\n\n\n3.12.4 Role of PPCs During Model Development\nPosterior predictive checks were one of the principal criteria used during development of the final BHMA model.\nModels that systematically underestimated uncertainty produced predictive distributions that were too narrow and resulted in inadequate coverage of the qualification datasets.\nThe final BHMA model was selected, in part, because its posterior predictive distributions more consistently reproduced the observed DDI studies across inhibitor categories.\nExamples of these qualification analyses are provided in Deliverable 4.\n\n\n3.12.5 Relationship to Predictive Intervals\nPosterior predictive checks provide a direct visual link between historical qualification datasets and future predictions.\nIf the model can reproduce observations from historical qualification datasets, greater confidence can be placed in predictive intervals generated for future DDI scenarios.\nFor this reason, PPCs should be considered a routine component of any BHMA qualification workflow.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-bhma.html#interpretation-of-bhma-parameters",
+    "href": "chapters/03-bhma.html#interpretation-of-bhma-parameters",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.13 Interpretation of BHMA Parameters",
+    "text": "3.13 Interpretation of BHMA Parameters\n\n3.13.1 Ratio Bias by Inhibitor Class\n\n\nCode\nfit$summary(\n  variables = \"ratio_bias_TIN\"\n)\n\n\n# A tibble: 3 × 10\n  variable     mean  median     sd    mad      q5    q95  rhat ess_bulk ess_tail\n  &lt;chr&gt;       &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;\n1 ratio_bi… -0.0532 -0.0530 0.0701 0.0657 -0.167  0.0576  1.00    4315.    2470.\n2 ratio_bi… -0.0157 -0.0147 0.0599 0.0568 -0.114  0.0833  1.00    5112.    2766.\n3 ratio_bi…  0.0216  0.0218 0.0644 0.0615 -0.0821 0.126   1.00    4918.    2656.\n\n\nInterpretation:\n\nPositive values → overprediction\nNegative values → underprediction\nValues near zero → little systematic bias\n\n\n\n3.13.2 Variability Correction\n\n\nCode\nfit$summary(\n  variables = c(\n    \"mean_BSV_bias\",\n    \"log_sd_BSV_bias\"\n  )\n)\n\n\n# A tibble: 2 × 10\n  variable      mean median     sd    mad       q5   q95  rhat ess_bulk ess_tail\n  &lt;chr&gt;        &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;\n1 mean_BSV_b… 0.0493 0.0492 0.0501 0.0500 -0.0319  0.132  1.00    7168.    2831.\n2 log_sd_BSV… 0.0559 0.0472 0.0421 0.0430  0.00386 0.136  1.00    3019.    2353.\n\n\nInterpretation:\nThese parameters quantify differences between observed and simulated variability.\n\n\n3.13.3 Additional Uncertainty\n\n\nCode\nfit$summary(\n  variables = \"extra_var_TIN\"\n)\n\n\n# A tibble: 3 × 10\n  variable        mean median     sd    mad     q5   q95  rhat ess_bulk ess_tail\n  &lt;chr&gt;          &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;\n1 extra_var_TI… 0.0598 0.0510 0.0373 0.0265 0.0210 0.129  1.00    5842.    2550.\n2 extra_var_TI… 0.0551 0.0488 0.0303 0.0226 0.0214 0.111  1.00    4988.    2666.\n3 extra_var_TI… 0.0591 0.0518 0.0312 0.0229 0.0253 0.116  1.00    5178.    2345.\n\n\nInterpretation:\nThese parameters control predictive interval width and represent uncertainty not captured by simulated variability.\n\n\n3.13.4 Posterior Parameter Visualization\n\n\nCode\nmcmc_areas(\n  as_draws_array(\n    fit$draws(\n      variables = c(\n#        \"ratio_bias_TIN\",\n        \"mean_BSV_bias\"\n#        \"extra_var_TIN\"\n      )\n    )\n  )\n)+ylab(\"Density\")\n\n\n\n\n\n\n\n\n\n\n\n3.13.5 Interpretation\nThe posterior distribution for mean_BSV_bias quantifies the average correction applied to SimCYP-predicted variability.\nThe width of the distribution reflects uncertainty regarding the magnitude of the correction, while the location reflects the most likely value supported by the qualification data.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-bhma.html#key-takeaways",
+    "href": "chapters/03-bhma.html#key-takeaways",
+    "title": "3  Bayesian Hierarchical Meta-Analysis (BHMA)",
+    "section": "3.14 Key Takeaways",
+    "text": "3.14 Key Takeaways\n\nBHMA quantifies predictive performance uncertainty.\nThe model estimates both systematic bias and between-study variability.\nPriors are most influential when qualification datasets are small.\nPosterior predictive checks are an essential component of model evaluation.\nThe final BHMA model extends the original FHMA implementation through inhibitor-specific effects, variability correction, and additional uncertainty terms.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Bayesian Hierarchical Meta-Analysis (BHMA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html",
+    "href": "chapters/04-psa.html",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "",
+    "text": "4.1 Overview\nProbabilistic sensitivity analysis (PSA) quantifies uncertainty arising from uncertain model inputs by propagating parameter uncertainty through a computational model.\nWhereas BHMA focuses on uncertainty associated with predictive performance, PSA focuses on uncertainty associated with model parameters.\nTogether, these approaches provide complementary perspectives on uncertainty.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#theory",
+    "href": "chapters/04-psa.html#theory",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "4.2 Theory",
+    "text": "4.2 Theory\nLet \\(\\theta\\) represent one or more uncertain model parameters.\nWe define:\n\\(\\theta \\sim p(\\theta)\\)\nand model output:\n\\(Y = f(\\theta)\\)\nwhere (f) represents the prediction model.\nThe objective of PSA is to estimate the distribution of \\(Y\\) induced by uncertainty in \\(\\theta\\).\nThis is achieved by repeatedly:\n\nSampling parameters from their distributions.\nRunning the model.\nRecording the resulting prediction.\n\nAs the number of samples increases, the resulting distribution approximates the uncertainty in model outputs arising from uncertainty in model inputs.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#why-use-psa",
+    "href": "chapters/04-psa.html#why-use-psa",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "4.3 Why Use PSA?",
+    "text": "4.3 Why Use PSA?\nModel parameters are rarely known with certainty.\nSources of uncertainty may include:\n\nExperimental variability\nMeasurement error\nLimited sample sizes\nLiterature-derived estimates\nUncertainty in in vitro measurements\n\nEven if a model structure is correct, uncertainty in parameter values will lead to uncertainty in predictions.\nPSA provides a framework for quantifying and propagating this uncertainty.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#choosing-parameter-distributions",
+    "href": "chapters/04-psa.html#choosing-parameter-distributions",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "4.4 Choosing Parameter Distributions",
+    "text": "4.4 Choosing Parameter Distributions\nA key step in PSA is selecting an appropriate probability distribution for each uncertain parameter.\nThe chosen distribution should reflect available knowledge concerning the parameter and should be consistent with biological and experimental constraints.\nCommon choices include:\n\nNormal distributions\nLog-normal distributions\nUniform distributions\nTriangular distributions\n\n\n\n4.4.1 Example Distributions\n\n\nCode\nlibrary(tidyverse)\nlibrary(triangle)\n\nx &lt;- seq(0, 20, length.out = 1000)\n\ndist_df &lt;- bind_rows(\n  tibble(\n    x = x,\n    density = dunif(x, 5, 15),\n    distribution = \"Uniform\"\n  ),\n  tibble(\n    x = x,\n    density = dnorm(x, 10, 2),\n    distribution = \"Normal\"\n  ),\n  tibble(\n    x = x,\n    density = dtriangle(\n      x,\n      a = 5,\n      b = 15,\n      c = 10\n    ),\n    distribution = \"Triangular\"\n  )\n)\n\nggplot(\n  dist_df,\n  aes(\n    x = x,\n    y = density,\n    colour = distribution\n  )\n) +\n  geom_line(linewidth = 1) +\n  theme_classic() +\n  labs(\n    x = \"Parameter value\",\n    y = \"Probability density\"\n  ) +\n  ggtitle(\n    \"Example probability distributions used in PSA\"\n  )\n\n\n\n\n\n\n\n\n\n\n\n4.4.2 Interpretation\nDifferent distributions encode different assumptions regarding parameter uncertainty.\nThe uniform distribution assumes that all values within a specified range are equally plausible.\nThe triangular distribution assumes that one value is most likely while uncertainty decreases linearly away from this value.\nThe normal distribution assumes a symmetric uncertainty distribution centered around the most likely value.\nConsequently, two PSA analyses using the same parameter mean but different distributional assumptions may produce different uncertainty estimates.\nSelection of parameter distributions should therefore be based on available evidence rather than convenience.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#example-uncertainty-in-kcat",
+    "href": "chapters/04-psa.html#example-uncertainty-in-kcat",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "4.5 Example: Uncertainty in kcat",
+    "text": "4.5 Example: Uncertainty in kcat\nFor illustration, uncertainty is propagated through a single parameter, \\(k_{cat}\\).\nAlthough simplified, this example demonstrates the general principles of PSA.\nIn practical PBPK applications, uncertainty may be propagated through many parameters simultaneously.\nIn this example, uncertainty in \\(k_{cat}\\) is represented using a normal distribution defined by the estimated mean and standard error.\nThis reflects the assumption that uncertainty around the parameter estimate is approximately symmetric.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#psa-implementation",
+    "href": "chapters/04-psa.html#psa-implementation",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "4.6 PSA Implementation",
+    "text": "4.6 PSA Implementation\n\n\nCode\nsource(\"../code/psa/psa_sampling.R\")\nsource(\"../code/psa/psa_model.R\")\n\nparams &lt;- sample_psa_parameters(\n  n = 5000,\n  mean = 10.9,\n  se = 0.36\n)\n\npsa &lt;- predict_ddi_gmr(\n  params$kcat\n)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#psa-uncertainty-distribution",
+    "href": "chapters/04-psa.html#psa-uncertainty-distribution",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "4.7 PSA Uncertainty Distribution",
+    "text": "4.7 PSA Uncertainty Distribution\n\n\nCode\nhist(\n  psa,\n  breaks = 40,\n  main = \"PSA uncertainty distribution\",\n  xlab = \"Predicted GMR\"\n)\n\n\n\n\n\n\n\n\n\n\n4.7.1 Interpretation\nThe PSA distribution represents the range of outcomes that may occur due to uncertainty in model input parameters.\nIn this example, uncertainty arises from the parameter \\(k_{cat}\\).\nEach sample in the PSA distribution corresponds to:\n\nSampling a plausible value of \\(k_{cat}\\).\nRunning the DDI prediction model.\nRecording the predicted GMR.\n\nThe resulting distribution therefore reflects uncertainty associated with estimation of \\(k_{cat}\\).",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#interpreting-the-width-of-the-psa-distribution",
+    "href": "chapters/04-psa.html#interpreting-the-width-of-the-psa-distribution",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "4.8 Interpreting the Width of the PSA Distribution",
+    "text": "4.8 Interpreting the Width of the PSA Distribution\nThe width of the PSA distribution reflects how sensitive model outputs are to uncertainty in parameter values.\nA narrow distribution suggests:\n\nPredictions are relatively insensitive to parameter uncertainty.\nUncertainty in model inputs has limited impact on predicted GMR.\n\nA wide distribution suggests:\n\nPredictions are highly sensitive to parameter uncertainty.\nImproved parameter estimation may substantially reduce uncertainty.\n\nThus, PSA can identify situations where uncertainty in model inputs represents an important contributor to prediction uncertainty.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#what-psa-does-and-does-not-capture",
+    "href": "chapters/04-psa.html#what-psa-does-and-does-not-capture",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "4.9 What PSA Does and Does Not Capture",
+    "text": "4.9 What PSA Does and Does Not Capture\nPSA captures:\n\nParameter uncertainty\nInput uncertainty\nPropagated uncertainty in model outputs\n\nHowever, PSA does not capture:\n\nHistorical model performance\nQualification uncertainty\nPlatform-level prediction bias\nBetween-study variability\n\nThese sources of uncertainty are addressed through BHMA.\nConsequently, PSA alone should not be interpreted as a complete representation of predictive uncertainty.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#identifying-influential-parameters",
+    "href": "chapters/04-psa.html#identifying-influential-parameters",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "4.10 Identifying Influential Parameters",
+    "text": "4.10 Identifying Influential Parameters\nPSA may also be used to identify parameters that contribute most strongly to uncertainty.\nExamples include:\n\nEnzyme kinetic parameters\nInhibition constants\nPhysiological parameters\nProtein binding parameters\n\nIf a small number of parameters dominate uncertainty, future experimental efforts may focus on improving estimates of those parameters.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#relationship-to-bhma",
+    "href": "chapters/04-psa.html#relationship-to-bhma",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "4.11 Relationship to BHMA",
+    "text": "4.11 Relationship to BHMA\nPSA and BHMA address different aspects of uncertainty.\nBHMA captures:\n\nQualification uncertainty\nHistorical model performance\nBetween-study variability\n\nPSA captures:\n\nParameter uncertainty\nInput uncertainty\n\nNeither approach alone provides a complete picture of uncertainty.\nFor this reason, both approaches are combined in the next section.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#overview-1",
+    "href": "chapters/04-psa.html#overview-1",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "5.1 Overview",
+    "text": "5.1 Overview\nNeither Probabilistic Sensitivity Analysis (PSA) nor Bayesian Hierarchical Meta-Analysis (BHMA) alone provides a complete characterization of predictive uncertainty.\nPSA quantifies uncertainty arising from uncertain model inputs and parameters. BHMA quantifies uncertainty arising from historical predictive performance and qualification data.\nThese sources of uncertainty address different questions:\n\nPSA asks: How uncertain are the model inputs?\nBHMA asks: How reliable has the modelling platform been historically?\nCombined uncertainty asks: How uncertain is a future prediction after accounting for both sources of uncertainty?\n\nCombining PSA and BHMA therefore provides a more comprehensive estimate of predictive uncertainty than either approach alone.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#conceptual-framework",
+    "href": "chapters/04-psa.html#conceptual-framework",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "5.2 Conceptual Framework",
+    "text": "5.2 Conceptual Framework\nLet\n\\(Y_{PSA}\\)\nrepresent predictions obtained from a probabilistic sensitivity analysis, and let the BHMA model characterize systematic prediction bias and residual uncertainty observed during qualification.\nThe uncertainty combination process applies the uncertainty learned from qualification data to each PSA prediction.\nConceptually, the combined prediction may be represented as:\n\\(Y_{combined}=Y_{PSA}\\times U_{BHMA}\\)\nwhere\n\\(U_{BHMA}\\)\nrepresents uncertainty arising from historical predictive performance.\nThe resulting distribution reflects both parameter uncertainty and qualification uncertainty.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#generating-a-psa-distribution",
+    "href": "chapters/04-psa.html#generating-a-psa-distribution",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "5.3 Generating a PSA Distribution",
+    "text": "5.3 Generating a PSA Distribution\nWe first generate a PSA distribution representing uncertainty in model inputs.\n\n\nCode\nsource(\"../code/psa/psa_sampling.R\")\nsource(\"../code/psa/psa_model.R\")\n\nparams &lt;- sample_psa_parameters(\n  n = 5000,\n  mean = 10.9,\n  se = 0.36\n)\n\npsa &lt;- predict_ddi_gmr(\n  params$kcat\n)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#bhma-qualification-model",
+    "href": "chapters/04-psa.html#bhma-qualification-model",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "5.4 BHMA Qualification Model",
+    "text": "5.4 BHMA Qualification Model\nA BHMA model is fitted using qualification data.\n\n\nCode\nlibrary(cmdstanr)\n\nsource(\"../code/bhma/fit_bhma_final.R\")\nsource(\"../code/simulation/generate_validation_data_model_F.R\")\n\nset_cmdstan_path(\"../cmdstan-2.39.0/\")\n\ndata &lt;- generate_validation_data_model_F(\n  n_studies = 50,\n  n_sub = 15\n)\n\nfit &lt;- fit_bhma_final(data)\n\n\nRunning MCMC with 4 parallel chains...\n\nChain 1 Iteration:    1 / 2000 [  0%]  (Warmup) \nChain 1 Iteration:  100 / 2000 [  5%]  (Warmup) \nChain 1 Iteration:  200 / 2000 [ 10%]  (Warmup) \n\n\nChain 2 Iteration:    1 / 2000 [  0%]  (Warmup) \nChain 2 Iteration:  100 / 2000 [  5%]  (Warmup) \nChain 2 Iteration:  200 / 2000 [ 10%]  (Warmup) \nChain 2 Iteration:  300 / 2000 [ 15%]  (Warmup) \n\n\nChain 3 Iteration:    1 / 2000 [  0%]  (Warmup) \nChain 3 Iteration:  100 / 2000 [  5%]  (Warmup) \nChain 3 Iteration:  200 / 2000 [ 10%]  (Warmup) \nChain 3 Iteration:  300 / 2000 [ 15%]  (Warmup) \nChain 3 Iteration:  400 / 2000 [ 20%]  (Warmup) \n\n\nChain 4 Iteration:    1 / 2000 [  0%]  (Warmup) \nChain 4 Iteration:  100 / 2000 [  5%]  (Warmup) \nChain 4 Iteration:  200 / 2000 [ 10%]  (Warmup) \nChain 4 Iteration:  300 / 2000 [ 15%]  (Warmup) \n\n\nChain 1 Iteration:  300 / 2000 [ 15%]  (Warmup) \nChain 1 Iteration:  400 / 2000 [ 20%]  (Warmup) \nChain 1 Iteration:  500 / 2000 [ 25%]  (Warmup) \nChain 1 Iteration:  600 / 2000 [ 30%]  (Warmup) \nChain 1 Iteration:  700 / 2000 [ 35%]  (Warmup) \nChain 1 Iteration:  800 / 2000 [ 40%]  (Warmup) \nChain 1 Iteration:  900 / 2000 [ 45%]  (Warmup) \nChain 1 Iteration: 1000 / 2000 [ 50%]  (Warmup) \nChain 1 Iteration: 1001 / 2000 [ 50%]  (Sampling) \nChain 1 Iteration: 1100 / 2000 [ 55%]  (Sampling) \nChain 2 Iteration:  400 / 2000 [ 20%]  (Warmup) \nChain 2 Iteration:  500 / 2000 [ 25%]  (Warmup) \nChain 2 Iteration:  600 / 2000 [ 30%]  (Warmup) \nChain 2 Iteration:  700 / 2000 [ 35%]  (Warmup) \nChain 2 Iteration:  800 / 2000 [ 40%]  (Warmup) \nChain 2 Iteration:  900 / 2000 [ 45%]  (Warmup) \nChain 2 Iteration: 1000 / 2000 [ 50%]  (Warmup) \nChain 2 Iteration: 1001 / 2000 [ 50%]  (Sampling) \nChain 3 Iteration:  500 / 2000 [ 25%]  (Warmup) \nChain 3 Iteration:  600 / 2000 [ 30%]  (Warmup) \nChain 3 Iteration:  700 / 2000 [ 35%]  (Warmup) \nChain 3 Iteration:  800 / 2000 [ 40%]  (Warmup) \nChain 3 Iteration:  900 / 2000 [ 45%]  (Warmup) \nChain 3 Iteration: 1000 / 2000 [ 50%]  (Warmup) \nChain 3 Iteration: 1001 / 2000 [ 50%]  (Sampling) \n\n\nChain 4 Iteration:  400 / 2000 [ 20%]  (Warmup) \nChain 4 Iteration:  500 / 2000 [ 25%]  (Warmup) \nChain 4 Iteration:  600 / 2000 [ 30%]  (Warmup) \nChain 4 Iteration:  700 / 2000 [ 35%]  (Warmup) \nChain 4 Iteration:  800 / 2000 [ 40%]  (Warmup) \nChain 4 Iteration:  900 / 2000 [ 45%]  (Warmup) \nChain 4 Iteration: 1000 / 2000 [ 50%]  (Warmup) \nChain 4 Iteration: 1001 / 2000 [ 50%]  (Sampling) \nChain 1 Iteration: 1200 / 2000 [ 60%]  (Sampling) \nChain 1 Iteration: 1300 / 2000 [ 65%]  (Sampling) \nChain 1 Iteration: 1400 / 2000 [ 70%]  (Sampling) \nChain 2 Iteration: 1100 / 2000 [ 55%]  (Sampling) \nChain 2 Iteration: 1200 / 2000 [ 60%]  (Sampling) \nChain 2 Iteration: 1300 / 2000 [ 65%]  (Sampling) \nChain 3 Iteration: 1100 / 2000 [ 55%]  (Sampling) \nChain 3 Iteration: 1200 / 2000 [ 60%]  (Sampling) \nChain 3 Iteration: 1300 / 2000 [ 65%]  (Sampling) \nChain 4 Iteration: 1100 / 2000 [ 55%]  (Sampling) \nChain 4 Iteration: 1200 / 2000 [ 60%]  (Sampling) \nChain 4 Iteration: 1300 / 2000 [ 65%]  (Sampling) \nChain 1 Iteration: 1500 / 2000 [ 75%]  (Sampling) \nChain 1 Iteration: 1600 / 2000 [ 80%]  (Sampling) \nChain 1 Iteration: 1700 / 2000 [ 85%]  (Sampling) \nChain 2 Iteration: 1400 / 2000 [ 70%]  (Sampling) \nChain 2 Iteration: 1500 / 2000 [ 75%]  (Sampling) \nChain 2 Iteration: 1600 / 2000 [ 80%]  (Sampling) \nChain 2 Iteration: 1700 / 2000 [ 85%]  (Sampling) \nChain 3 Iteration: 1400 / 2000 [ 70%]  (Sampling) \nChain 3 Iteration: 1500 / 2000 [ 75%]  (Sampling) \nChain 3 Iteration: 1600 / 2000 [ 80%]  (Sampling) \nChain 4 Iteration: 1400 / 2000 [ 70%]  (Sampling) \nChain 4 Iteration: 1500 / 2000 [ 75%]  (Sampling) \nChain 4 Iteration: 1600 / 2000 [ 80%]  (Sampling) \nChain 1 Iteration: 1800 / 2000 [ 90%]  (Sampling) \nChain 1 Iteration: 1900 / 2000 [ 95%]  (Sampling) \nChain 1 Iteration: 2000 / 2000 [100%]  (Sampling) \nChain 2 Iteration: 1800 / 2000 [ 90%]  (Sampling) \nChain 2 Iteration: 1900 / 2000 [ 95%]  (Sampling) \nChain 2 Iteration: 2000 / 2000 [100%]  (Sampling) \nChain 3 Iteration: 1700 / 2000 [ 85%]  (Sampling) \nChain 3 Iteration: 1800 / 2000 [ 90%]  (Sampling) \nChain 3 Iteration: 1900 / 2000 [ 95%]  (Sampling) \nChain 3 Iteration: 2000 / 2000 [100%]  (Sampling) \nChain 4 Iteration: 1700 / 2000 [ 85%]  (Sampling) \nChain 4 Iteration: 1800 / 2000 [ 90%]  (Sampling) \nChain 4 Iteration: 1900 / 2000 [ 95%]  (Sampling) \nChain 1 finished in 0.6 seconds.\nChain 2 finished in 0.6 seconds.\nChain 4 Iteration: 2000 / 2000 [100%]  (Sampling) \nChain 3 finished in 0.6 seconds.\nChain 4 finished in 0.6 seconds.\n\nAll 4 chains finished successfully.\nMean chain execution time: 0.6 seconds.\nTotal execution time: 0.7 seconds.\n\n\nThe fitted model characterizes:\n\nsystematic prediction bias;\nbetween-study variability;\nresidual uncertainty; and\npredictive performance across historical qualification studies.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#combining-psa-and-bhma",
+    "href": "chapters/04-psa.html#combining-psa-and-bhma",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "5.5 Combining PSA and BHMA",
+    "text": "5.5 Combining PSA and BHMA\nThe combined uncertainty distribution is generated by applying BHMA-derived uncertainty to each PSA prediction.\n\n\nCode\nsource(\"../code/combining/combine_bhma_psa.R\")\n\ncombined &lt;- combine_bhma_psa(\n  psa = psa,\n  fit = fit\n)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#psa-distribution",
+    "href": "chapters/04-psa.html#psa-distribution",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "5.6 PSA Distribution",
+    "text": "5.6 PSA Distribution\nThe PSA distribution represents uncertainty arising solely from uncertain model parameters.\n\n\nCode\nhist(\n  psa,\n  breaks = 40,\n  main = \"PSA Uncertainty Distribution\",\n  xlab = \"Predicted GMR\"\n)\n\n\n\n\n\n\n\n\n\n\n5.6.1 Interpretation\nEach prediction in the PSA distribution is generated by:\n\nSampling uncertain model parameters.\nRunning the prediction model.\nRecording the resulting prediction.\n\nThe resulting uncertainty interval reflects parameter uncertainty but does not account for historical model performance.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#combined-uncertainty-distribution",
+    "href": "chapters/04-psa.html#combined-uncertainty-distribution",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "5.7 Combined Uncertainty Distribution",
+    "text": "5.7 Combined Uncertainty Distribution\nThe combined uncertainty distribution incorporates both PSA uncertainty and qualification uncertainty.\n\n\nCode\nhist(\n  combined$combined,\n  breaks = 40,\n  main = \"Combined Uncertainty Distribution\",\n  xlab = \"Predicted GMR\"\n)\n\n\n\n\n\n\n\n\n\n\n5.7.1 Interpretation\nCompared with PSA alone, the combined distribution incorporates uncertainty arising from observed prediction performance during qualification.\nThis distribution therefore represents the uncertainty expected for a future prediction given both uncertain inputs and imperfect predictive performance.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#comparing-psa-and-combined-uncertainty",
+    "href": "chapters/04-psa.html#comparing-psa-and-combined-uncertainty",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "5.8 Comparing PSA and Combined Uncertainty",
+    "text": "5.8 Comparing PSA and Combined Uncertainty\n\n\nCode\ncomparison_df &lt;- tibble(\n  value = c(psa, combined$combined),\n  method = c(\n    rep(\"PSA\", length(psa)),\n    rep(\"Combined\", length(combined$combined))\n  )\n)\n\nggplot(\n  comparison_df,\n  aes(\n    x = value,\n    fill = method\n  )\n) +\n  geom_density(alpha = 0.4) +\n  theme_classic() +\n  labs(\n    x = \"Predicted GMR\",\n    y = \"Density\"\n  )\n\n\n\n\n\n\n\n\n\n\n5.8.1 Interpretation\nVisual comparison of the distributions demonstrates how uncertainty is increased when historical predictive performance is incorporated.\nIn many applications:\n\nPSA captures only part of the uncertainty.\nBHMA introduces additional uncertainty arising from model qualification.\nCombined uncertainty provides the most realistic estimate for prospective decision-making.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#comparing-prediction-intervals",
+    "href": "chapters/04-psa.html#comparing-prediction-intervals",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "5.9 Comparing Prediction Intervals",
+    "text": "5.9 Comparing Prediction Intervals\n\n\nCode\npsa_ci &lt;- quantile(\n  psa,\n  c(0.05, 0.95)\n)\n\ncombined_ci &lt;- quantile(\n  combined$combined,\n  c(0.05, 0.95)\n)\n\nintervals &lt;- tibble(\n  method = c(\n    \"PSA\",\n    \"Combined\"\n  ),\n  lower = c(\n    psa_ci[1],\n    combined_ci[1]\n  ),\n  upper = c(\n    psa_ci[2],\n    combined_ci[2]\n  )\n)\n\nggplot(\n  intervals,\n  aes(y = method)\n) +\n  geom_errorbarh(\n    aes(\n      xmin = lower,\n      xmax = upper\n    ),\n    height = 0.25\n  ) +\n  geom_point(\n    aes(\n      x = (lower + upper)/2\n    ),\n    size = 3\n  ) +\n  theme_classic() +\n  labs(\n    x = \"Predicted GMR\",\n    y = NULL\n  )\n\n\n\n\n\n\n\n\n\n\n5.9.1 Interpretation\nPrediction intervals provide a convenient summary of uncertainty.\nThe PSA interval reflects uncertainty associated with model inputs, whereas the combined interval also incorporates uncertainty arising from historical model performance.\nConsequently, combined intervals will generally be wider than PSA intervals.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#preparing-data-for-visualization",
+    "href": "chapters/04-psa.html#preparing-data-for-visualization",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "5.10 Preparing Data for Visualization",
+    "text": "5.10 Preparing Data for Visualization\nThe following code generates summary intervals for the PSA distribution, the BHMA uncertainty model, and the combined uncertainty distribution. These summaries are used to produce the comparison plot shown below.\n\n\nCode\nlibrary(tidyverse)\nlibrary(posterior)\n\n# Extract BHMA posterior parameters\npost_par &lt;- fit$draws(\n  variables = c(\n    \"ratio_bias_TIN\",\n    \"extra_var_TIN\"\n  ),\n  format = \"draws_df\"\n)\n\nbias_col &lt;- grep(\n  \"^ratio_bias_TIN\",\n  names(post_par),\n  value = TRUE\n)[1]\n\nvar_col &lt;- grep(\n  \"^extra_var_TIN\",\n  names(post_par),\n  value = TRUE\n)[1]\n\n# Match PSA length to posterior draws\nn &lt;- min(\n  nrow(post_par),\n  length(psa)\n)\n\nplot_df &lt;- tibble(\n  psa_ratio = psa[1:n],\n  bias = post_par[[bias_col]][1:n],\n  sigma = sqrt(\n    post_par[[var_col]][1:n]\n  ),\n  randomZ = rnorm(n)\n) %&gt;%\n  mutate(\n\n    # PSA only\n    psa_value = psa_ratio,\n\n    # BHMA uncertainty applied to a reference prediction\n    bhma_uncertainty =\n      exp(\n        log(1.34) +\n        bias +\n        randomZ * sigma\n      ),\n\n    # Combined PSA + BHMA\n    bhma_psa =\n      exp(\n        log(psa_ratio) +\n        bias +\n        randomZ * sigma\n      )\n  )\n\ndfPredInterval.single &lt;-\n  bind_rows(\n\n    tibble(\n      type = \"PSA\",\n      value = plot_df$psa_value\n    ),\n\n    tibble(\n      type = \"BHMA\",\n      value = plot_df$bhma_uncertainty\n    ),\n\n    tibble(\n      type = \"Combined\",\n      value = plot_df$bhma_psa\n    )\n\n  ) %&gt;%\n  group_by(type) %&gt;%\n  summarise(\n    median = median(value),\n    lower = quantile(value, 0.05),\n    upper = quantile(value, 0.95),\n    .groups = \"drop\"\n  )",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#visualizing-the-contribution-of-bhma",
+    "href": "chapters/04-psa.html#visualizing-the-contribution-of-bhma",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "5.11 Visualizing the Contribution of BHMA",
+    "text": "5.11 Visualizing the Contribution of BHMA\nThe uncertainty-combination workflow can also be visualized for an individual prediction.\n\n\nCode\nggplot(\n  dfPredInterval.single,\n  aes(\n    x = median,\n    y = 1,\n    xmin = lower,\n    xmax = upper\n  )\n) +\n  facet_grid(type ~ .) +\n  geom_rect(\n    aes(\n      xmin = 0.5,\n      xmax = 2,\n      ymin = -Inf,\n      ymax = Inf\n    ),\n    inherit.aes = FALSE,\n    alpha = 0.2\n  ) +\n  geom_vline(\n    xintercept = 1,\n    linetype = 2\n  ) +\n  geom_errorbarh() +\n  geom_point(size = 2) +\n  theme_classic()\n\n\n\n\n\n\n\n\n\nCode\nggplot(\n  data = dfPredInterval.single,\n  aes(\n    x = median,\n    y = 1,\n    xmin = lower,\n    xmax = upper\n  )\n) +\n  ylab(\"\") +\n  xlab(\"Predicted GMR (fold change)\") +\n  facet_grid(type ~ .) +\n  scale_y_continuous(\n    limits = c(0, 2),\n    labels = NULL\n  ) +\n  geom_rect(\n    aes(\n      xmin = 0.5,\n      xmax = 2,\n      ymin = -Inf,\n      ymax = Inf\n    ),\n    alpha = 0.2\n  ) +\n  geom_vline(\n    xintercept = 1,\n    linetype = 2\n  ) +\n  geom_point(\n    size = 1.5,\n    colour = \"blue\"\n  ) +\n  geom_errorbarh() +\n  theme(\n    axis.ticks.y = element_blank()\n  )\n\n\n\n\n\n\n\n\n\n\n5.11.1 Interpretation\nThis figure compares several uncertainty perspectives for the same prediction:\n\nPSA uncertainty;\nBHMA uncertainty;\ncombined uncertainty.\n\nThe figure illustrates how qualification uncertainty alters predictions beyond what would be expected from parameter uncertainty alone.\nIn many practical applications, qualification uncertainty may contribute substantially to overall predictive uncertainty and should therefore be considered alongside PSA.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#practical-considerations",
+    "href": "chapters/04-psa.html#practical-considerations",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "5.12 Practical Considerations",
+    "text": "5.12 Practical Considerations\nWhen combining uncertainty sources:\n\nPSA and BHMA should address different sources of uncertainty.\nCare should be taken to avoid double-counting uncertainty.\nQualification data should be representative of the intended application domain.\nSubgroup-specific BHMA models may improve calibration when predictive performance differs between study classes.\n\nThe objective is not simply to increase uncertainty intervals, but to generate intervals that are appropriately calibrated to observed predictive performance.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-psa.html#key-takeaways",
+    "href": "chapters/04-psa.html#key-takeaways",
+    "title": "4  Probabilistic Sensitivity Analysis (PSA)",
+    "section": "5.13 Key Takeaways",
+    "text": "5.13 Key Takeaways\n\nPSA quantifies uncertainty arising from uncertain model inputs.\nBHMA quantifies uncertainty arising from historical predictive performance.\nNeither approach alone captures all relevant uncertainty.\nCombining PSA and BHMA provides a more complete estimate of predictive uncertainty.\nCombined uncertainty intervals can support transparent model-informed decision-making.\nQualification data provide important information that cannot be obtained from PSA alone.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Probabilistic Sensitivity Analysis (PSA)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-conclusions.html",
+    "href": "chapters/05-conclusions.html",
+    "title": "5  Conclusions",
+    "section": "",
+    "text": "5.1 Regulatory Interpretation\nThe ultimate objective of uncertainty quantification is not simply to estimate uncertainty, but to support informed decision-making.\nThroughout this book, BHMA and PSA have been used to quantify uncertainty associated with DDI predictions and to provide a transparent description of the confidence that may be placed in those predictions.\nThe resulting uncertainty intervals can then be interpreted within a regulatory or clinical context.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Conclusions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-conclusions.html#example-decision-threshold",
+    "href": "chapters/05-conclusions.html#example-decision-threshold",
+    "title": "5  Conclusions",
+    "section": "5.2 Example Decision Threshold",
+    "text": "5.2 Example Decision Threshold\nFor illustration, consider a regulatory decision threshold of:\n\\(GMR = 2\\)\nSuch thresholds are commonly used when discussing DDI risk and exposure changes.\nHowever, it is important to recognise that no single threshold is appropriate for all compounds or all decisions.\nThe framework described in this book is not restricted to a threshold of 2 and may be applied using any clinically relevant decision criterion.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Conclusions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-conclusions.html#example-interpretation-framework",
+    "href": "chapters/05-conclusions.html#example-interpretation-framework",
+    "title": "5  Conclusions",
+    "section": "5.3 Example Interpretation Framework",
+    "text": "5.3 Example Interpretation Framework\n\n\n\nInterval Position\nInterpretation\n\n\n\n\nEntirely below threshold\nLow concern\n\n\nEntirely above threshold\nHigh concern\n\n\nCrosses threshold\nDecision uncertainty remains\n\n\n\nThe interpretation of uncertainty intervals should always be linked to the specific context of use.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Conclusions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-conclusions.html#exposureresponse-perspective",
+    "href": "chapters/05-conclusions.html#exposureresponse-perspective",
+    "title": "5  Conclusions",
+    "section": "5.4 Exposure–Response Perspective",
+    "text": "5.4 Exposure–Response Perspective\nThe ultimate objective of uncertainty quantification is not to determine whether a prediction exceeds an arbitrary threshold.\nInstead, the objective is to quantify confidence in predictions that inform clinical decision-making.\nWhenever possible, uncertainty intervals should therefore be interpreted alongside exposure–response information for the victim drug.\nImportant considerations may include:\n\nTherapeutic window\nSafety margins\nExposure–response relationships\nClinical relevance\nRegulatory requirements\n\nFor some compounds, exposure changes substantially smaller than two-fold may be clinically important.\nConversely, other compounds may tolerate considerably larger exposure changes without meaningful safety or efficacy concerns.\nConsequently, interpretation of uncertainty intervals should always be guided by the decision context and the available clinical evidence.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Conclusions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-conclusions.html#why-qualification-uncertainty-matters",
+    "href": "chapters/05-conclusions.html#why-qualification-uncertainty-matters",
+    "title": "5  Conclusions",
+    "section": "5.5 Why Qualification Uncertainty Matters",
+    "text": "5.5 Why Qualification Uncertainty Matters\nA common assumption is that parameter uncertainty represents the dominant source of uncertainty in model predictions.\nHowever, qualification exercises performed during development of the CONFIRMS framework demonstrated that uncertainty associated with historical model performance may contribute substantially to overall uncertainty.\nThis observation highlights the importance of evaluating not only:\n\nHow uncertain model parameters are;\nBut also how well the modelling platform has performed historically.\n\nA model may have highly precise parameter estimates while still exhibiting considerable variability in predictive performance across qualification datasets.\nFor this reason, qualification uncertainty should not be ignored when interpreting future predictions.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Conclusions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-conclusions.html#key-insights-from-the-confirms-framework",
+    "href": "chapters/05-conclusions.html#key-insights-from-the-confirms-framework",
+    "title": "5  Conclusions",
+    "section": "5.6 Key Insights from the CONFIRMS Framework",
+    "text": "5.6 Key Insights from the CONFIRMS Framework\nSeveral general observations emerged from the development and application of the uncertainty quantification framework.\n\n5.6.1 Qualification Data Matter\nThe quality of uncertainty estimates depends directly on the quality and breadth of the qualification dataset.\nLarger and more diverse datasets provide:\n\nMore robust estimates of bias;\nBetter estimates of predictive variability;\nMore reliable uncertainty intervals.\n\n\n\n5.6.2 Prior Influence Decreases with Increasing Data\nSimulation studies consistently demonstrated that prior assumptions become less influential as the number of qualification studies increases.\nThis highlights the value of maintaining and expanding qualification datasets over time.\n\n\n5.6.3 Predictive Performance and Parameter Uncertainty Are Different\nBHMA and PSA describe different aspects of uncertainty.\nBHMA focuses on:\n\nHistorical predictive performance;\nBias;\nBetween-study variability.\n\nPSA focuses on:\n\nParameter uncertainty;\nInput uncertainty;\nModel sensitivity.\n\nNeither approach alone provides a complete description of uncertainty.\n\n\n5.6.4 Combined Uncertainty Is Typically Larger\nWhen BHMA and PSA uncertainty are combined, uncertainty intervals often become wider.\nAlthough this may initially appear undesirable, it reflects a more realistic assessment of predictive confidence.\nThe objective of uncertainty quantification is not to minimise uncertainty, but to characterise it honestly and transparently.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Conclusions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-conclusions.html#summary-of-the-workflow",
+    "href": "chapters/05-conclusions.html#summary-of-the-workflow",
+    "title": "5  Conclusions",
+    "section": "5.7 Summary of the Workflow",
+    "text": "5.7 Summary of the Workflow\nThe workflow presented in this book consists of:\n\nDefining a context of use;\nAssembling qualification datasets;\nPlanning and evaluating simulation studies;\nFitting BHMA models;\nEvaluating model diagnostics;\nPerforming posterior predictive checks;\nConducting probabilistic sensitivity analyses;\nCombining multiple sources of uncertainty;\nInterpreting uncertainty intervals for decision-making.\n\nTogether, these components provide a practical framework for uncertainty quantification in model-informed drug development.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Conclusions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-conclusions.html#final-conclusions",
+    "href": "chapters/05-conclusions.html#final-conclusions",
+    "title": "5  Conclusions",
+    "section": "5.8 Final Conclusions",
+    "text": "5.8 Final Conclusions\nThe Bayesian Hierarchical Meta-Analysis framework developed in the CONFIRMS project provides a structured approach for quantifying predictive performance uncertainty in mechanistic models.\nCombined with probabilistic sensitivity analysis, the framework allows uncertainty to be propagated from both:\n\nmodel inputs; and\nhistorical model performance.\n\nThe resulting uncertainty estimates provide a transparent and reproducible basis for interpreting model predictions and supporting model-informed decision-making.\nWhile this book focuses on drug-drug interaction prediction, the general principles are applicable to a much broader range of modelling applications, including PBPK, QSP, and other model-informed drug development contexts.\nThe methods presented here are intended to support more transparent, better justified, and more reproducible use of model predictions in both scientific and regulatory settings.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Conclusions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-conclusions.html#what-this-book-covered",
+    "href": "chapters/05-conclusions.html#what-this-book-covered",
+    "title": "5  Conclusions",
+    "section": "5.9 What This Book Covered",
+    "text": "5.9 What This Book Covered\nThis book presented:\n\nQualification dataset development;\nContext of use considerations;\nSimulation-study planning;\nBayesian hierarchical meta-analysis;\nFrequentist and Bayesian model qualification approaches;\nPosterior predictive checks;\nProbabilistic sensitivity analysis;\nCombination of multiple uncertainty sources;\nInterpretation of uncertainty intervals;\nRegulatory and decision-making considerations.\n\nTogether, these components form a practical uncertainty quantification toolkit for model-informed drug development.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Conclusions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-conclusions.html#reproducibility",
+    "href": "chapters/05-conclusions.html#reproducibility",
+    "title": "5  Conclusions",
+    "section": "5.10 Reproducibility",
+    "text": "5.10 Reproducibility\n\n\nCode\nsessionInfo()\n\n\nR version 4.5.3 (2026-03-11)\nPlatform: aarch64-apple-darwin20\nRunning under: macOS Tahoe 26.7\n\nMatrix products: default\nBLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRblas.0.dylib \nLAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1\n\nlocale:\n[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8\n\ntime zone: Europe/Stockholm\ntzcode source: internal\n\nattached base packages:\n[1] stats     graphics  grDevices utils     datasets  methods   base     \n\nloaded via a namespace (and not attached):\n [1] htmlwidgets_1.6.4 compiler_4.5.3    fastmap_1.2.0     cli_3.6.6        \n [5] tools_4.5.3       htmltools_0.5.9   otel_0.2.0        rstudioapi_0.18.0\n [9] yaml_2.3.12       rmarkdown_2.31    knitr_1.51        jsonlite_2.0.0   \n[13] xfun_0.57         digest_0.6.39     rlang_1.2.0       evaluate_1.0.5",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Conclusions</span>"
+    ]
+  }
+]

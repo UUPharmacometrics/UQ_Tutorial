@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Bayesian Hierarchical Meta-Analysis (BHMA) – Tutorial: Uncertainty Quantification for Complex Models</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/04-psa.html" rel="next">
+<link href="../chapters/02-data-management.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-87aed0b8589e23e45aa8556edf37a91b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/03-bhma.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bayesian Hierarchical Meta-Analysis (BHMA)</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Tutorial: Uncertainty Quantification for Complex Models</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Background</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-data-management.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Qualification Data and Simulation Study Planning</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-bhma.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bayesian Hierarchical Meta-Analysis (BHMA)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-psa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Probabilistic Sensitivity Analysis (PSA)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-conclusions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Conclusions</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">3.1</span> Overview</a></li>
+  <li><a href="#why-use-bhma" id="toc-why-use-bhma" class="nav-link" data-scroll-target="#why-use-bhma"><span class="header-section-number">3.2</span> Why Use BHMA?</a></li>
+  <li><a href="#model-formulation" id="toc-model-formulation" class="nav-link" data-scroll-target="#model-formulation"><span class="header-section-number">3.3</span> Model Formulation</a></li>
+  <li><a href="#prior-specification" id="toc-prior-specification" class="nav-link" data-scroll-target="#prior-specification"><span class="header-section-number">3.4</span> Prior Specification</a>
+  <ul class="collapse">
+  <li><a href="#sources-of-prior-information" id="toc-sources-of-prior-information" class="nav-link" data-scroll-target="#sources-of-prior-information"><span class="header-section-number">3.4.1</span> Sources of Prior Information</a></li>
+  </ul></li>
+  <li><a href="#influence-of-priors-and-validation-dataset-size" id="toc-influence-of-priors-and-validation-dataset-size" class="nav-link" data-scroll-target="#influence-of-priors-and-validation-dataset-size"><span class="header-section-number">3.5</span> Influence of Priors and Validation Dataset Size</a>
+  <ul class="collapse">
+  <li><a href="#small-qualification-datasets" id="toc-small-qualification-datasets" class="nav-link" data-scroll-target="#small-qualification-datasets"><span class="header-section-number">3.5.1</span> Small Qualification Datasets</a></li>
+  <li><a href="#large-qualification-datasets" id="toc-large-qualification-datasets" class="nav-link" data-scroll-target="#large-qualification-datasets"><span class="header-section-number">3.5.2</span> Large Qualification Datasets</a></li>
+  </ul></li>
+  <li><a href="#prior-sensitivity-analysis" id="toc-prior-sensitivity-analysis" class="nav-link" data-scroll-target="#prior-sensitivity-analysis"><span class="header-section-number">3.6</span> Prior Sensitivity Analysis</a></li>
+  <li><a href="#insights-from-simulation-studies" id="toc-insights-from-simulation-studies" class="nav-link" data-scroll-target="#insights-from-simulation-studies"><span class="header-section-number">3.7</span> Insights from Simulation Studies</a></li>
+  <li><a href="#development-of-a-bhma-model" id="toc-development-of-a-bhma-model" class="nav-link" data-scroll-target="#development-of-a-bhma-model"><span class="header-section-number">3.8</span> Development of a BHMA Model</a>
+  <ul class="collapse">
+  <li><a href="#initial-model" id="toc-initial-model" class="nav-link" data-scroll-target="#initial-model"><span class="header-section-number">3.8.1</span> Initial Model</a></li>
+  <li><a href="#introducing-inhibitor-specific-effects" id="toc-introducing-inhibitor-specific-effects" class="nav-link" data-scroll-target="#introducing-inhibitor-specific-effects"><span class="header-section-number">3.8.2</span> Introducing Inhibitor-Specific Effects</a></li>
+  <li><a href="#introducing-subgroup-specific-effects" id="toc-introducing-subgroup-specific-effects" class="nav-link" data-scroll-target="#introducing-subgroup-specific-effects"><span class="header-section-number">3.8.3</span> Introducing Subgroup-Specific Effects</a></li>
+  <li><a href="#introducing-variability-correction" id="toc-introducing-variability-correction" class="nav-link" data-scroll-target="#introducing-variability-correction"><span class="header-section-number">3.8.4</span> Introducing Variability Correction</a></li>
+  <li><a href="#introducing-additional-uncertainty" id="toc-introducing-additional-uncertainty" class="nav-link" data-scroll-target="#introducing-additional-uncertainty"><span class="header-section-number">3.8.5</span> Introducing Additional Uncertainty</a></li>
+  <li><a href="#selecting-the-final-model" id="toc-selecting-the-final-model" class="nav-link" data-scroll-target="#selecting-the-final-model"><span class="header-section-number">3.8.6</span> Selecting the Final Model</a></li>
+  </ul></li>
+  <li><a href="#frequentist-hierarchical-meta-analysis-fhma" id="toc-frequentist-hierarchical-meta-analysis-fhma" class="nav-link" data-scroll-target="#frequentist-hierarchical-meta-analysis-fhma"><span class="header-section-number">3.9</span> Frequentist Hierarchical Meta-Analysis (FHMA)</a>
+  <ul class="collapse">
+  <li><a href="#motivation" id="toc-motivation" class="nav-link" data-scroll-target="#motivation"><span class="header-section-number">3.9.1</span> Motivation</a></li>
+  <li><a href="#model-structure" id="toc-model-structure" class="nav-link" data-scroll-target="#model-structure"><span class="header-section-number">3.9.2</span> Model Structure</a></li>
+  <li><a href="#nonmem-implementation" id="toc-nonmem-implementation" class="nav-link" data-scroll-target="#nonmem-implementation"><span class="header-section-number">3.9.3</span> NONMEM Implementation</a></li>
+  <li><a href="#model-evaluation" id="toc-model-evaluation" class="nav-link" data-scroll-target="#model-evaluation"><span class="header-section-number">3.9.4</span> Model Evaluation</a></li>
+  <li><a href="#role-in-the-overall-modelling-strategy" id="toc-role-in-the-overall-modelling-strategy" class="nav-link" data-scroll-target="#role-in-the-overall-modelling-strategy"><span class="header-section-number">3.9.5</span> Role in the Overall Modelling Strategy</a></li>
+  </ul></li>
+  <li><a href="#bhma-implementation" id="toc-bhma-implementation" class="nav-link" data-scroll-target="#bhma-implementation"><span class="header-section-number">3.10</span> BHMA Implementation</a>
+  <ul class="collapse">
+  <li><a href="#overview-1" id="toc-overview-1" class="nav-link" data-scroll-target="#overview-1"><span class="header-section-number">3.10.1</span> Overview</a></li>
+  <li><a href="#conceptual-workflow" id="toc-conceptual-workflow" class="nav-link" data-scroll-target="#conceptual-workflow"><span class="header-section-number">3.10.2</span> Conceptual Workflow</a></li>
+  <li><a href="#final-model-structure" id="toc-final-model-structure" class="nav-link" data-scroll-target="#final-model-structure"><span class="header-section-number">3.10.3</span> Final Model Structure</a></li>
+  <li><a href="#stan-model" id="toc-stan-model" class="nav-link" data-scroll-target="#stan-model"><span class="header-section-number">3.10.4</span> Stan Model</a></li>
+  <li><a href="#fit-bhma-model" id="toc-fit-bhma-model" class="nav-link" data-scroll-target="#fit-bhma-model"><span class="header-section-number">3.10.5</span> Fit BHMA Model</a></li>
+  <li><a href="#priors" id="toc-priors" class="nav-link" data-scroll-target="#priors"><span class="header-section-number">3.10.6</span> Priors</a></li>
+  </ul></li>
+  <li><a href="#diagnostics" id="toc-diagnostics" class="nav-link" data-scroll-target="#diagnostics"><span class="header-section-number">3.11</span> Diagnostics</a>
+  <ul class="collapse">
+  <li><a href="#posterior-summaries" id="toc-posterior-summaries" class="nav-link" data-scroll-target="#posterior-summaries"><span class="header-section-number">3.11.1</span> Posterior Summaries</a></li>
+  <li><a href="#trace-plots" id="toc-trace-plots" class="nav-link" data-scroll-target="#trace-plots"><span class="header-section-number">3.11.2</span> Trace Plots</a></li>
+  <li><a href="#posterior-densities" id="toc-posterior-densities" class="nav-link" data-scroll-target="#posterior-densities"><span class="header-section-number">3.11.3</span> Posterior Densities</a></li>
+  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation"><span class="header-section-number">3.11.4</span> Interpretation</a></li>
+  </ul></li>
+  <li><a href="#posterior-predictive-checks" id="toc-posterior-predictive-checks" class="nav-link" data-scroll-target="#posterior-predictive-checks"><span class="header-section-number">3.12</span> Posterior Predictive Checks</a>
+  <ul class="collapse">
+  <li><a href="#generate-posterior-predictive-distributions" id="toc-generate-posterior-predictive-distributions" class="nav-link" data-scroll-target="#generate-posterior-predictive-distributions"><span class="header-section-number">3.12.1</span> Generate Posterior Predictive Distributions</a></li>
+  <li><a href="#example-posterior-predictive-check" id="toc-example-posterior-predictive-check" class="nav-link" data-scroll-target="#example-posterior-predictive-check"><span class="header-section-number">3.12.2</span> Example Posterior Predictive Check</a></li>
+  <li><a href="#interpretation-1" id="toc-interpretation-1" class="nav-link" data-scroll-target="#interpretation-1"><span class="header-section-number">3.12.3</span> Interpretation</a></li>
+  <li><a href="#role-of-ppcs-during-model-development" id="toc-role-of-ppcs-during-model-development" class="nav-link" data-scroll-target="#role-of-ppcs-during-model-development"><span class="header-section-number">3.12.4</span> Role of PPCs During Model Development</a></li>
+  <li><a href="#relationship-to-predictive-intervals" id="toc-relationship-to-predictive-intervals" class="nav-link" data-scroll-target="#relationship-to-predictive-intervals"><span class="header-section-number">3.12.5</span> Relationship to Predictive Intervals</a></li>
+  </ul></li>
+  <li><a href="#interpretation-of-bhma-parameters" id="toc-interpretation-of-bhma-parameters" class="nav-link" data-scroll-target="#interpretation-of-bhma-parameters"><span class="header-section-number">3.13</span> Interpretation of BHMA Parameters</a>
+  <ul class="collapse">
+  <li><a href="#ratio-bias-by-inhibitor-class" id="toc-ratio-bias-by-inhibitor-class" class="nav-link" data-scroll-target="#ratio-bias-by-inhibitor-class"><span class="header-section-number">3.13.1</span> Ratio Bias by Inhibitor Class</a></li>
+  <li><a href="#variability-correction" id="toc-variability-correction" class="nav-link" data-scroll-target="#variability-correction"><span class="header-section-number">3.13.2</span> Variability Correction</a></li>
+  <li><a href="#additional-uncertainty" id="toc-additional-uncertainty" class="nav-link" data-scroll-target="#additional-uncertainty"><span class="header-section-number">3.13.3</span> Additional Uncertainty</a></li>
+  <li><a href="#posterior-parameter-visualization" id="toc-posterior-parameter-visualization" class="nav-link" data-scroll-target="#posterior-parameter-visualization"><span class="header-section-number">3.13.4</span> Posterior Parameter Visualization</a></li>
+  <li><a href="#interpretation-2" id="toc-interpretation-2" class="nav-link" data-scroll-target="#interpretation-2"><span class="header-section-number">3.13.5</span> Interpretation</a></li>
+  </ul></li>
+  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">3.14</span> Key Takeaways</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bayesian Hierarchical Meta-Analysis (BHMA)</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="overview" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">3.1</span> Overview</h2>
+<p>Bayesian hierarchical meta-analysis (BHMA) is used to quantify uncertainty in model predictions across multiple validation studies.</p>
+<p>For model-informed drug development applications, qualification datasets often contain observed and predicted outcomes from a collection of studies. Although a model may perform well on average, predictive performance is rarely identical across all studies. Consequently, uncertainty associated with model performance must be quantified before predictions can be used confidently for decision-making.</p>
+<p>BHMA addresses this problem by estimating:</p>
+<ul>
+<li>Systematic bias between observed and predicted outcomes</li>
+<li>Between-study variability in model performance</li>
+<li>Uncertainty in future predictions</li>
+</ul>
+<p>In the context of DDI assessment, BHMA provides a quantitative framework for evaluating how reliably a modelling platform predicts observed drug-drug interactions across a range of compounds and study conditions.</p>
+<hr>
+</section>
+<section id="why-use-bhma" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="why-use-bhma"><span class="header-section-number">3.2</span> Why Use BHMA?</h2>
+<p>Traditional model qualification often relies on visual predictive checks or summary statistics.</p>
+<p>While useful, these approaches typically do not provide a rigorous estimate of prediction uncertainty.</p>
+<p>BHMA provides several advantages:</p>
+<ul>
+<li>Explicit quantification of model bias</li>
+<li>Estimation of between-study variability</li>
+<li>Probabilistic prediction intervals</li>
+<li>Direct incorporation of uncertainty into future predictions</li>
+</ul>
+<p>These features make BHMA particularly useful when model predictions are used to support regulatory or clinical decisions.</p>
+<hr>
+</section>
+<section id="model-formulation" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="model-formulation"><span class="header-section-number">3.3</span> Model Formulation</h2>
+<p>Let:</p>
+<ul>
+<li><span class="math inline">\(GMR_{obs,i}\)</span> denote the observed geometric mean ratio (GMR) in study (i)</li>
+<li><span class="math inline">\(GMR_{pred,i}\)</span> denote the predicted GMR in study (i)</li>
+</ul>
+<p>We model the log-transformed GMR:</p>
+<p><span class="math inline">\(\log(GMR_{obs,i}) \sim \mathcal{N}\Big( \log(GMR_{pred,i}) + \beta_{GMR},\sqrt{\sigma_{obs,i}^{2}+\sigma_{stu}^{2}} \Big)\)</span></p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(\beta_{GMR}\)</span> = systematic bias</li>
+<li><span class="math inline">\(\sigma_{obs}\)</span> = within-study uncertainty</li>
+<li><span class="math inline">\(\sigma_{stu}\)</span> = between-study variability</li>
+</ul>
+<p>The parameter <span class="math inline">\(\beta_{GMR}\)</span> captures systematic over- or underprediction, while <span class="math inline">\(\sigma_{stu}\)</span> quantifies variability in predictive performance across studies.</p>
+<hr>
+</section>
+<section id="prior-specification" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="prior-specification"><span class="header-section-number">3.4</span> Prior Specification</h2>
+<p>As with any Bayesian analysis, prior distributions must be specified.</p>
+<p>Priors represent information available before analysing the qualification dataset.</p>
+<p>In this tutorial, weakly informative priors are used:</p>
+<p><span class="math inline">\(\beta_{GMR} \sim \mathcal{N}(0,1)\)</span></p>
+<p><span class="math inline">\(\sigma_{stu} \sim HalfCauchy(0,1)\)</span></p>
+<p>The prior for (<span class="math inline">\(\beta_{GMR}\)</span>) reflects an expectation that model predictions are approximately unbiased while allowing substantial deviations if supported by the data.</p>
+<p>The prior for <span class="math inline">\(\sigma_{stu}\)</span> favours smaller values of variability while allowing larger uncertainty when supported by the validation dataset.</p>
+<section id="sources-of-prior-information" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="sources-of-prior-information"><span class="header-section-number">3.4.1</span> Sources of Prior Information</h3>
+<p>Prior distributions may be informed by:</p>
+<ul>
+<li>Historical qualification datasets</li>
+<li>Previous PBPK qualification studies</li>
+<li>Published model evaluations</li>
+<li>Expert knowledge</li>
+<li>Regulatory experience</li>
+</ul>
+<p>When prior information is limited, weakly informative priors are generally preferred.</p>
+<p>When substantial historical evidence exists, more informative priors may be used, particularly when only a small number of validation studies are available.</p>
+<hr>
+</section>
+</section>
+<section id="influence-of-priors-and-validation-dataset-size" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="influence-of-priors-and-validation-dataset-size"><span class="header-section-number">3.5</span> Influence of Priors and Validation Dataset Size</h2>
+<p>Bayesian inference combines prior information and observed data:</p>
+<p><span class="math inline">\(Posterior \propto Likelihood \times Prior\)</span></p>
+<section id="small-qualification-datasets" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="small-qualification-datasets"><span class="header-section-number">3.5.1</span> Small Qualification Datasets</h3>
+<p>When only a limited number of validation studies are available:</p>
+<ul>
+<li>Posterior estimates may depend more strongly on prior assumptions</li>
+<li>Estimates of between-study variability may be unstable</li>
+<li>Predictive intervals may differ across reasonable prior specifications</li>
+</ul>
+<p>Consequently, prior selection becomes particularly important when fewer than approximately 10–20 studies are available.</p>
+</section>
+<section id="large-qualification-datasets" class="level3" data-number="3.5.2">
+<h3 data-number="3.5.2" class="anchored" data-anchor-id="large-qualification-datasets"><span class="header-section-number">3.5.2</span> Large Qualification Datasets</h3>
+<p>As the number of validation studies increases:</p>
+<ul>
+<li>Posterior estimates become increasingly data-driven</li>
+<li>The influence of priors decreases</li>
+<li>Different reasonable priors tend to produce similar results</li>
+</ul>
+<p>In this setting, uncertainty estimates are typically more robust.</p>
+<hr>
+</section>
+</section>
+<section id="prior-sensitivity-analysis" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="prior-sensitivity-analysis"><span class="header-section-number">3.6</span> Prior Sensitivity Analysis</h2>
+<p>A standard Bayesian practice is to assess the sensitivity of conclusions to prior assumptions.</p>
+<p>This can be achieved by repeating the analysis using several plausible prior specifications.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 36%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Prior for <span class="math inline">\(\beta_{GMR}\)</span></th>
+<th>Prior for <span class="math inline">\(\sigma_{stu}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Baseline</td>
+<td><span class="math inline">\(\mathcal{N}(0,1)\)</span></td>
+<td>HalfCauchy(0,1)</td>
+</tr>
+<tr class="even">
+<td>More informative</td>
+<td><span class="math inline">\(\mathcal{N}(0,0.5)\)</span></td>
+<td>HalfCauchy(0,0.5)</td>
+</tr>
+<tr class="odd">
+<td>Less informative</td>
+<td><span class="math inline">\(\mathcal{N}(0,2)\)</span></td>
+<td>HalfCauchy(0,2)</td>
+</tr>
+</tbody>
+</table>
+<p>If posterior estimates remain stable across prior specifications, conclusions can be considered robust.</p>
+<p>Conversely, substantial differences suggest that uncertainty estimates depend strongly on prior assumptions and should be interpreted cautiously.</p>
+<hr>
+</section>
+<section id="insights-from-simulation-studies" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="insights-from-simulation-studies"><span class="header-section-number">3.7</span> Insights from Simulation Studies</h2>
+<p>Simulation studies performed during method development provide useful insight into prior influence.</p>
+<p>Several general observations emerged:</p>
+<ul>
+<li>Prior influence decreases as the number of validation studies increases.</li>
+<li>Estimates of between-study variability are generally more sensitive to prior assumptions than bias estimates.</li>
+<li>Different priors tend to converge toward similar posterior estimates when validation datasets become sufficiently large.</li>
+<li>Predictive intervals are most sensitive to prior assumptions when only a small number of validation studies are available.</li>
+</ul>
+<p>These observations support a simple practical rule:</p>
+<blockquote class="blockquote">
+<p>Prior sensitivity analyses should always be performed, particularly when qualification datasets are small.</p>
+</blockquote>
+<hr>
+</section>
+<section id="development-of-a-bhma-model" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="development-of-a-bhma-model"><span class="header-section-number">3.8</span> Development of a BHMA Model</h2>
+<section id="initial-model" class="level3" data-number="3.8.1">
+<h3 data-number="3.8.1" class="anchored" data-anchor-id="initial-model"><span class="header-section-number">3.8.1</span> Initial Model</h3>
+<p>The initial Bayesian implementation estimated:</p>
+<ul>
+<li>a single GMR bias term</li>
+<li>a single variability bias term</li>
+<li>a random effect on the variability bias term</li>
+<li>a single between-study variability parameter</li>
+</ul>
+<p>Although this model captured overall uncertainty, it assumed that all DDI scenarios behaved similarly.</p>
+</section>
+<section id="introducing-inhibitor-specific-effects" class="level3" data-number="3.8.2">
+<h3 data-number="3.8.2" class="anchored" data-anchor-id="introducing-inhibitor-specific-effects"><span class="header-section-number">3.8.2</span> Introducing Inhibitor-Specific Effects</h3>
+<p>Qualification datasets contained:</p>
+<ul>
+<li>Strong inhibitors</li>
+<li>Moderate inhibitors</li>
+<li>Weak inhibitors</li>
+</ul>
+<p>Exploratory analyses indicated that predictive performance differed between these classes.</p>
+<p>Consequently, a single global bias parameter was replaced with inhibitor-specific parameters:</p>
+<p><span class="math inline">\(\beta_{GMR,TIN}\)</span></p>
+<p>allowing different corrections to be applied depending on inhibitor type.</p>
+</section>
+<section id="introducing-subgroup-specific-effects" class="level3" data-number="3.8.3">
+<h3 data-number="3.8.3" class="anchored" data-anchor-id="introducing-subgroup-specific-effects"><span class="header-section-number">3.8.3</span> Introducing Subgroup-Specific Effects</h3>
+<p>Exploratory analyses often reveal that predictive performance differs systematically across subsets of studies. In such cases, assuming a single global bias parameter may result in underestimation of uncertainty and poorer predictive performance.</p>
+<p>To account for these differences, the model can be extended to include subgroup-specific effects. Rather than assuming that all studies share the same prediction bias, separate parameters are estimated for groups expected to have distinct predictive behaviour.</p>
+<p>Subgroups may be defined based on scientific or mechanistic considerations. Examples include:</p>
+<ul>
+<li>enzyme systems (e.g., CYP3A4, CYP2D6, CYP2C9);</li>
+<li>interaction mechanisms (e.g., competitive inhibition, mechanism-based inhibition, induction);</li>
+<li>compound classes;</li>
+<li>study design characteristics; or</li>
+<li>other covariates believed to influence model performance.</li>
+</ul>
+<p>For example, PBPK models may predict interactions involving CYP3A4 substrates more accurately than interactions involving CYP2D6 substrates. Likewise, predictive performance may differ between competitive inhibitors and mechanism-based inhibitors because the underlying biological processes and model assumptions differ.</p>
+<p>These systematic differences can be incorporated through subgroup-specific bias parameters. Conceptually, the model changes from estimating a single global bias parameter, <span class="math inline">\(\beta\)</span> to estimating subgroup-specific parameters, <span class="math inline">\(\beta_j\)</span>, where <span class="math inline">\(j\)</span> represents the subgroup of interest.</p>
+<p>This allows the model to learn whether predictions are consistently over- or under-predicted within particular categories while borrowing information across studies through the hierarchical structure. Consequently, uncertainty estimates become better aligned with the observed predictive performance of each subgroup.</p>
+<p>The choice of subgroup definitions should be guided by scientific knowledge, data availability, and exploratory analyses. Introducing unnecessary subgroup effects may increase model complexity without improving predictive performance, whereas appropriate subgrouping can substantially improve calibration of predictive intervals.</p>
+</section>
+<section id="introducing-variability-correction" class="level3" data-number="3.8.4">
+<h3 data-number="3.8.4" class="anchored" data-anchor-id="introducing-variability-correction"><span class="header-section-number">3.8.4</span> Introducing Variability Correction</h3>
+<p>Further analyses demonstrated that discrepancies existed not only in predicted GMR values, but also in predicted variability.</p>
+<p>The parameter <span class="math inline">\(\beta_{BSV}\)</span> was therefore introduced to quantify systematic differences between observed and simulated between-subject variability.</p>
+</section>
+<section id="introducing-additional-uncertainty" class="level3" data-number="3.8.5">
+<h3 data-number="3.8.5" class="anchored" data-anchor-id="introducing-additional-uncertainty"><span class="header-section-number">3.8.5</span> Introducing Additional Uncertainty</h3>
+<p>Even after correcting GMR and variability predictions, substantial residual uncertainty remained.</p>
+<p>To account for this, inhibitor-specific residual variance parameters <span class="math inline">\(\sigma_{stu,TIN}\)</span> were introduced.</p>
+<p>These parameters capture uncertainty not explained by:</p>
+<ul>
+<li>sample size</li>
+<li>predicted variability</li>
+<li>systematic bias corrections</li>
+</ul>
+<p>and contribute directly to predictive interval width.</p>
+</section>
+<section id="selecting-the-final-model" class="level3" data-number="3.8.6">
+<h3 data-number="3.8.6" class="anchored" data-anchor-id="selecting-the-final-model"><span class="header-section-number">3.8.6</span> Selecting the Final Model</h3>
+<p>Several candidate models were evaluated using:</p>
+<ul>
+<li>simulation studies</li>
+<li>predictive interval coverage</li>
+<li>convergence diagnostics</li>
+<li>posterior predictive checks</li>
+</ul>
+<p>The final model was selected because it:</p>
+<ul>
+<li>produced the most reliable predictive intervals</li>
+<li>captured inhibitor-specific behaviour</li>
+<li>reproduced observed variability</li>
+<li>demonstrated robust performance across simulation scenarios</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="frequentist-hierarchical-meta-analysis-fhma" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="frequentist-hierarchical-meta-analysis-fhma"><span class="header-section-number">3.9</span> Frequentist Hierarchical Meta-Analysis (FHMA)</h2>
+<section id="motivation" class="level3" data-number="3.9.1">
+<h3 data-number="3.9.1" class="anchored" data-anchor-id="motivation"><span class="header-section-number">3.9.1</span> Motivation</h3>
+<p>As part of model development, a frequentist hierarchical meta-analysis (FHMA) model was implemented alongside the Bayesian approach.</p>
+<p>Developing both frequentist and Bayesian implementations can provide several advantages:</p>
+<ul>
+<li>evaluation of the underlying model structure using different estimation frameworks;</li>
+<li>comparison of parameter estimates and uncertainty measures;</li>
+<li>assessment of robustness of model conclusions;</li>
+<li>support for model qualification and diagnostic evaluation; and</li>
+<li>increased confidence that results are driven by the data rather than the estimation method.</li>
+</ul>
+<p>The frequentist implementation was therefore used as a complementary tool during model development and evaluation.</p>
+</section>
+<section id="model-structure" class="level3" data-number="3.9.2">
+<h3 data-number="3.9.2" class="anchored" data-anchor-id="model-structure"><span class="header-section-number">3.9.2</span> Model Structure</h3>
+<p>The FHMA model was designed to characterise systematic prediction bias, variability prediction performance, and between-study heterogeneity across qualification datasets.</p>
+<p>The model includes components that:</p>
+<ul>
+<li>quantify systematic differences between observed and predicted outcomes;</li>
+<li>evaluate the accuracy of predicted variability measures;</li>
+<li>account for unexplained uncertainty;</li>
+<li>describe heterogeneity between studies; and</li>
+<li>combine these sources of uncertainty within a hierarchical framework.</li>
+</ul>
+<p>The resulting likelihood simultaneously evaluates agreement between observed and predicted central tendencies and agreement between observed and predicted variability measures.</p>
+</section>
+<section id="nonmem-implementation" class="level3" data-number="3.9.3">
+<h3 data-number="3.9.3" class="anchored" data-anchor-id="nonmem-implementation"><span class="header-section-number">3.9.3</span> NONMEM Implementation</h3>
+<pre class="nonmem"><code>$PROBLEM FHMA Frequentist Model
+
+$INPUT
+ID ITYPE PGM PGSD NSUJ BSVBIA NSIM DVID DV REP
+
+$DATA data.dat IGNORE=@
+
+BETA_GMR = THETA(1)
+BETA_BSV = THETA(2) + ETA(1)
+SIGMA_STU = THETA(3)
+
+LOG_CORR_RATIO = LOG(PGM) + BETA_GMR
+TRUE_BSV = LOG(PGSD)**2 * EXP(BETA_BSV)
+SHAPE = NSUJ/2
+SCALE = TRUE_BSV/SHAPE
+RATE = 1/SCALE
+TOTAL_VAR_OF_RATIO = TRUE_BSV/NSUJ + SIGMA_STU
+TOTAL_SD_OF_VAR = SQRT(TOTAL_VAR_OF_RATIO)
+
+ ; Log-Likelihood for observation DV
+ ; Formula: (k-1)*ln(x) - (x/theta) - k*ln(theta) - ln(Gamma(k))
+
+IF(DVID.EQ.1) LOGL = -0.5 * LOG(2 * 3.14159 * TOTAL_VAR_OF_RATIO) - (LOG(DV)) - (LOG(DV) - LOG_CORR_RATIO)**2 / (2 * TOTAL_VAR_OF_RATIO)
+IF (DVID.EQ.2) LOGL = (SHAPE-1)*LOG(LOG(DV)**2) - (LOG(DV)**2/SCALE) - SHAPE*LOG(SCALE) - GAMLN(SHAPE)
+Y = -2*LOGL ; Custom likelihood
+
+$ESTIMATION METHOD=1 -2LL LAPL
+$COVARIANCE UNCONDITIONAL PFCOND=1 PRECOND=1
+
+$THETA  -0.0568 ; 1 Beta_gmr
+$THETA  0.0321 ; 2 Beta_BSV
+$THETA  1.405 ; 3 Sigma_stu
+
+$OMEGA  1.6615  ;      1 BSV</code></pre>
+</section>
+<section id="model-evaluation" class="level3" data-number="3.9.4">
+<h3 data-number="3.9.4" class="anchored" data-anchor-id="model-evaluation"><span class="header-section-number">3.9.4</span> Model Evaluation</h3>
+<p>The FHMA model served as an important step in understanding model performance and identifying opportunities for refinement.</p>
+<p>Model evaluation focused on:</p>
+<ul>
+<li>overall prediction bias;</li>
+<li>agreement between observed and predicted variability;</li>
+<li>magnitude of between-study heterogeneity;</li>
+<li>predictive performance across different study types;</li>
+<li>parameter precision and identifiability; and</li>
+<li>goodness-of-fit diagnostics.</li>
+</ul>
+<p>These assessments help determine whether the proposed model adequately captures both systematic trends and residual uncertainty within the qualification dataset.</p>
+</section>
+<section id="role-in-the-overall-modelling-strategy" class="level3" data-number="3.9.5">
+<h3 data-number="3.9.5" class="anchored" data-anchor-id="role-in-the-overall-modelling-strategy"><span class="header-section-number">3.9.5</span> Role in the Overall Modelling Strategy</h3>
+<p>The frequentist implementation should not be viewed as a competing approach to the Bayesian model, but rather as a complementary component of the model development process.</p>
+<p>Frequentist hierarchical models can be useful for:</p>
+<ul>
+<li>rapid evaluation of alternative model structures;</li>
+<li>initial estimation of key parameters;</li>
+<li>comparison with Bayesian results;</li>
+<li>verification of model assumptions; and</li>
+<li>assessing the impact of different sources of uncertainty.</li>
+</ul>
+<p>Insights gained from the FHMA analysis can subsequently inform development of more flexible Bayesian models, including the introduction of subgroup-specific effects, additional uncertainty components, or alternative hierarchical structures.</p>
+<hr>
+</section>
+</section>
+<section id="bhma-implementation" class="level2" data-number="3.10">
+<h2 data-number="3.10" class="anchored" data-anchor-id="bhma-implementation"><span class="header-section-number">3.10</span> BHMA Implementation</h2>
+<section id="overview-1" class="level3" data-number="3.10.1">
+<h3 data-number="3.10.1" class="anchored" data-anchor-id="overview-1"><span class="header-section-number">3.10.1</span> Overview</h3>
+<p>The final model jointly models:</p>
+<ul>
+<li>DDI magnitude prediction bias</li>
+<li>Variability prediction bias</li>
+<li>Additional unexplained uncertainty</li>
+<li>Inhibitor-specific effects</li>
+</ul>
+</section>
+<section id="conceptual-workflow" class="level3" data-number="3.10.2">
+<h3 data-number="3.10.2" class="anchored" data-anchor-id="conceptual-workflow"><span class="header-section-number">3.10.2</span> Conceptual Workflow</h3>
+<pre class="text"><code>SimCYP Prediction
+        ↓
+Ratio Bias Correction
+        ↓
+Corrected GMR
+
+SimCYP BSV
+        ↓
+BSV Bias Correction
+        ↓
+Corrected BSV
+
+Both streams
+        ↓
+Additional Variability
+        ↓
+Final Predictive Distribution</code></pre>
+</section>
+<section id="final-model-structure" class="level3" data-number="3.10.3">
+<h3 data-number="3.10.3" class="anchored" data-anchor-id="final-model-structure"><span class="header-section-number">3.10.3</span> Final Model Structure</h3>
+<p><span class="math inline">\(\log(GMR_{true,n}) = \log(GMR_{pred,n}) + \beta_{GMR,TIN}\)</span></p>
+<p><span class="math inline">\(BSV_{true,n} = BSV_{pred,n} \times \exp(\beta_{BSV,n})\)</span></p>
+<p>An inhibitor-specific variance component is added to account for unexplained uncertainty.</p>
+</section>
+<section id="stan-model" class="level3" data-number="3.10.4">
+<h3 data-number="3.10.4" class="anchored" data-anchor-id="stan-model"><span class="header-section-number">3.10.4</span> Stan Model</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode stan code-with-copy"><code class="sourceCode stan"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; N;</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; K;</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; L;</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">array</span>[N] <span class="dt">int</span> NSub;</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">array</span>[N] <span class="dt">int</span> CYP;</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">array</span>[N] <span class="dt">int</span> TIN;</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] Obs_BSV_of_ratio;</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] Obs_ratio;</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] BSV_simcyp_pred;</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] simcyp_ratio;</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="kw">parameters</span> {</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[L] ratio_bias_TIN;</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">real</span> mean_BSV_bias;</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">real</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt; log_sd_BSV_bias;</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>&lt;<span class="kw">lower</span>=<span class="dv">0</span>&gt;[L] extra_var_TIN;</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] BSV_bias_std; </span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="kw">transformed parameters</span> {</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] mean_bias;</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] log_corrected_ratio;</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] BSV_bias;</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] true_BSV_of_ratio;</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] shape;</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] scale;</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] rate;</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] extra_var_of_ratio;</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] total_var_of_ratio;</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] total_SD_of_ratio;</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (n <span class="cf">in</span> <span class="dv">1</span>:N){</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    mean_bias[n] = ratio_bias_TIN[TIN[n]];</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    log_corrected_ratio[n] = log(simcyp_ratio[n]) + mean_bias[n];</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    BSV_bias[n] = mean_BSV_bias + BSV_bias_std[n] * log_sd_BSV_bias;</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    true_BSV_of_ratio[n] = exp(log(BSV_simcyp_pred[n]) + BSV_bias[n]);</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    shape[n] = NSub[n]/<span class="fl">2.0</span>; <span class="co">// alpha in STAN</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    scale[n] = true_BSV_of_ratio[n]/shape[n];</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    rate[n]  = <span class="dv">1</span>/scale[n]; <span class="co">// beta in STAN</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    extra_var_of_ratio[n] = extra_var_TIN[TIN[n]];</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    total_var_of_ratio[n] = true_BSV_of_ratio[n]/NSub[n] + extra_var_of_ratio[n];</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    total_SD_of_ratio[n] = sqrt(total_var_of_ratio[n]);</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="kw">model</span> {</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>  <span class="co">// adaptive priors (describing the random effects distributions)</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>  BSV_bias_std ~ std_normal();</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>  <span class="co">// hyper-priors (describing the priors for the parameters for the random effects distributions)</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>  mean_BSV_bias ~ std_normal();</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>  log_sd_BSV_bias ~ cauchy(<span class="dv">0</span>, <span class="dv">1</span>);  </span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>  <span class="co">// regular priors</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>  ratio_bias_TIN ~ std_normal();</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>  extra_var_TIN ~ cauchy(<span class="dv">0</span>, <span class="dv">1</span>);</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>  <span class="co">// likelihood definition</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>  Obs_BSV_of_ratio ~ gamma(shape, rate);</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>  Obs_ratio ~ lognormal(log_corrected_ratio, total_SD_of_ratio);  </span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="kw">generated quantities</span> {</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>  <span class="dt">array</span>[N] <span class="dt">real</span> predBSV = gamma_rng(shape, rate);</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>  <span class="dt">array</span>[N] <span class="dt">real</span> predR   = lognormal_rng(log_corrected_ratio, total_SD_of_ratio);</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vector</span>[N] log_lik;</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (n <span class="cf">in</span> <span class="dv">1</span>:N) log_lik[n] = gamma_lpdf(Obs_BSV_of_ratio[n]|shape[n], rate[n]) + lognormal_lpdf(Obs_ratio[n]|log_corrected_ratio[n], total_SD_of_ratio[n]);</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="fit-bhma-model" class="level3" data-number="3.10.5">
+<h3 data-number="3.10.5" class="anchored" data-anchor-id="fit-bhma-model"><span class="header-section-number">3.10.5</span> Fit BHMA Model</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cmdstanr)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(posterior)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(bayesplot)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../code/bhma/fit_bhma_final.R"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../code/simulation/generate_validation_data_model_F.R"</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">set_cmdstan_path</span>(<span class="st">"../cmdstan-2.39.0/"</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">generate_validation_data_model_F</span>(</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_studies =</span> <span class="dv">50</span>,</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_sub=</span><span class="dv">15</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">fit_bhma_final</span>(data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Running MCMC with 4 parallel chains...
+
+Chain 1 Iteration:    1 / 2000 [  0%]  (Warmup) </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Chain 2 Iteration:    1 / 2000 [  0%]  (Warmup) </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Chain 3 Iteration:    1 / 2000 [  0%]  (Warmup) 
+Chain 3 Iteration:  100 / 2000 [  5%]  (Warmup) </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Chain 4 Iteration:    1 / 2000 [  0%]  (Warmup) </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Chain 1 Iteration:  100 / 2000 [  5%]  (Warmup) 
+Chain 1 Iteration:  200 / 2000 [ 10%]  (Warmup) 
+Chain 1 Iteration:  300 / 2000 [ 15%]  (Warmup) 
+Chain 1 Iteration:  400 / 2000 [ 20%]  (Warmup) 
+Chain 1 Iteration:  500 / 2000 [ 25%]  (Warmup) 
+Chain 1 Iteration:  600 / 2000 [ 30%]  (Warmup) 
+Chain 1 Iteration:  700 / 2000 [ 35%]  (Warmup) 
+Chain 1 Iteration:  800 / 2000 [ 40%]  (Warmup) 
+Chain 1 Iteration:  900 / 2000 [ 45%]  (Warmup) 
+Chain 2 Iteration:  100 / 2000 [  5%]  (Warmup) 
+Chain 2 Iteration:  200 / 2000 [ 10%]  (Warmup) 
+Chain 2 Iteration:  300 / 2000 [ 15%]  (Warmup) 
+Chain 2 Iteration:  400 / 2000 [ 20%]  (Warmup) 
+Chain 2 Iteration:  500 / 2000 [ 25%]  (Warmup) 
+Chain 2 Iteration:  600 / 2000 [ 30%]  (Warmup) 
+Chain 2 Iteration:  700 / 2000 [ 35%]  (Warmup) 
+Chain 2 Iteration:  800 / 2000 [ 40%]  (Warmup) </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Chain 3 Iteration:  200 / 2000 [ 10%]  (Warmup) 
+Chain 3 Iteration:  300 / 2000 [ 15%]  (Warmup) 
+Chain 3 Iteration:  400 / 2000 [ 20%]  (Warmup) 
+Chain 3 Iteration:  500 / 2000 [ 25%]  (Warmup) 
+Chain 3 Iteration:  600 / 2000 [ 30%]  (Warmup) 
+Chain 3 Iteration:  700 / 2000 [ 35%]  (Warmup) 
+Chain 3 Iteration:  800 / 2000 [ 40%]  (Warmup) 
+Chain 3 Iteration:  900 / 2000 [ 45%]  (Warmup) </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Chain 4 Iteration:  100 / 2000 [  5%]  (Warmup) 
+Chain 4 Iteration:  200 / 2000 [ 10%]  (Warmup) 
+Chain 4 Iteration:  300 / 2000 [ 15%]  (Warmup) 
+Chain 4 Iteration:  400 / 2000 [ 20%]  (Warmup) 
+Chain 4 Iteration:  500 / 2000 [ 25%]  (Warmup) 
+Chain 1 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
+Chain 1 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
+Chain 1 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
+Chain 1 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
+Chain 2 Iteration:  900 / 2000 [ 45%]  (Warmup) 
+Chain 2 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
+Chain 2 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
+Chain 2 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
+Chain 2 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
+Chain 3 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
+Chain 3 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
+Chain 3 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
+Chain 3 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
+Chain 4 Iteration:  600 / 2000 [ 30%]  (Warmup) 
+Chain 4 Iteration:  700 / 2000 [ 35%]  (Warmup) 
+Chain 4 Iteration:  800 / 2000 [ 40%]  (Warmup) 
+Chain 4 Iteration:  900 / 2000 [ 45%]  (Warmup) 
+Chain 4 Iteration: 1000 / 2000 [ 50%]  (Warmup) 
+Chain 4 Iteration: 1001 / 2000 [ 50%]  (Sampling) 
+Chain 4 Iteration: 1100 / 2000 [ 55%]  (Sampling) 
+Chain 1 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
+Chain 1 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
+Chain 1 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
+Chain 2 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
+Chain 2 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
+Chain 2 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
+Chain 3 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
+Chain 3 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
+Chain 3 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
+Chain 4 Iteration: 1200 / 2000 [ 60%]  (Sampling) 
+Chain 4 Iteration: 1300 / 2000 [ 65%]  (Sampling) 
+Chain 1 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
+Chain 1 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
+Chain 1 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
+Chain 1 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
+Chain 2 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
+Chain 2 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
+Chain 2 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
+Chain 2 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
+Chain 3 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
+Chain 3 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
+Chain 3 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
+Chain 3 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
+Chain 4 Iteration: 1400 / 2000 [ 70%]  (Sampling) 
+Chain 4 Iteration: 1500 / 2000 [ 75%]  (Sampling) 
+Chain 4 Iteration: 1600 / 2000 [ 80%]  (Sampling) 
+Chain 4 Iteration: 1700 / 2000 [ 85%]  (Sampling) 
+Chain 1 Iteration: 2000 / 2000 [100%]  (Sampling) 
+Chain 2 Iteration: 2000 / 2000 [100%]  (Sampling) 
+Chain 3 Iteration: 2000 / 2000 [100%]  (Sampling) 
+Chain 4 Iteration: 1800 / 2000 [ 90%]  (Sampling) 
+Chain 4 Iteration: 1900 / 2000 [ 95%]  (Sampling) 
+Chain 4 Iteration: 2000 / 2000 [100%]  (Sampling) 
+Chain 1 finished in 0.7 seconds.
+Chain 2 finished in 0.7 seconds.
+Chain 3 finished in 0.6 seconds.
+Chain 4 finished in 0.7 seconds.
+
+All 4 chains finished successfully.
+Mean chain execution time: 0.6 seconds.
+Total execution time: 0.9 seconds.</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>draws <span class="ot">&lt;-</span> fit<span class="sc">$</span><span class="fu">draws</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">variables =</span> <span class="fu">c</span>(</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ratio_bias_TIN"</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"mean_BSV_bias"</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"log_sd_BSV_bias"</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"extra_var_TIN"</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="priors" class="level3" data-number="3.10.6">
+<h3 data-number="3.10.6" class="anchored" data-anchor-id="priors"><span class="header-section-number">3.10.6</span> Priors</h3>
+<pre class="text"><code>ratio_bias_TIN ~ Normal(0,1)
+mean_BSV_bias ~ Normal(0,1)
+log_sd_BSV_bias ~ Cauchy(0,1)
+extra_var_TIN ~ Half-Cauchy(0,1)</code></pre>
+<hr>
+</section>
+</section>
+<section id="diagnostics" class="level2" data-number="3.11">
+<h2 data-number="3.11" class="anchored" data-anchor-id="diagnostics"><span class="header-section-number">3.11</span> Diagnostics</h2>
+<section id="posterior-summaries" class="level3" data-number="3.11.1">
+<h3 data-number="3.11.1" class="anchored" data-anchor-id="posterior-summaries"><span class="header-section-number">3.11.1</span> Posterior Summaries</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span><span class="fu">summary</span>(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">variables =</span> <span class="fu">c</span>(</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ratio_bias_TIN"</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"mean_BSV_bias"</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"log_sd_BSV_bias"</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"extra_var_TIN"</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 10
+  variable    mean  median     sd    mad       q5    q95  rhat ess_bulk ess_tail
+  &lt;chr&gt;      &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;    &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+1 ratio_b… -0.0532 -0.0530 0.0701 0.0657 -0.167   0.0576  1.00    4315.    2470.
+2 ratio_b… -0.0157 -0.0147 0.0599 0.0568 -0.114   0.0833  1.00    5112.    2766.
+3 ratio_b…  0.0216  0.0218 0.0644 0.0615 -0.0821  0.126   1.00    4918.    2656.
+4 mean_BS…  0.0493  0.0492 0.0501 0.0500 -0.0319  0.132   1.00    7168.    2831.
+5 log_sd_…  0.0559  0.0472 0.0421 0.0430  0.00386 0.136   1.00    3019.    2353.
+6 extra_v…  0.0598  0.0510 0.0373 0.0265  0.0210  0.129   1.00    5842.    2550.
+7 extra_v…  0.0551  0.0488 0.0303 0.0226  0.0214  0.111   1.00    4988.    2666.
+8 extra_v…  0.0591  0.0518 0.0312 0.0229  0.0253  0.116   1.00    5178.    2345.</code></pre>
+</div>
+</div>
+</section>
+<section id="trace-plots" class="level3" data-number="3.11.2">
+<h3 data-number="3.11.2" class="anchored" data-anchor-id="trace-plots"><span class="header-section-number">3.11.2</span> Trace Plots</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mcmc_trace</span>(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_draws_array</span>(draws),</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">pars =</span> <span class="fu">c</span>(<span class="st">"mean_BSV_bias"</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"log_sd_BSV_bias"</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="03-bhma_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="posterior-densities" class="level3" data-number="3.11.3">
+<h3 data-number="3.11.3" class="anchored" data-anchor-id="posterior-densities"><span class="header-section-number">3.11.3</span> Posterior Densities</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mcmc_dens_overlay</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_draws_array</span>(draws),</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">pars =</span> <span class="fu">c</span>(<span class="st">"mean_BSV_bias"</span>,</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"log_sd_BSV_bias"</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="03-bhma_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="interpretation" class="level3" data-number="3.11.4">
+<h3 data-number="3.11.4" class="anchored" data-anchor-id="interpretation"><span class="header-section-number">3.11.4</span> Interpretation</h3>
+<p>Indicators of a well-behaved fit include:</p>
+<ul>
+<li><span class="math inline">\(\hat{R}\)</span> values close to 1</li>
+<li>Large effective sample sizes</li>
+<li>Good mixing across chains</li>
+</ul>
+<p>Poor convergence may indicate:</p>
+<ul>
+<li>insufficient sampling</li>
+<li>model misspecification</li>
+<li>overly influential priors</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="posterior-predictive-checks" class="level2" data-number="3.12">
+<h2 data-number="3.12" class="anchored" data-anchor-id="posterior-predictive-checks"><span class="header-section-number">3.12</span> Posterior Predictive Checks</h2>
+<p>Posterior predictive checks (PPCs) assess whether the fitted BHMA model is capable of reproducing data that resemble the observed qualification datasets.</p>
+<p>Unlike convergence diagnostics, which evaluate the behaviour of the Markov chains, PPCs evaluate the adequacy of the model itself.</p>
+<p>The objective is to determine whether observations from the qualification dataset appear plausible under the posterior predictive distributions generated by the fitted model.</p>
+<section id="generate-posterior-predictive-distributions" class="level3" data-number="3.12.1">
+<h3 data-number="3.12.1" class="anchored" data-anchor-id="generate-posterior-predictive-distributions"><span class="header-section-number">3.12.1</span> Generate Posterior Predictive Distributions</h3>
+<p>The final BHMA model generates posterior predictive samples through the generated quantities block:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode stan code-with-copy"><code class="sourceCode stan"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">generated quantities</span> {</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">array</span>[N] <span class="dt">real</span> predR =</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    lognormal_rng(</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>      log_corrected_ratio,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>      total_SD_of_ratio</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    );</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>These samples represent future observations predicted by the fitted model.</p>
+</section>
+<section id="example-posterior-predictive-check" class="level3" data-number="3.12.2">
+<h3 data-number="3.12.2" class="anchored" data-anchor-id="example-posterior-predictive-check"><span class="header-section-number">3.12.2</span> Example Posterior Predictive Check</h3>
+<p>For illustration, a posterior predictive distribution may be generated for a single qualification study.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>pp <span class="ot">&lt;-</span> fit<span class="sc">$</span><span class="fu">draws</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">variables =</span> <span class="fu">c</span>(<span class="st">"predR"</span>),</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">format =</span> <span class="st">"draws_matrix"</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(pp) <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">50</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>ppc <span class="ot">&lt;-</span> pp <span class="sc">%&gt;%</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">everything</span>(),</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"ID"</span>,</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"value"</span></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>  ppc <span class="sc">%&gt;%</span></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">ID =</span> <span class="fu">as.numeric</span>(ID)) <span class="sc">%&gt;%</span></span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(ID <span class="sc">&lt;</span> <span class="dv">10</span>)</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(</span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> value),</span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"white"</span>,</span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"black"</span></span>
+<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>ID, <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
+<span id="cb19-27"><a href="#cb19-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(</span>
+<span id="cb19-28"><a href="#cb19-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> data <span class="sc">%&gt;%</span></span>
+<span id="cb19-29"><a href="#cb19-29" aria-hidden="true" tabindex="-1"></a>      <span class="fu">filter</span>(study_id <span class="sc">&lt;</span> <span class="dv">10</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">ID=</span>study_id),</span>
+<span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">xintercept =</span> Obs_ratio),</span>
+<span id="cb19-31"><a href="#cb19-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"red"</span></span>
+<span id="cb19-32"><a href="#cb19-32" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-33"><a href="#cb19-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()<span class="sc">+</span></span>
+<span id="cb19-34"><a href="#cb19-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">"Predicted GMR (fold change)"</span>)<span class="sc">+</span></span>
+<span id="cb19-35"><a href="#cb19-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Count"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="03-bhma_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="interpretation-1" class="level3" data-number="3.12.3">
+<h3 data-number="3.12.3" class="anchored" data-anchor-id="interpretation-1"><span class="header-section-number">3.12.3</span> Interpretation</h3>
+<p>The density curve represents the posterior predictive distribution for a single qualification study.</p>
+<p>The red vertical line represents the observed GMR from that study.</p>
+<p>Posterior predictive checks evaluate whether the observed value appears plausible under the predictive distribution generated by the model.</p>
+<p>A good fit is indicated when the observed value falls within a region of substantial posterior predictive density.</p>
+<p>When evaluating PPCs, several features should be considered:</p>
+<ul>
+<li>Does the observed value fall within the predictive distribution?</li>
+<li>Is the observed value located near the center or tail of the distribution?</li>
+<li>Are predictive distributions consistently too narrow?</li>
+<li>Are predictive distributions consistently too wide?</li>
+</ul>
+<p>If observations frequently fall outside the predictive distributions, this may indicate that the model is not adequately capturing one or more sources of uncertainty.</p>
+<p>Conversely, if observed values consistently appear plausible under the predictive distributions, confidence increases that the model adequately describes both prediction bias and uncertainty.</p>
+</section>
+<section id="role-of-ppcs-during-model-development" class="level3" data-number="3.12.4">
+<h3 data-number="3.12.4" class="anchored" data-anchor-id="role-of-ppcs-during-model-development"><span class="header-section-number">3.12.4</span> Role of PPCs During Model Development</h3>
+<p>Posterior predictive checks were one of the principal criteria used during development of the final BHMA model.</p>
+<p>Models that systematically underestimated uncertainty produced predictive distributions that were too narrow and resulted in inadequate coverage of the qualification datasets.</p>
+<p>The final BHMA model was selected, in part, because its posterior predictive distributions more consistently reproduced the observed DDI studies across inhibitor categories.</p>
+<p>Examples of these qualification analyses are provided in Deliverable 4.</p>
+</section>
+<section id="relationship-to-predictive-intervals" class="level3" data-number="3.12.5">
+<h3 data-number="3.12.5" class="anchored" data-anchor-id="relationship-to-predictive-intervals"><span class="header-section-number">3.12.5</span> Relationship to Predictive Intervals</h3>
+<p>Posterior predictive checks provide a direct visual link between historical qualification datasets and future predictions.</p>
+<p>If the model can reproduce observations from historical qualification datasets, greater confidence can be placed in predictive intervals generated for future DDI scenarios.</p>
+<p>For this reason, PPCs should be considered a routine component of any BHMA qualification workflow.</p>
+<hr>
+</section>
+</section>
+<section id="interpretation-of-bhma-parameters" class="level2" data-number="3.13">
+<h2 data-number="3.13" class="anchored" data-anchor-id="interpretation-of-bhma-parameters"><span class="header-section-number">3.13</span> Interpretation of BHMA Parameters</h2>
+<section id="ratio-bias-by-inhibitor-class" class="level3" data-number="3.13.1">
+<h3 data-number="3.13.1" class="anchored" data-anchor-id="ratio-bias-by-inhibitor-class"><span class="header-section-number">3.13.1</span> Ratio Bias by Inhibitor Class</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span><span class="fu">summary</span>(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">variables =</span> <span class="st">"ratio_bias_TIN"</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 10
+  variable     mean  median     sd    mad      q5    q95  rhat ess_bulk ess_tail
+  &lt;chr&gt;       &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+1 ratio_bi… -0.0532 -0.0530 0.0701 0.0657 -0.167  0.0576  1.00    4315.    2470.
+2 ratio_bi… -0.0157 -0.0147 0.0599 0.0568 -0.114  0.0833  1.00    5112.    2766.
+3 ratio_bi…  0.0216  0.0218 0.0644 0.0615 -0.0821 0.126   1.00    4918.    2656.</code></pre>
+</div>
+</div>
+<p>Interpretation:</p>
+<ul>
+<li>Positive values → overprediction</li>
+<li>Negative values → underprediction</li>
+<li>Values near zero → little systematic bias</li>
+</ul>
+</section>
+<section id="variability-correction" class="level3" data-number="3.13.2">
+<h3 data-number="3.13.2" class="anchored" data-anchor-id="variability-correction"><span class="header-section-number">3.13.2</span> Variability Correction</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span><span class="fu">summary</span>(</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">variables =</span> <span class="fu">c</span>(</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"mean_BSV_bias"</span>,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"log_sd_BSV_bias"</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 10
+  variable      mean median     sd    mad       q5   q95  rhat ess_bulk ess_tail
+  &lt;chr&gt;        &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+1 mean_BSV_b… 0.0493 0.0492 0.0501 0.0500 -0.0319  0.132  1.00    7168.    2831.
+2 log_sd_BSV… 0.0559 0.0472 0.0421 0.0430  0.00386 0.136  1.00    3019.    2353.</code></pre>
+</div>
+</div>
+<p>Interpretation:</p>
+<p>These parameters quantify differences between observed and simulated variability.</p>
+</section>
+<section id="additional-uncertainty" class="level3" data-number="3.13.3">
+<h3 data-number="3.13.3" class="anchored" data-anchor-id="additional-uncertainty"><span class="header-section-number">3.13.3</span> Additional Uncertainty</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span><span class="fu">summary</span>(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">variables =</span> <span class="st">"extra_var_TIN"</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 10
+  variable        mean median     sd    mad     q5   q95  rhat ess_bulk ess_tail
+  &lt;chr&gt;          &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+1 extra_var_TI… 0.0598 0.0510 0.0373 0.0265 0.0210 0.129  1.00    5842.    2550.
+2 extra_var_TI… 0.0551 0.0488 0.0303 0.0226 0.0214 0.111  1.00    4988.    2666.
+3 extra_var_TI… 0.0591 0.0518 0.0312 0.0229 0.0253 0.116  1.00    5178.    2345.</code></pre>
+</div>
+</div>
+<p>Interpretation:</p>
+<p>These parameters control predictive interval width and represent uncertainty not captured by simulated variability.</p>
+</section>
+<section id="posterior-parameter-visualization" class="level3" data-number="3.13.4">
+<h3 data-number="3.13.4" class="anchored" data-anchor-id="posterior-parameter-visualization"><span class="header-section-number">3.13.4</span> Posterior Parameter Visualization</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mcmc_areas</span>(</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_draws_array</span>(</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    fit<span class="sc">$</span><span class="fu">draws</span>(</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>      <span class="at">variables =</span> <span class="fu">c</span>(</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="co">#        "ratio_bias_TIN",</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"mean_BSV_bias"</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="co">#        "extra_var_TIN"</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>)<span class="sc">+</span><span class="fu">ylab</span>(<span class="st">"Density"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="03-bhma_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="interpretation-2" class="level3" data-number="3.13.5">
+<h3 data-number="3.13.5" class="anchored" data-anchor-id="interpretation-2"><span class="header-section-number">3.13.5</span> Interpretation</h3>
+<p>The posterior distribution for <code>mean_BSV_bias</code> quantifies the average correction applied to SimCYP-predicted variability.</p>
+<p>The width of the distribution reflects uncertainty regarding the magnitude of the correction, while the location reflects the most likely value supported by the qualification data.</p>
+<hr>
+</section>
+</section>
+<section id="key-takeaways" class="level2" data-number="3.14">
+<h2 data-number="3.14" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">3.14</span> Key Takeaways</h2>
+<ul>
+<li>BHMA quantifies predictive performance uncertainty.</li>
+<li>The model estimates both systematic bias and between-study variability.</li>
+<li>Priors are most influential when qualification datasets are small.</li>
+<li>Posterior predictive checks are an essential component of model evaluation.</li>
+<li>The final BHMA model extends the original FHMA implementation through inhibitor-specific effects, variability correction, and additional uncertainty terms.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/02-data-management.html" class="pagination-link" aria-label="Qualification Data and Simulation Study Planning">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Qualification Data and Simulation Study Planning</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/04-psa.html" class="pagination-link" aria-label="Probabilistic Sensitivity Analysis (PSA)">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Probabilistic Sensitivity Analysis (PSA)</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
